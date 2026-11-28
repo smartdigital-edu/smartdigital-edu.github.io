@@ -167,6 +167,7 @@ export const B = {
           title: both('Letter Space Rescue', 'Misi Angkasa Huruf'),
           prompt: both(`Find all the ${c}s`, `Cari semua huruf ${c}`),
           say: both(`Find all the letter ${c}!`, `Cari semua huruf ${c}!`),
+          audio: both(`audio/kiddora/find/en-${c}.mp3`, `audio/kiddora/find/ms-${c}.mp3`), // Cici's voice (scripts/cici-voice.py)
           foundText: both('{n} of {total} found', '{n} daripada {total} dijumpai'),
           scene: SPACE_SCENE,
         };

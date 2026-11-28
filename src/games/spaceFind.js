@@ -4,7 +4,7 @@
  * rocket's windows. Wrong stars shake and dim.
  *
  * Question JSON:
- *   { target, items: [letters…] (8), prompt, say?, title, foundText ("{n} of {total} found"),
+ *   { target, items: [letters…] (8), prompt, say?, audio? (recorded prompt), title, foundText ("{n} of {total} found"),
  *     scene: { src, ratio, windows: [[cx, cy, w, h] in %] } }
  */
 import { el } from '../core/ui.js';
@@ -20,7 +20,8 @@ function render(q, { stage }, ctx) {
   const { api } = ctx;
   const prompt = api.tx(q.prompt);
   const say = q.say ? api.tx(q.say) : prompt;
-  ctx.setPrompt(prompt, { say }); // speaks it; the scene shows its own header bar
+  const audio = q.audio ? api.tx(q.audio) : undefined; // Cici's recorded voice
+  ctx.setPrompt(prompt, { say, audio }); // speaks it; the scene shows its own header bar
   const total = q.items.filter((x) => x === q.target).length;
   let found = 0;
 
@@ -59,7 +60,7 @@ function render(q, { stage }, ctx) {
     el('img.sf-bg', { src: q.scene.src, alt: '', draggable: 'false' }),
     el('div.sf-bar', {},
       el('span.sf-title', api.tx(q.title)),
-      el('button.sf-say', { type: 'button', 'aria-label': api.t('game.listen'), onclick: () => api.speak(say) },
+      el('button.sf-say', { type: 'button', 'aria-label': api.t('game.listen'), onclick: () => api.speak(say, audio ? { audioSrc: audio } : undefined) },
         el('span.sf-speaker', { 'aria-hidden': 'true' }, '🔊'), el('span', prompt)),
       foundEl),
     ...windows,

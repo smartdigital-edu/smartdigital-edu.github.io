@@ -6,7 +6,7 @@
  *
  * An engine supplies render(q, view, ctx):
  *   view = { prompt, stage }           DOM containers to fill
- *   ctx.setPrompt(text, opts)          show + speak the instruction
+ *   ctx.setPrompt(text, opts)          show + speak the instruction (opts.audio: recorded clip)
  *   ctx.attempt(ok, node, info)        judge one answer; returns true when the question is over
  *   ctx.complete({ correct, total })   finish a multi-part round (match lines, sorting…)
  *
@@ -87,15 +87,17 @@ export function runQuestions(root, config, render, api) {
     const ctx = {
       once,
       api,
-      setPrompt(text, { say, visual: v, size = 'lg', label } = {}) {
+      setPrompt(text, { say, visual: v, size = 'lg', label, audio } = {}) {
         clear(prompt);
         promptText = text || '';
         const spoken = say ?? text;
         if (v != null) prompt.append(visual(v, { size, label }));
         if (text) prompt.append(el('span.prompt-text', text));
         if (spoken) {
-          prompt.append(button('', { variant: 'secondary small say-btn', icon: '🔊', aria: api.t('game.listen'), onClick: () => api.speak(spoken) }));
-          if (api.kids) api.speak(spoken);
+          // `audio` = a recorded clip of the instruction (plays the same on every device); speech is the fallback.
+          const sayIt = () => api.speak(spoken, audio ? { audioSrc: audio } : undefined);
+          prompt.append(button('', { variant: 'secondary small say-btn', icon: '🔊', aria: api.t('game.listen'), onClick: sayIt }));
+          if (api.kids) sayIt();
         }
       },
       attempt(ok, node, info = {}) {
