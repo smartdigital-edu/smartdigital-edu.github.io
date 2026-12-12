@@ -183,6 +183,7 @@ export function moduleScreen({ params }) {
 /** Activity page with its own design (e.g. Kiddora ABC): title, subtitle, white picture cards, "Back to Home". */
 function designedModule(m) {
   show(el('section.screen.module.module-designed', {},
+    (session.app.home?.monsters || []).map((mo) => el(`img.home-monster.${mo.corner}`, { src: mo.src, alt: '', 'aria-hidden': 'true', draggable: 'false' })),
     el('div.md-head', {},
       el('h1.md-title', { tabindex: '-1' }, tx(m.page.title), ' ', el('span.md-emoji', { 'aria-hidden': 'true' }, m.emoji)),
       el('p.md-sub', tx(m.page.sub))),
