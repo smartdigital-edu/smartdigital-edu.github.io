@@ -20,6 +20,7 @@ const ENGINES = {
   kdColourSwap: () => import('./kd/colourSwap.js'),
   kdColourMatch: () => import('./kd/colourMatch.js'),
   kdColourCrayon: () => import('./kd/colourCrayon.js'),
+  kdAnimals: () => import('./kd/animals.js'),
   kdSpellItRight: () => import('./kd/spellItRight.js'),
   kdChoo: () => import('./kd/choo.js'),
   kdSukuKata: () => import('./kd/sukuKata.js'),

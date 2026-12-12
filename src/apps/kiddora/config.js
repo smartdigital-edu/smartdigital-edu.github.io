@@ -91,11 +91,12 @@ export default {
     },
     {
       id: 'animals', tint: '#6CBF3A', image: 'images/kiddora/modules/animals.webp', title: m('Animals', 'Haiwan'), emoji: '🐘', color: '#CAFFBF',
+      page: { title: m('Animal Module 🦁', 'Modul Haiwan 🦁'), sub: m('Choose an activity to explore the animal kingdom!', 'Pilih aktiviti untuk meneroka dunia haiwan!') },
       activities: [
-        act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnAnimals),
-        act('match', m('Match', 'Padankan'), '🔗', 'matchLines', B.matchAnimals),
-        act('find', m('Find', 'Cari'), '🔍', 'findIt', B.findAnimal),
-        act('complete', m('Complete the Animal', 'Lengkapkan Haiwan'), '🧩', 'dragToSlot', B.completeAnimal),
+        act('learn', m('Learn Animal', 'Belajar Haiwan'), '📚', 'kdAnimals', () => ({ mode: 'learn' }), pic('animals-learn', '#7ed957')),
+        act('match', m('Match the Animals', 'Padankan Haiwan'), '🔗', 'kdAnimals', () => ({ mode: 'match' }), pic('animals-match', '#c38fff')),
+        act('find', m('Find the Animals', 'Cari Haiwan'), '🔍', 'kdAnimals', () => ({ mode: 'find' }), pic('animals-find', '#5ce1e6')),
+        act('complete', m('Complete the Animal', 'Lengkapkan Haiwan'), '🧩', 'kdAnimals', () => ({ mode: 'complete' }), pic('animals-complete', '#ffde59')),
       ],
     },
     {

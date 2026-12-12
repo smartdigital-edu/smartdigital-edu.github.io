@@ -1,0 +1,102 @@
+/* Animals module – final values of the original Kiddora site's style overrides */
+.kd-title.purple { color: #5E17EB; }
+.animal-lead { font-size: 16px; margin-top: 5px; }
+.kd-animal .kd-count-grid.animal-count { margin: 20px 0; }
+
+/* Learn: category buttons */
+.animal-cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 20px 0; }
+.animal-cat-btn { background: rgba(255, 255, 255, .95); border: 3px solid var(--kd-purple); border-radius: 16px; padding: 15px 10px; min-height: 76px;
+  font: 400 1rem 'Fredoka One', cursive; color: var(--kd-dark); cursor: pointer; box-shadow: 0 4px 10px rgba(0, 0, 0, .08); transition: .2s;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.animal-cat-btn:hover { transform: translateY(-3px); background: #f3e5f5; border-color: var(--kd-pink); }
+.animal-cat-btn:focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
+
+/* Learn: flashcard */
+.kd-animal .animal-flash-img { width: 220px; height: 220px; margin: 15px 0 25px; }
+.kd-animal .animal-flash-img .kd-emoji { font-size: 150px; }
+.kd-animal .animal-flash-img.no-pic .kd-emoji { font-size: 90px; opacity: .45; }
+.animal-flash-bm { font-family: 'Fredoka One', cursive; font-size: 2rem; color: #5E17EB; }
+.animal-flash-en { font-size: 1.3rem; font-weight: 700; color: #777; margin-top: -5px; }
+
+/* the original quiz header bar */
+.kd .kd-topbar.animal-bar { margin: 0 0 20px; padding: 10px 20px; border-radius: 15px; font-weight: 700; align-items: center; }
+
+/* Match: same rope board as Match the Colour, pictures on the right */
+.animal-match-ins { font-weight: 700; color: #444; margin: 0 0 15px; text-shadow: 0 2px 5px rgba(255, 255, 255, .95); }
+.animal-match-pic { display: grid; place-items: center; width: 135px; height: 135px; max-width: 100%; border-radius: 18px; background: #fff;
+  font-size: 92px; line-height: 1; pointer-events: none; box-shadow: 0 5px 12px rgba(0, 0, 0, .18); transition: background .2s; }
+.kd-animal-match .wrong-flash .animal-match-pic { background: #FF6B6B; }
+.kd-animal-match .rope-item.matched .animal-match-pic { box-shadow: 0 0 0 4px #7ED957, 0 5px 12px rgba(0, 0, 0, .18); }
+
+/* Find */
+.kd.kd-animal-find { width: min(650px, 100%); }
+.animal-question-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
+.animal-question { flex: 1; font-size: 1.3rem; font-weight: 700; padding: 15px; min-height: 80px; display: flex; align-items: center; justify-content: center;
+  background: rgba(240, 244, 248, .95); border-radius: 15px; box-shadow: inset 0 2px 5px rgba(0, 0, 0, .05); }
+.kd .animal-q-sound { padding: 10px; font-size: 1.1rem; margin-top: 0; }
+.animal-find-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 600px; margin: 18px auto 24px;
+  background: #fff3d6; padding: 16px; border-radius: 28px; box-shadow: 0 8px 20px rgba(0, 0, 0, .1); }
+.animal-card { aspect-ratio: 1 / 1; width: 100%; min-width: 0; padding: 0; overflow: hidden; cursor: pointer; background: #fff;
+  border: 4px solid var(--kd-blue); border-radius: 22px; box-shadow: 0 7px 16px rgba(0, 0, 0, .13); transition: transform .2s, border-color .2s, box-shadow .2s;
+  display: grid; place-items: center; }
+.animal-card .animal-pic { font-size: clamp(90px, 22vw, 170px); line-height: 1; }
+.animal-card:not(:disabled):hover { transform: translateY(-4px) scale(1.025); border-color: var(--kd-pink); box-shadow: 0 11px 22px rgba(0, 0, 0, .17); }
+.animal-card:disabled { cursor: default; }
+.animal-card.right { border-color: #4CAF50; box-shadow: 0 0 0 5px rgba(76, 175, 80, .2), 0 10px 24px rgba(0, 0, 0, .16); }
+.animal-card.wrong { border-color: #E53935; box-shadow: 0 0 0 5px rgba(229, 57, 53, .18), 0 10px 24px rgba(0, 0, 0, .16); }
+.animal-card:focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
+.animal-correct-popup { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(0, 0, 0, .38); opacity: 0; pointer-events: none; transition: opacity .22s; font-family: Quicksand, sans-serif; }
+.animal-correct-popup.show { opacity: 1; }
+.animal-popup-card { width: min(82vw, 360px); background: #fff8e8; border: 5px solid #7ED957; border-radius: 28px; padding: 16px; text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .35); transform: scale(.55); transition: transform .28s cubic-bezier(.2, 1.4, .4, 1); }
+.animal-correct-popup.show .animal-popup-card { transform: scale(1); }
+.animal-popup-pic { display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 1; background: #fff; border-radius: 20px; border: 3px solid #5CE1E6;
+  font-size: min(55vw, 220px); line-height: 1; }
+.animal-popup-title { font-family: 'Fredoka One', cursive; font-size: 1.35rem; color: #4CAF50; margin-bottom: 10px; }
+.animal-popup-name { font-family: 'Fredoka One', cursive; font-size: 1.55rem; color: #2C3E50; margin-top: 10px; }
+
+/* Complete the Animal */
+.kd.kd-complete-animal { width: min(98vw, 1080px); }
+.complete-animal-ins, .complete-animal-count { margin: 0; text-shadow: 0 2px 5px rgba(255, 255, 255, .95); }
+.complete-animal-board { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(55px, 18vw, 260px); width: 100%; margin: 14px auto; }
+.complete-animal-column { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.complete-animal-row { height: clamp(130px, 17vh, 160px); display: flex; align-items: center; min-width: 0; }
+.complete-animal-row.left { justify-content: flex-start; }
+.complete-animal-row.right { justify-content: flex-end; }
+.complete-animal-half { position: relative; flex: 0 0 auto; width: clamp(135px, 16vw, 165px); height: clamp(125px, 17vh, 155px); overflow: hidden;
+  border: 3px solid #69c9ec; background: #fffef2; touch-action: none; user-select: none; }
+.complete-animal-half.left { border-radius: 16px 0 0 16px; border-right: 2px dashed #ff9a3d; }
+.complete-animal-half.right { border-radius: 0 16px 16px 0; border-left: 2px dashed #ff9a3d; cursor: grab; box-shadow: 0 4px 0 #d3af69; }
+.complete-animal-art { position: absolute; left: 0; top: 0; width: 200%; max-width: none; height: 100%; object-fit: contain; pointer-events: none; }
+.complete-animal-half.right .complete-animal-art { left: -100%; }
+.complete-animal-half.matched { border-color: #46bd64; background: #e8ffe3; }
+.complete-animal-half.wrong { background: #ffb2ad; }
+.complete-animal-half.dragging { opacity: .45; }
+.complete-animal-row.combined .complete-animal-half { border-color: #46bd64; background: #e8ffe3; box-shadow: none; cursor: default; }
+.complete-animal-row.combined .complete-animal-half:first-child { border-right: 0; }
+.complete-animal-row.combined .complete-animal-half:last-child { border-left: 0; border-radius: 0 16px 16px 0; }
+.complete-animal-ghost { position: fixed; z-index: 10005; pointer-events: none; transform: translate(-50%, -50%); filter: drop-shadow(rgba(0, 0, 0, .333) 0 7px 7px); }
+.complete-animal-pop { position: fixed; inset: 0; background: rgba(28, 39, 89, .45); backdrop-filter: blur(8px); z-index: 10010; display: flex;
+  align-items: center; justify-content: center; padding: 16px; font-family: Quicksand, sans-serif; text-align: center; }
+.complete-animal-pop-card { width: min(350px, 90vw); padding: 20px; border-radius: 25px; background: #fff9db; border: 5px solid #ffce58; box-shadow: rgba(0, 0, 0, .267) 0 15px 35px; }
+.complete-animal-pop-art img { display: block; width: 100%; max-height: 240px; object-fit: contain; }
+.complete-animal-pop-name { color: #373173; font: bold 2rem 'Fredoka One', system-ui, sans-serif; }
+
+@media (max-width: 768px) {
+  .animal-find-grid { gap: 8px; padding: 8px; border-radius: 22px; }
+  .animal-card { border-width: 3px; border-radius: 18px; }
+  .animal-match-pic { width: 116px; height: 116px; font-size: 78px; }
+}
+@media (max-width: 600px) {
+  .kd.kd-complete-animal { width: 100%; padding-left: 8px; padding-right: 8px; }
+  .complete-animal-board { gap: clamp(48px, 14vw, 64px); }
+  .complete-animal-column { gap: 8px; }
+  .complete-animal-row { height: clamp(90px, 13vh, 115px); }
+  .complete-animal-half { width: clamp(83px, 25vw, 110px); height: clamp(86px, 13vh, 112px); }
+  .kd .kd-topbar.animal-bar { font-size: .85rem; padding: 8px 12px; }
+}
+@media (max-width: 430px) {
+  .animal-match-pic { width: 104px; height: 104px; font-size: 70px; }
+}
+@media (prefers-reduced-motion: reduce) { .animal-cat-btn, .animal-card, .animal-popup-card { transition: none; } }
