@@ -9,6 +9,7 @@
 | Find the Letter apple tree and apple (`public/images/kiddora/find/`) | From the original Kiddora site (bijakdigital21-lang.github.io/KIDDORA), supplied by the app owner | Owner's own assets |
 | Original Kiddora games: train, meadow and wooden-plank art (`public/images/kiddora/kd/`), recorded Malay voice (`public/audio/kiddora-voice/`) | From the original Kiddora site (bijakdigital21-lang.github.io/KIDDORA), supplied by the app owner | Owner's own assets |
 | 123 activity pictures (`public/images/kiddora/activities/n123-*.webp`) | The original Kiddora site's 123 menu pictures (Imgur), owned by the app owner | Owner's own assets |
+| Colour menu pictures, sock photographs and crayon photo (`public/images/kiddora/activities/colour-*.jpeg`, `public/images/kiddora/kd/colour/`) | Original Kiddora site files and menu pictures (Imgur), supplied by the app owner | Owner's own assets |
 | App icons | Original SVG (`scripts/icons/*.svg`), rendered to PNG with `npm run icons` | Same licence as this project |
 | Feedback sounds | Generated in the browser with the Web Audio API (`src/core/audio.js`) – no sound files | Same licence as this project |
 | Speech | The browser's Web Speech API voices; optional MP3s you add to `public/audio/` | Your own recordings |

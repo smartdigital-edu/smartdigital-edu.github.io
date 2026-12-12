@@ -1,0 +1,53 @@
+/* Match the Colour + shared rope matching – final values of the original Kiddora site's style overrides */
+.colour-match-ins { color: #444; margin: -5px 0 0; text-shadow: 0 2px 5px rgba(255, 255, 255, .95); }
+.colour-match-wrapper { position: relative; width: 100%; margin: 20px 0; user-select: none; touch-action: none; }
+.colour-match-wrapper .match-canvas { position: absolute; top: 0; left: 0; z-index: 5; pointer-events: none; }
+.colour-match-container { display: flex; width: 100%; justify-content: space-between; align-items: stretch; position: relative; z-index: 10; }
+.colour-match-col { display: flex; flex-direction: column; width: 185px; gap: 18px; }
+.colour-match-col.left { margin-right: auto; transform: translateX(-95px); }
+.colour-match-col.right { margin-left: auto; transform: translateX(95px); }
+
+.kd-colour-match .rope-item { position: relative; overflow: visible; cursor: grab; touch-action: none; user-select: none; -webkit-user-drag: none; transition: transform .2s; }
+.kd-colour-match .rope-item * { user-select: none; -webkit-user-drag: none; }
+.kd-colour-match .rope-item:hover, .kd-colour-match .rope-item.selected { transform: scale(1.05); }
+.kd-colour-match .rope-item.matched { cursor: default; }
+
+/* wooden word planks */
+.colour-word-item { box-sizing: border-box; width: 156px; height: 110px; flex: 0 0 110px; margin: 20px auto 5px; padding: 9px 11px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--kd-plank) center / 100% 100% no-repeat transparent; filter: drop-shadow(rgba(68, 37, 16, .35) 0 6px 5px); border-radius: 12px; }
+.colour-word-item.selected { outline: 4px solid #ffe265; outline-offset: 2px; }
+.match-colour-name { position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; font-family: 'Fredoka One', cursive; font-size: 1.13rem; font-weight: 700; line-height: 1.12; text-align: center; overflow-wrap: anywhere;
+  color: #48270e; text-shadow: rgba(255, 233, 174, .7) 0 1px 1px; pointer-events: none; }
+.kd-colour-match .match-audio { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); z-index: 40; width: 38px; height: 38px; border: 0; border-radius: 50%; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; background: #85451f; color: #fff; font-size: 1.05rem; cursor: pointer; touch-action: manipulation;
+  box-shadow: #542910 0 3px 0, rgba(49, 24, 9, .25) 0 4px 7px; }
+
+/* paint cans */
+.colour-swatch-item { width: 185px; height: 135px; flex: 0 0 135px; display: flex; align-items: center; justify-content: center; }
+.match-colour-paint-can { display: block; width: 135px; height: 135px; max-width: 100%; max-height: 100%; pointer-events: none; filter: drop-shadow(rgba(0, 0, 0, .2) 0 5px 4px); }
+
+/* metal eyelets the rope ties to */
+.matching-eyelet { position: absolute; top: 50%; width: 21px; height: 21px; transform: translateY(-50%); border-radius: 50%; pointer-events: auto; z-index: 30;
+  background: radial-gradient(circle at 48% 50%, #30251b 0, #30251b 23%, #0e0d0b 27%, #5a5852 33%, #f7f2e7 44%, #a5a29a 58%, #54514b 70%, #292521 83%);
+  box-shadow: rgba(0, 0, 0, .5) 0 2px 4px, rgba(255, 255, 255, .6) 0 1px 2px inset; }
+.matching-eyelet::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 6px; transform: translate(-50%, -50%); border-radius: 5px;
+  background: linear-gradient(#f0cc91, #ac7542 60%, #795033); box-shadow: #1b130c 0 1px 2px; }
+
+@media (max-width: 768px) {
+  .colour-match-col { width: 142px; gap: 15px; }
+  .colour-match-col.left { transform: translateX(-54px); }
+  .colour-match-col.right { transform: translateX(54px); }
+  .colour-word-item { width: 122px; height: 91px; flex-basis: 91px; margin: 22px auto 3px; padding: 6px; gap: 3px; }
+  .match-colour-name { font-size: .96rem; }
+  .kd-colour-match .match-audio { top: -19px; width: 34px; height: 34px; }
+  .colour-swatch-item { width: 142px; height: 116px; flex-basis: 116px; }
+}
+@media (max-width: 430px) {
+  .colour-match-col { width: 130px; }
+  .colour-match-col.left { transform: translateX(-40px); }
+  .colour-match-col.right { transform: translateX(40px); }
+  .colour-word-item { width: 114px; height: 85px; flex-basis: 85px; }
+  .match-colour-name { font-size: .89rem; }
+  .colour-swatch-item { width: 130px; height: 110px; flex-basis: 110px; }
+}
+@media (prefers-reduced-motion: reduce) { .kd-colour-match .rope-item { transition: none; } }

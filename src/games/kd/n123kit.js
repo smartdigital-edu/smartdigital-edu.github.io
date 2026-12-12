@@ -67,7 +67,7 @@ export function makeDraggable(item, { selector, floatClass = 'n123-floating', fl
     const target = drop ? document.elementFromPoint(e.clientX, e.clientY)?.closest(selector) : null;
     clean();
     if (target) onDrop(target);
-    onEnd?.(target);
+    onEnd?.(target, e);
   };
   item.addEventListener('pointerup', (e) => end(e, true));
   item.addEventListener('pointercancel', (e) => end(e, false));

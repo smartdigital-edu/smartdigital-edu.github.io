@@ -1,0 +1,91 @@
+.colour-paint .paint-board{width:100%;max-width:900px;margin:8px auto 12px;padding:clamp(10px,2.5vw,26px);box-sizing:border-box;background:#ffebbd;border:4px solid #dfa45c;border-radius:26px;box-shadow:0 8px 0 #c88d49,0 16px 28px #725b4460;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vh,20px) clamp(6px,2vw,22px);justify-items:center;touch-action:none}
+.paint-pair{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.paint-tube{width:min(100%,165px);height:clamp(100px,23vh,205px);border:0;background:transparent;padding:0;cursor:grab;touch-action:none;user-select:none;filter:drop-shadow(3px 4px 1px #8c7768);transition:opacity .18s}
+.paint-tube svg{width:100%;height:100%;pointer-events:none}
+.paint-tube.matched{filter:drop-shadow(0 0 5px #45b963)}
+.paint-tube.selected{outline:3px solid #ffca42;border-radius:12px}
+.paint-target{width:min(88%,105px);height:clamp(46px,9vh,86px);background:#fff;border:2px solid #e5dccb;border-radius:8px;box-shadow:4px 5px 0 #bda995;display:grid;place-items:center;cursor:pointer;touch-action:none}
+.paint-target svg{width:65%;height:65%;pointer-events:none}
+.paint-target.over{outline:4px solid #ffca42}
+.paint-target.matched{border-color:#44ad68;background:#eaffeb}
+.paint-tube.over{outline:4px solid #ffca42;border-radius:12px}
+.paint-target.wrong{animation:paintShake .28s}
+@keyframes paintShake{50%{transform:translateX(7px)}}
+.paint-drag-ghost{position:fixed;z-index:99999;pointer-events:none;opacity:.85;transform:translate(-50%,-50%);width:80px;height:125px;filter:drop-shadow(4px 8px 5px #777)}
+.colour-paint .colour-arrange-feedback{min-height:1.3em;font-weight:900;color:#2f7042;margin:2px}
+.paint-success-pop{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;background:rgba(31,33,66,.28);pointer-events:none}
+.paint-success-pop span{padding:22px 38px;border:5px solid #fff;border-radius:28px;background:#ffda63;color:#573694;font:900 clamp(2rem,7vw,4rem) 'Fredoka One',cursive;box-shadow:0 12px 0 #e9a64e,0 20px 35px #51426b66;animation:paintSuccessPop .24s ease-out both}
+@keyframes paintSuccessPop{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:600px){.colour-paint{padding:8px 0 12px}.colour-paint .paint-board{padding:10px 7px;gap:8px 5px;border-width:3px;border-radius:18px}.paint-tube{width:100%;height:clamp(90px,17vh,145px)}}
+@media(max-height:710px){.paint-tube{height:clamp(85px,19vh,135px)}.paint-target{height:clamp(38px,7vh,62px)}.colour-paint .paint-board{gap:6px 8px;padding:10px}}
+.socks-board{width:100%;margin:5px auto;padding:0;box-sizing:border-box;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.socks-line{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1px,1vw,8px);margin:4px 0 12px;padding:14px 2px 0;min-height:clamp(155px,26vw,240px);box-sizing:border-box}
+.socks-line:before{content:'';position:absolute;left:-20px;right:-20px;top:24px;height:4px;background:#866345;box-shadow:0 2px 3px #65442d60;z-index:1}
+.sock-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;gap:0}
+.sock-place{position:relative;z-index:2;display:grid;place-items:start center;min-width:0;height:clamp(145px,24vw,220px);border:2px solid transparent;border-radius:16px;touch-action:none;cursor:grab}
+.sock-place:active{cursor:grabbing}
+.sock-place.over,.sock-place.selected,.sock-place.paired{border-color:transparent;background:transparent}
+.sock-place.over .sock-art,.sock-place.selected .sock-art{filter:drop-shadow(0 0 9px #ffffff) drop-shadow(2px 6px 3px #594b416b)}
+.sock-place.paired .sock-art{filter:drop-shadow(0 0 6px #8bf090) drop-shadow(2px 6px 3px #594b416b)}
+.sock-place.wrong{animation:paintShake .28s}
+.sock-art{width:min(130%,150px);height:auto;max-height:210px;display:block;overflow:hidden;filter:drop-shadow(3px 7px 3px #594b416b);pointer-events:none;user-select:none}
+.sock-place:nth-child(1) .sock-art{transform:none}
+.sock-place:nth-child(2) .sock-art{transform:none}
+.sock-art.sock-ghost{position:fixed;z-index:99999;pointer-events:none;transform:translate(-50%,-38%);width:var(--sock-drag-width,88px);height:var(--sock-drag-height,140px);max-height:none;opacity:1;filter:drop-shadow(4px 8px 4px #594b4180)}
+.colour-socks .colour-arrange-feedback{min-height:1.3em;color:#723d82;font-weight:900;margin:3px}
+position:relative;display:block;width:min(165%,16.5svh);aspect-ratio:361/440;
+justify-self:center;align-self:start;flex:none;overflow:visible;
+}
+.colour-socks .sock-place .sock-visual .sock-art{
+display:block;width:100%;height:100%;max-width:none;max-height:none;transform:none;
+}
+/* Move each entire sock-and-peg assembly inward without reducing its size or hit area. */
+.colour-socks .sock-pair .sock-place:first-child .sock-visual{transform:translateX(13%)}
+.colour-socks .sock-pair .sock-place:last-child .sock-visual{transform:translateX(-13%)}
+.colour-socks .sock-peg{
+position:absolute;top:-1px;left:var(--cuff-x);z-index:4;pointer-events:none;
+width:19px;height:43px;border-radius:4px 4px 3px 3px;
+transform:translateX(-50%) rotate(-3deg);
+background:linear-gradient(90deg,#604027 0%,#b7814d 13%,#e4b278 37%,#704b2f 49%,#b67d47 57%,#e3ac6d 78%,#68462a 100%);
+border:1px solid #735131;box-shadow:2px 3px 3px #4d35266b,inset 1px 0 2px #f7d09b8c;
+}
+.colour-socks .sock-peg:before{
+content:'';position:absolute;left:1px;right:1px;top:12px;height:7px;
+background:linear-gradient(#49443c,#938a77 45%,#45413b);
+border-top:1px solid #382f29;border-bottom:1px solid #382f29;
+}
+.colour-socks .sock-peg:after{
+content:'';position:absolute;left:8px;top:2px;bottom:2px;width:2px;
+background:#5b3b28a6;
+}
+
+.colour-paint, .colour-socks, .colour-crayon { width: min(960px, 100%); }
+.kd-colour .kd-pill { border: 2px solid var(--kd-purple); margin: 8px 0; padding: 7px 14px; }
+.kd-colour .learn-colour-name, .kd-colour .colour-question { font-family: 'Fredoka One', cursive; font-weight: 400; }
+.colour-socks .socks-line { height: clamp(110px, 19svh, 180px); min-height: 0; margin: 0; }
+.colour-socks .socks-line::before { inset-inline: 0; }
+.colour-socks .sock-place { background: transparent; padding: 0; height: 100%; }
+.colour-socks .sock-visual { pointer-events: none; }
+.colour-socks .sock-peg { width: clamp(8px, 2vw, 19px); height: clamp(20px, 5vh, 43px); }
+.colour-arrange-ghost { position: fixed; z-index: 10000; pointer-events: none; transform: translate(-50%, -50%); width: 80px; }
+.paint-tube.hovered { outline: 4px solid #ffca42; border-radius: 12px; }
+.sock-place.hovered .sock-art { filter: drop-shadow(0 0 9px white); }
+.crayon-slot.hovered { outline: 4px solid white; }
+button.crayon-slot, button.crayon-stick { background: none; border: 0; padding: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .kd-colour .paint-success-pop span, .kd-colour .crayon-slot.wrong { animation: none; }
+}
+
+/* Pair the Socks – the original's compact layout (final values of its overrides) */
+.kd.colour-socks { width: min(980px, 100%); }
+.colour-socks > .kd-title { color: #5E17EB; font-size: clamp(1.12rem, 4vw, 1.7rem); line-height: 1.1; margin: 1px 0 3px; }
+.colour-socks > .kd-pill { border: 2px solid #C38FFF; padding: 3px 10px; font-size: .87rem; margin: 2px auto; }
+.colour-socks .socks-board { width: min(100%, 920px); margin: 2px auto; padding: 7px 9px; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); background: #fff2d2; border-radius: 20px; overflow: hidden; }
+.colour-socks .socks-line { height: clamp(150px, calc((100svh - 212px) / 3), 220px); min-height: 0; margin: 0; padding: 12px 0 0; gap: 0; }
+.colour-socks .sock-pair, .colour-socks .sock-place { height: 100%; min-height: 0; }
+.colour-socks .sock-visual { width: min(165%, 16.5svh); }
+.colour-socks .colour-arrange-feedback { min-height: 1em; font-size: .78rem; line-height: 1; margin: 0; }
+.colour-socks > .kd-btn.home { margin: 3px auto 5px; padding: 8px 20px; font-size: .9rem; }
+/* Match the Paint – original title and instruction */
+.colour-paint > .kd-title { color: #5E17EB; font-size: 32px; line-height: normal; margin: 2px 0; }
+.colour-paint > p { color: #334155; margin: 2px 0 5px; text-shadow: 0 2px 5px rgba(255, 255, 255, .95); }

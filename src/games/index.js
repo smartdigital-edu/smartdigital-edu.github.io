@@ -16,6 +16,10 @@ const ENGINES = {
   appleFind: () => import('./appleFind.js'),
   // Games ported from the original Kiddora site (src/games/kd/)
   kdLearnAbc: () => import('./kd/learnAbc.js'),
+  kdColour: () => import('./kd/colour.js'),
+  kdColourSwap: () => import('./kd/colourSwap.js'),
+  kdColourMatch: () => import('./kd/colourMatch.js'),
+  kdColourCrayon: () => import('./kd/colourCrayon.js'),
   kdSpellItRight: () => import('./kd/spellItRight.js'),
   kdChoo: () => import('./kd/choo.js'),
   kdSukuKata: () => import('./kd/sukuKata.js'),

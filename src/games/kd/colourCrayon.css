@@ -1,0 +1,35 @@
+/* Match the Crayon – final values of the original Kiddora site's style overrides */
+.kd.kd-crayon { width: min(980px, 100%); }
+.kd-crayon .crayon-progress { border: 2px solid #C38FFF; padding: 7px 14px; margin: 5px 0 8px; }
+.crayon-instruction { font-weight: 800; color: #334155; margin: 0; text-shadow: 0 2px 5px rgba(255, 255, 255, .95); }
+.crayon-stage { width: min(100%, 860px); margin: 12px auto; padding: clamp(48px, 6vw, 70px) clamp(12px, 3vw, 28px) clamp(32px, 5vw, 50px); box-sizing: border-box;
+  background: linear-gradient(135deg, #fff5df, #f7dfbd); border: 4px solid #e5b872; border-radius: 25px;
+  box-shadow: rgba(255, 255, 255, .6) 0 2px 12px inset, rgba(107, 73, 57, .25) 0 9px 19px; }
+.crayon-box { position: relative; width: min(100%, 570px); aspect-ratio: 1 / 1; margin: auto; background: center / 100% 100% no-repeat transparent; overflow: visible; }
+.crayon-slot-row { position: absolute; inset: 24% 12% auto; height: 55%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; z-index: 2; }
+.crayon-slot { position: relative; min-width: 0; display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box; touch-action: none; }
+.crayon-slot.over { outline: 3px solid #fff6b1; outline-offset: -2px; box-shadow: rgba(255, 255, 255, .467) 0 0 12px; }
+.crayon-slot.wrong { animation: paintShake .28s ease; }
+.crayon-slot .crayon-stick { position: absolute; top: 0; height: 95%; width: 100%; clip-path: inset(0 0 45%); z-index: 2; pointer-events: none; animation: paintSuccessPop .2s ease both; }
+.crayon-slot .crayon-stick img { width: 135%; height: 100%; margin-left: -17.5%; }
+.crayon-box-cover { position: absolute; inset: 0; z-index: 3; pointer-events: none; background-image: inherit; background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
+  clip-path: polygon(8% 46%, 92% 46%, 93% 93%, 7% 93%); }
+.crayon-box-front { position: absolute; inset: 53% 13% auto; height: 16%; z-index: 4; pointer-events: none; }
+.crayon-box-front::after { content: ""; position: absolute; inset: 170% -4% auto; height: 55%; background: #d77894; opacity: .85; pointer-events: none;
+  clip-path: polygon(0 0, 10% 18%, 22% 58%, 36% 43%, 50% 23%, 65% 52%, 80% 63%, 92% 21%, 100% 0, 100% 100%, 0 100%); }
+.crayon-front-colours { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; height: 100%; padding: 0; box-sizing: border-box; }
+.crayon-front-colours span { height: 100%; margin: 0 2%; border-radius: 5px; box-shadow: rgba(255, 255, 255, .467) 1px 2px 3px inset, rgba(0, 0, 0, .133) -2px -2px 3px inset; }
+.crayon-bank { position: relative; width: min(100%, 570px); height: clamp(225px, 32vw, 280px); margin: 12px auto 0; padding: 0; box-sizing: border-box; }
+.crayon-stick { width: clamp(62px, 18vw, 88px); height: clamp(165px, 43vw, 210px); position: relative; display: block; filter: drop-shadow(rgba(58, 42, 40, .467) 3px 5px 3px); box-sizing: border-box; }
+.crayon-stick img { display: block; width: 100%; height: 100%; object-fit: fill; pointer-events: none; user-select: none; }
+.crayon-bank .crayon-stick { position: absolute; left: var(--x); top: var(--y); z-index: var(--layer); cursor: grab; touch-action: none; user-select: none; transform: translateX(-50%) rotate(var(--tilt)); }
+.crayon-bank .crayon-stick:hover, .crayon-bank .crayon-stick.selected { z-index: 20; }
+.crayon-bank .crayon-stick:active { cursor: grabbing; }
+.crayon-bank .crayon-stick.selected { outline: 4px solid #5E17EB; outline-offset: 5px; }
+.crayon-ghost { position: fixed; z-index: 99999; pointer-events: none; transform: translate(-50%, -60%); opacity: .9; margin: 0 !important; }
+.crayon-feedback { min-height: 1.4em; color: #6b3085; font-weight: 900; text-shadow: 0 2px 5px rgba(255, 255, 255, .95); }
+@media (max-width: 450px) {
+  .crayon-stage { padding: 30px 5px 20px; }
+  .crayon-bank { height: 225px; }
+}
+@media (prefers-reduced-motion: reduce) { .crayon-slot.wrong, .crayon-slot .crayon-stick { animation: none; } }

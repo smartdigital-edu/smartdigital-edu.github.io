@@ -11,7 +11,7 @@ import ciciTimes from './cici-timings.js';
 const m = (en, ms) => ({ en, ms });
 const act = (id, title, emoji, engine, build, extra = {}) => ({ id, title, emoji, engine, build, ...extra });
 /** Picture card for an activity (the picture shows the title; `tint` = its background, for the hover glow). */
-const pic = (name, tint) => ({ image: `images/kiddora/activities/${name}.webp`, tint });
+const pic = (name, tint, format = 'webp') => ({ image: `images/kiddora/activities/${name}.${format}`, tint });
 
 export default {
   id: 'kiddora',
@@ -100,14 +100,15 @@ export default {
     },
     {
       id: 'colour', tint: '#4AA8F0', image: 'images/kiddora/modules/colour.webp', title: m('Colour', 'Warna'), emoji: '🌈', color: '#FFADAD',
+      page: { title: m('Colour Module 🎨', 'Modul Warna 🎨'), sub: m('Choose a fun colour activity!', 'Pilih aktiviti warna yang menyeronokkan!') },
       activities: [
-        act('learn', m('Learn Colour', 'Belajar Warna'), '📚', 'learnCards', B.learnColour),
-        act('balloon', m('Pop the Balloon', 'Pecahkan Belon'), '🎈', 'popBalloon', B.popBalloon),
-        act('match', m('Match the Colour', 'Padankan Warna'), '🔗', 'matchLines', B.matchColour),
-        act('paint', m('Match the Paint', 'Padankan Cat'), '🎨', 'swapToMatch', () => B.swap('paint')),
-        act('socks', m('Pair the Socks', 'Pasangkan Stokin'), '🧦', 'swapToMatch', () => B.swap('socks')),
-        act('crayon', m('Match the Crayon', 'Padankan Krayon'), '🖍️', 'swapToMatch', () => B.swap('crayon')),
-        act('find', m('Find the Colour', 'Cari Warna'), '🔍', 'findIt', B.findColour),
+        act('socks', m('Pair the Socks', 'Padankan Stokin'), '🧦', 'kdColourSwap', () => ({ mode: 'socks' }), pic('colour-socks', '#77bdeb', 'jpeg')),
+        act('crayon', m('Match the Crayon', 'Padankan Krayon'), '🖍️', 'kdColourCrayon', () => ({}), pic('colour-crayon', '#ffb6d7', 'jpeg')),
+        act('learn', m('Learn Colour', 'Belajar Warna'), '📚', 'kdColour', () => ({ mode: 'learn' }), pic('colour-learn', '#ffde59', 'jpeg')),
+        act('balloon', m('Pop the Balloon', 'Pecahkan Belon'), '🎈', 'kdColour', () => ({ mode: 'balloon' }), pic('colour-balloon', '#69c5ef', 'jpeg')),
+        act('match', m('Match the Colour', 'Suaikan Warna'), '🔗', 'kdColourMatch', () => ({}), pic('colour-match', '#f2a8df', 'jpeg')),
+        act('find', m('Find the Colour', 'Cari Warna'), '🔍', 'kdColour', () => ({ mode: 'find' }), pic('colour-find', '#7ed957', 'jpeg')),
+        act('paint', m('Match the Paint', 'Suaikan Cat'), '🎨', 'kdColourSwap', () => ({ mode: 'paint' }), pic('colour-paint', '#dfa45c', 'jpeg')),
       ],
     },
     {
