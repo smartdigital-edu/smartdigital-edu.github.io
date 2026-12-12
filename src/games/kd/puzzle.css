@@ -1,0 +1,24 @@
+/* Puzzle – copied from the original Kiddora site (styles/app-04.css). */
+.kd-puzzle { max-width: 1050px; width: 100%; margin: 0 auto; padding: clamp(12px, 3vw, 28px); background: rgba(255, 255, 255, .95); border-radius: 25px; box-sizing: border-box;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .2); }
+.kd-puzzle .pz-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.kd-puzzle h2 { color: #7043CE; margin: 6px 0; font: clamp(1.5rem, 5vw, 2.4rem) 'Fredoka One', cursive; }
+.pz-progress { background: #F0E5FF; border-radius: 30px; padding: 8px 16px; color: #6636B5; font-weight: 900; }
+.pz-instruction { font-weight: 700; color: #4B4969; margin: 12px 0; }
+.pz-board { width: min(100%, 610px); margin: auto; background: #EEE6FF; border: 5px solid #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 5px 20px #6E4B9830; line-height: 0; }
+.pz-board svg { width: 100%; height: auto; display: block; }
+.pz-board path.pz-target { cursor: pointer; outline: none; stroke: none; stroke-width: 0; fill: transparent; pointer-events: all; }
+.pz-tray { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 660px; margin: 18px auto; }
+.pz-tray button { min-width: 0; height: clamp(80px, 17vw, 120px); background: #FAF5FF; border: 3px solid #E0D2F4; border-radius: 16px; padding: 5px; touch-action: none; cursor: grab; transition: background .15s; }
+.pz-tray button.pz-selected { border-color: #F5A000; background: #FFF2C4; box-shadow: 0 0 0 3px #FFD55C66; }
+.pz-tray button:disabled { opacity: .18; cursor: default; }
+.pz-tray svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pz-controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.pz-status { min-height: 24px; color: #664C8B; font-weight: 700; }
+.pz-retry[hidden], .pz-pop[hidden] { display: none !important; }
+.pz-pop { position: fixed; inset: 0; z-index: 100010; background: #30204D88; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.pz-pop .pz-pop-card { width: min(410px, 100%); background: #fff; border: 6px solid #FFDA67; border-radius: 30px; padding: 30px 18px; box-shadow: 0 20px 80px #29164666; text-align: center; }
+.pz-pop-title { font-size: clamp(2rem, 8vw, 3.6rem); color: #773DC4; font-weight: 900; margin: 12px 0; font-family: Quicksand, sans-serif; }
+.pz-pop .pz-stars { font-size: 3rem; }
+.pz-drag { position: fixed; pointer-events: none; z-index: 100005; filter: drop-shadow(0 7px 4px #27143A66); overflow: visible; }
+@media (max-width: 480px) { .pz-tray { gap: 7px; margin: 12px auto; } .kd-puzzle .kd-btn { font-size: .9rem; padding: 10px 16px; } }

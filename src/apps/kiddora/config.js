@@ -171,7 +171,11 @@ export default {
       activities: [act('adventure', m('Space Adventure', 'Pengembaraan Angkasa'), '🚀', 'kdSpace', () => ({}), pic('space-adventure', '#7B5CE0'))],
       direct: 'adventure',
     },
-    { id: 'puzzle', tint: '#F7931E', image: 'images/kiddora/modules/puzzle.webp', title: m('Puzzle', 'Teka-teki'), emoji: '🧩', color: '#8CC8FF', comingSoon: true, activities: [] },
+    {
+      id: 'puzzle', tint: '#F7931E', image: 'images/kiddora/modules/puzzle.webp', title: m('Puzzle', 'Teka-teki'), emoji: '🧩', color: '#8CC8FF',
+      activities: [act('play', m('Puzzle', 'Teka-teki'), '🧩', 'kdPuzzle', () => ({}), pic('puzzle', '#F7931E'))],
+      direct: 'play',
+    },
     { id: 'emergency', tint: '#2BB3A3', image: 'images/kiddora/modules/emergency.webp', title: m('Emergency Hero', 'Wira Kecemasan'), emoji: '🚑', color: '#7ED6C4', comingSoon: true, activities: [] },
     {
       id: 'money', tint: '#F2705D', image: 'images/kiddora/modules/money.webp', title: m('Money', 'Duit'), emoji: '💰', color: '#FFE08A',
