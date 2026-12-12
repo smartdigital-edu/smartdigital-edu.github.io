@@ -4,7 +4,7 @@
  * The BM/EN button switches the game's language only, so the child keeps their place.
  * Uses the original recorded voices (public/audio/kiddora/emergency/) and artwork.
  */
-import { el } from '../../core/ui.js';
+import { el, cssUrl } from '../../core/ui.js';
 import { shuffle } from '../../core/scoring.js';
 import { stopSpeaking, isSoundOn } from '../../core/audio.js';
 import './emergency.css';
@@ -66,7 +66,7 @@ export default function emergencyGame(root, config, api) {
         mk('pmain', 'button.eh-popup-main', { type: 'button' }),
         mk('pback', 'button.eh-popup-back', { type: 'button' }))));
   const wrap = el('div.kd-emergency', {}, board);
-  wrap.style.setProperty('--eh-art', "url('images/kiddora/kd/emergency/art.webp')");
+  wrap.style.setProperty('--eh-art', cssUrl('images/kiddora/kd/emergency/art.webp'));
   root.replaceChildren(wrap);
 
   function stopAudio() { playback++; voice.pause(); stopSpeaking(); }

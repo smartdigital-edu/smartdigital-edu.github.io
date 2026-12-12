@@ -4,7 +4,7 @@
  * onto the wooden plank, same wording, sounds, applause and "ALL DONE!" popup. The original photos
  * (Google Images) are copied into the app at the owner's request; emoji is the fallback. Score saves at the end.
  */
-import { el, clear } from '../../core/ui.js';
+import { el, clear, cssUrl } from '../../core/ui.js';
 import { shuffle } from '../../core/scoring.js';
 import './kit.css';
 import './sukuKata.css';
@@ -52,7 +52,7 @@ export default function sukuKata(root, _config, api) {
     score: ms ? 'Skor' : 'Score',
     allDone: ms ? 'Semua selesai!' : 'All done',
   };
-  const wrap = el('div.kd.kd-suku', { style: { '--kd-plank': `url("${PLANK}")` } });
+  const wrap = el('div.kd.kd-suku', { style: { '--kd-plank': cssUrl(PLANK) } });
   root.append(wrap);
   let sets = [], setIndex = 0, score = 0, matched = 0, selected = null, alive = true, drag = null, ghost = null, suppress = false;
   const items = [];
@@ -123,7 +123,7 @@ export default function sukuKata(root, _config, api) {
       e.preventDefault();
       if (!ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 7) {
         suppress = true; b.classList.add('dragging');
-        ghost = el('div.suku2-drag-ghost', { style: { '--kd-plank': `url("${PLANK}")` } }, b.textContent);
+        ghost = el('div.suku2-drag-ghost', { style: { '--kd-plank': cssUrl(PLANK) } }, b.textContent);
         document.body.append(ghost);
       }
       if (ghost) {

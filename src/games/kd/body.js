@@ -3,7 +3,7 @@
  * Match the Body Part, Label the Body Part). Same pictures (the owner's), texts, voice, timings and layout.
  * config.mode: 'learn' | 'choose' | 'match' | 'label'.
  */
-import { el } from '../../core/ui.js';
+import { el, cssUrl } from '../../core/ui.js';
 import { shuffle } from '../../core/scoring.js';
 import { header, backBtn, finishGame } from './n123kit.js';
 import { ropeMatch, audioButton } from './matchRope.js';
@@ -165,7 +165,7 @@ export default function bodyGame(root, config, api) {
     const right = el('div.colour-match-col.right');
     const canvas = el('canvas.match-canvas', { 'aria-hidden': 'true' });
     const wrapper = el('div.colour-match-wrapper', {}, canvas, el('div.colour-match-container', {}, left, right));
-    show(el('div.kd.kd-colour-match.kd-animal-match', { style: { '--kd-plank': `url("${PLANK}")` } },
+    show(el('div.kd.kd-colour-match.kd-animal-match', { style: { '--kd-plank': cssUrl(PLANK) } },
       el('div.kd-topbar.animal-bar', {}, el('span', local('Match Body Part', 'Padankan Anggota Badan')),
         el('span', local('Page', 'Halaman'), ': ', pageEl), el('span', local('Score', 'Skor'), ': ', scoreEl)),
       el('p.animal-match-ins', local('Drag a line from the body part name to the correct picture!', 'Tarik garis dari nama anggota badan ke gambar yang betul!')),

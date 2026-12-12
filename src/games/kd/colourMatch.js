@@ -1,6 +1,6 @@
 /* Match the Colour – ported from the original Kiddora site: wooden word planks on the left,
  * paint cans on the right, joined with a rope. Two sets of four colours. */
-import { el } from '../../core/ui.js';
+import { el, cssUrl } from '../../core/ui.js';
 import { shuffle } from '../../core/scoring.js';
 import { say, header, backBtn, finishGame } from './n123kit.js';
 import { colours } from './colour.js';
@@ -27,7 +27,7 @@ export default function colourMatch(root, _config, api) {
   const right = el('div.colour-match-col.right');
   const canvas = el('canvas.match-canvas', { 'aria-hidden': 'true' });
   const wrapper = el('div.colour-match-wrapper', {}, canvas, el('div.colour-match-container', {}, left, right));
-  const game = el('div.kd.kd-colour-match', { style: { '--kd-plank': `url("${PLANK}")` } },
+  const game = el('div.kd.kd-colour-match', { style: { '--kd-plank': cssUrl(PLANK) } },
     h.title, h.pill,
     el('p.colour-match-ins', local('Tap a colour word, then match it with the correct colour.', 'Tekan perkataan warna, kemudian suaikan dengan warna yang betul.')),
     wrapper, backBtn(api, () => api.navigate(api.back)));

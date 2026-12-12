@@ -5,6 +5,7 @@
  * Uses the original pictures and recorded voices (public/images|audio/kiddora/…/money/).
  * The BM/EN button switches the game's language only, so the child keeps their place.
  */
+import { cssUrl } from '../../core/ui.js';
 import { shuffle } from '../../core/scoring.js';
 import { stopSpeaking, isSoundOn } from '../../core/audio.js';
 import './money.css';
@@ -46,8 +47,8 @@ export default function moneyGame(host, config, api) {
   const amount = (n) => `RM${(n / 100).toFixed(2)}`;
   const total = () => paid.reduce((s, v) => s + v, 0);
   const current = () => questions[index];
-  root.style.setProperty('--lme-bg', `url("${IMG}background.webp")`);
-  root.style.setProperty('--lme-people', `url("${IMG}people.webp")`);
+  root.style.setProperty('--lme-bg', cssUrl(`${IMG}background.webp`));
+  root.style.setProperty('--lme-people', cssUrl(`${IMG}people.webp`));
   root.style.setProperty('--lme-person-ratio', 0.6);
   const audio = new Audio(); audio.preload = 'auto'; audio.setAttribute('playsinline', '');
 

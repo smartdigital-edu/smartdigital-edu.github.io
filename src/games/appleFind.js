@@ -7,7 +7,7 @@
  * Config: { letters: ['A', …, 'Z'], rounds: 5, tree, apple }
  * Result: correct = right apples, total = right apples + wrong picks.
  */
-import { el } from '../core/ui.js';
+import { el, cssUrl } from '../core/ui.js';
 import { shuffle } from '../core/scoring.js';
 import './appleFind.css';
 
@@ -55,7 +55,7 @@ export default function appleFind(root, config, api) {
   const roundEl = el('span');
   const scoreEl = el('span');
   const ask = el('p.af-ask-text', { 'aria-live': 'polite' });
-  const tree = el('div.af-tree', { style: { backgroundImage: `url("${config.tree}")`, '--apple': `url("${config.apple}")` } });
+  const tree = el('div.af-tree', { style: { backgroundImage: `url("${config.tree}")`, '--apple': cssUrl(config.apple) } });
   const basket = el('div.af-basket', { 'aria-hidden': 'true' });
   root.append(el('div.af-game', {},
     el('div.af-bar', { role: 'status' }, el('span', {}, T.bar, ' ', el('span', { 'aria-hidden': 'true' }, '🍎')), roundEl, scoreEl),

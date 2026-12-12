@@ -3,7 +3,7 @@
  * Match Me). Same 15 shapes, colours, SVG drawings, texts, voice, timings and layout.
  * config.mode: 'learn' | 'match' | 'draw' | 'matchme'.
  */
-import { el } from '../../core/ui.js';
+import { el, cssUrl } from '../../core/ui.js';
 import { shuffle } from '../../core/scoring.js';
 import { backBtn, finishGame } from './n123kit.js';
 import { ropeMatch, audioButton } from './matchRope.js';
@@ -117,7 +117,7 @@ export default function shapesGame(root, config, api) {
     const right = el('div.colour-match-col.right');
     const canvas = el('canvas.match-canvas', { 'aria-hidden': 'true' });
     const wrapper = el('div.colour-match-wrapper', {}, canvas, el('div.colour-match-container', {}, left, right));
-    show(el(`div.kd.kd-colour-match.kd-shape-match${me ? '.kd-match-me' : ''}`, { style: { '--kd-plank': `url("${PLANK}")` } },
+    show(el(`div.kd.kd-colour-match.kd-shape-match${me ? '.kd-match-me' : ''}`, { style: { '--kd-plank': cssUrl(PLANK) } },
       title(me ? local('Match Me 🎨', 'Suaikan Saya 🎨') : local('Match the Shape 🔷', 'Suaikan Bentuk 🔷')),
       el('p.kd-sub.shape-ins', me
         ? local('Match the coloured shape with the same black-and-white shape.', 'Suaikan bentuk berwarna dengan bentuk hitam putih yang sama.')

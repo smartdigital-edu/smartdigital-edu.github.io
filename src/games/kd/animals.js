@@ -3,7 +3,7 @@
  * Find the Animal, Complete the Animal). Same lists, texts, voice rates, timings and layout.
  * config.mode: 'learn' | 'match' | 'find' | 'complete'.
  */
-import { el } from '../../core/ui.js';
+import { el, cssUrl } from '../../core/ui.js';
 import { shuffle } from '../../core/scoring.js';
 import { header, backBtn, finishGame } from './n123kit.js';
 import { animals, categories, completePool, distinctPics } from './animalData.js';
@@ -109,7 +109,7 @@ export default function animalsGame(root, config, api) {
     const right = el('div.colour-match-col.right');
     const canvas = el('canvas.match-canvas', { 'aria-hidden': 'true' });
     const wrapper = el('div.colour-match-wrapper', {}, canvas, el('div.colour-match-container', {}, left, right));
-    const game = el('div.kd.kd-colour-match.kd-animal-match', { style: { '--kd-plank': `url("${PLANK}")` } },
+    const game = el('div.kd.kd-colour-match.kd-animal-match', { style: { '--kd-plank': cssUrl(PLANK) } },
       el('div.kd-topbar.animal-bar', {}, el('span', local('Match Animal', 'Padan Haiwan')),
         el('span', local('Page: ', 'Halaman: '), pageEl), el('span', local('Score: ', 'Markah: '), scoreEl)),
       el('p.animal-match-ins', local('Drag a line from the animal name to the correct animal picture!',
