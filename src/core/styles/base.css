@@ -1008,3 +1008,10 @@ body:has(.home-designed) .app-main { padding-top: 23px; }
   .home-hi { font-size: 1.4rem; margin-top: 14px; }
   .home-designed .module-grid:has(.module-card.pic) { gap: 10px; }
 }
+/* home logo gently floats up and down (shadow shrinks as it rises) */
+.home-logo { animation: logoFloat 3s ease-in-out infinite; }
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); box-shadow: 0 6px 14px rgba(0, 0, 0, .3); }
+  50% { transform: translateY(-8px); box-shadow: 0 14px 18px rgba(0, 0, 0, .22); }
+}
+@media (prefers-reduced-motion: reduce) { .home-logo { animation: none; } }
