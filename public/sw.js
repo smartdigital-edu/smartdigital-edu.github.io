@@ -24,7 +24,8 @@ const MATCH = { ignoreVary: true };
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll([...new Set([...SHELL, ...PRECACHE])]))
+      // cache: 'reload' skips the browser's HTTP cache, so a new version never stores an old file.
+      .then((cache) => cache.addAll([...new Set([...SHELL, ...PRECACHE])].map((u) => new Request(u, { cache: 'reload' }))))
       .then(() => self.skipWaiting()),
   );
 });
@@ -43,6 +44,17 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // Firebase, fonts CDN etc.
+
+  // Pages and the web-app manifest (app name/icon used when installing): network first, so a renamed
+  // app is never installed under its old name; the cached copy is only the offline fallback.
+  const isManifest = url.pathname.endsWith('.webmanifest');
+  if (isManifest) {
+    event.respondWith(caches.open(CACHE).then((cache) => fetch(req, { cache: 'no-cache' }).then((res) => {
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    }).catch(async () => (await cache.match(req, MATCH)) || Response.error())));
+    return;
+  }
 
   if (req.mode === 'navigate') {
     event.respondWith(

@@ -45,7 +45,11 @@ export default defineConfig(({ mode }) => {
           for (const kind of ['images', 'audio']) {
             try { files.push(...walk(join(dir, kind, app)).map((f) => f.slice(dir.length + 1).split('\\').join('/'))); } catch { /* none for this app */ }
           }
-          const version = createHash('sha256').update(files.join('\n')).digest('hex').slice(0, 10);
+          // Version from file names AND contents: a picture or the manifest replaced under the same
+          // name (e.g. a new logo, the app renamed) still gets a fresh cache on the next visit.
+          const hash = createHash('sha256');
+          for (const f of files) { hash.update(f + '\n'); try { hash.update(readFileSync(join(dir, f))); } catch { /* listed but not on disk */ } }
+          const version = hash.digest('hex').slice(0, 10);
           const swPath = join(dir, 'sw.js');
           const sw = readFileSync(swPath, 'utf8')
             .replace("const APP = 'dev';", `const APP = ${JSON.stringify(stage ? `${app}-${stage}` : app)};`)
