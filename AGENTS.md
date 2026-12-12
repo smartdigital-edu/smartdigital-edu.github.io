@@ -1,0 +1,37 @@
+# Notes for coding agents (Codex, Claude Code, …)
+
+One Vite + vanilla JS codebase that builds two PWAs: **Kiddora** (bilingual EN/BM early learning, ages 3–6) and **Grammar Hub** (KSSR English grammar). Read `README.md` first, then `src/apps/kiddora/config.js`, `src/games/index.js` and `src/games/kd/`.
+
+## Current job: port the old Kiddora games natively
+
+Port every game from the old Kiddora site (https://bijakdigital21-lang.github.io/KIDDORA/, source: github.com/bijakdigital21-lang/KIDDORA, main code in `scripts/app-05-transport-*.js`) into this app, module by module.
+
+- **No iframe, bridge or redirect.** Copy the layout, questions, sounds (Web Audio, same notes), messages and sizes 1:1.
+- **Done:** ABC (8 games) and 123 (10 games). See `src/games/kd/` and the git log on `dev`.
+- **Next, in order:** Colour, Animals, Body Parts, Shapes, Transport, Fruit & Vegetable, Jobs, Colouring, Space, Puzzle, Emergency Hero, Money, Kiddy Reads. Then the old site's background music.
+
+### How a game is wired
+
+- Each game is an engine `(root, config, api)`, registered in `src/games/index.js` and added to its module in `config.js` with `act(...)`.
+- A module with `page: { title, sub }` gets the picture-card menu.
+- Shared styles are in `src/games/kd/kit.css`; shared helpers are in `src/games/kd/n123kit.js`.
+- Every game except the "Learn" ones calls `api.finish({ correct, total })`, which saves the score.
+- BM speech uses the recorded voice in `src/core/malayVoice.js`.
+
+### Pictures
+
+- The old site's own files and its Imgur pictures belong to the owner: copy them into `public/images/kiddora/` and add a row to `CREDITS.md`.
+- Google Images and Unsplash pictures must **not** be copied: use emoji instead.
+
+## Rules
+
+- **Testing:**
+  - After changes, run `npx vitest run` and `npm run e2e`.
+  - Test each game to the end in the browser (`npm run dev`; demo login `demo@kiddora.test` / `demo123`), on a phone-sized screen too.
+- **Git:**
+  - Commit each finished module on the `dev` branch.
+  - Don't push unless the owner says so. Pushing `dev` deploys staging, and `main` is the live site: release only when the owner says "release" or "push to prod".
+- **Security:**
+  - Never commit `.env`.
+  - Admin-approved emails only, no open sign-up.
+- **Talking to the owner:** they're not technical. Explain things simply, and check before saying something is done.
