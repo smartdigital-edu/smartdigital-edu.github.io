@@ -1,0 +1,39 @@
+/* Body Parts module – sizes measured from the original Kiddora site. */
+.kd-body .body-progress { font-weight: 800; background: #fff9c4; border-radius: 14px; padding: 9px 15px; display: inline-block; margin-top: 8px; color: #222; }
+.kd-body .body-learn-card { background: #fff3d6; border: 4px solid var(--kd-blue, #38b6ff); border-radius: 26px; padding: 18px; box-shadow: 0 8px 22px rgba(0,0,0,.12); width: min(100%, 520px); box-sizing: border-box; margin: 18px auto; }
+.kd-body .body-learn-visual { width: min(100%, 360px); aspect-ratio: 1; margin: 8px auto 14px; border-radius: 22px; overflow: hidden; background: #fff; }
+.kd-body .body-learn-visual img { width: 100%; height: 100%; object-fit: cover; display: block; max-width: none; }
+.kd-body .body-learn-name { font-family: 'Fredoka One', cursive; font-size: 2rem; color: #5e17eb; }
+.kd-body .body-learn-desc { font-weight: 800; color: #444; margin: 7px 0 10px; }
+.kd-body .body-question { font-family: 'Fredoka One', cursive; font-size: 1.45rem; background: rgba(240,244,248,.96); color: #222; border-radius: 16px; padding: 15px; margin: 15px auto 8px; max-width: 620px; }
+.kd-body-choose { width: min(100%, 650px); margin: 0 auto; }
+.kd-body-choose .animal-find-grid { max-width: 600px; }
+
+/* Label the Body Part */
+.kd-body-label { width: 100%; max-width: 1100px; margin: 0 auto; }
+.kd-body-label .lb-instruction { font-weight: 700; color: #fff; margin: 4px 0; }
+.kd-body-label .lb-picture { position: relative; width: min(100%, 573px); margin: 10px auto; aspect-ratio: 573 / 849; overflow: hidden; border-radius: 18px; background: #fff; container-type: inline-size; line-height: 0; user-select: none; -webkit-user-select: none; }
+.kd-body-label .lb-picture > img { position: absolute; width: 102.792%; max-width: none; height: auto; left: -1.39616%; top: -17.4323%; pointer-events: none; }
+.kd-body-label .lb-target { position: absolute; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 3px; border: 2px dashed #7925c7; border-radius: clamp(8px, 2.6cqw, 22px); background: #f9f3ff; box-shadow: 0 0 0 2px #fff; color: #67449d; font: 700 clamp(10px, 3.5cqw, 34px)/1.05 'Quicksand', sans-serif; touch-action: none; }
+.kd-body-label .lb-target.lb-filled { border: 2px solid #398e39; background: #eaffdf; color: #194d19; }
+.kd-body-label .lb-target.lb-over { background: #d8f9c7; border: 3px solid #48a329; box-shadow: 0 0 0 4px #9aeb71; }
+.kd-body-label .lb-target.lb-wrong { background: #ffe0e0; border-color: #dd3d3d; }
+.kd-body-label .lb-message { min-height: 2.5em; font-weight: 700; color: #fff; margin: 0; }
+.kd-body-label .lb-bank { position: sticky; bottom: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; background: #f3ecff; border: 2px solid #d7bffa; padding: 12px; border-radius: 18px; margin: 10px auto 22px; max-height: 26vh; overflow-y: auto; box-sizing: border-box; }
+.lb-choice { touch-action: none; user-select: none; -webkit-user-select: none; border: 2px solid #8e64dc; border-radius: 12px; background: #fff; color: #48277e; font: 700 16px 'Quicksand', sans-serif; padding: 10px 14px; cursor: grab; box-shadow: 0 3px 0 #d2b9f4; }
+.lb-choice:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.lb-choice.lb-dragging { opacity: .35; }
+.lb-ghost { position: fixed; z-index: 2147483647; pointer-events: none; transform: translate(-50%, -50%); box-shadow: 0 5px 20px rgba(0,0,0,.2); cursor: grabbing; }
+.kd-body-label .lb-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.kd-body-label .lb-reset { background: #ff5757; box-shadow: 0 5px 0 #c73e3e; }
+.lb-done { position: fixed; inset: 0; z-index: 2147483646; background: rgba(27,16,75,.74); display: flex; align-items: center; justify-content: center; text-align: center; }
+.lb-done-card { background: #fff; border: 6px solid #b88aff; border-radius: 30px; padding: 35px 55px; box-shadow: 0 15px 65px rgba(0,0,0,.27); color: #6839c2; font: 700 clamp(26px, 5vw, 56px) 'Fredoka One', sans-serif; animation: lb-pop .3s ease-out; }
+.lb-stars { font-size: clamp(30px, 6vw, 65px); margin-bottom: 15px; }
+@keyframes lb-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lb-done-card { animation: none; } }
+@media (max-width: 600px) {
+  .kd-body-label .lb-bank { gap: 7px; padding: 8px; }
+  .lb-choice { font-size: 15px; padding: 10px 12px; }
+  .lb-done-card { padding: 25px; }
+  .kd-body .body-learn-name { font-size: 1.7rem; }
+}

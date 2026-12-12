@@ -114,11 +114,12 @@ export default {
     },
     {
       id: 'body', tint: '#9B6BEA', image: 'images/kiddora/modules/body.webp', title: m('Body Parts', 'Anggota Badan'), emoji: '🧒', color: '#FFC6FF',
+      page: { title: m('Body Part Module 🧒', 'Modul Anggota Badan 🧒'), sub: m('Choose a body part activity!', 'Pilih aktiviti anggota badan!') },
       activities: [
-        act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnBody),
-        act('choose', m('Choose', 'Pilih'), '👆', 'multipleChoice', B.chooseBody),
-        act('match', m('Match', 'Padankan'), '🔗', 'matchLines', B.matchBody),
-        act('label', m('Label the Body Part', 'Labelkan Anggota Badan'), '🏷️', 'dragToSlot', B.labelBody),
+        act('learn', m('Learn the Body Part', 'Belajar Anggota Badan'), '📚', 'kdBody', () => ({ mode: 'learn' }), pic('body-learn', '#9B6BEA')),
+        act('choose', m('Choose the Body Part', 'Pilih Anggota Badan'), '👆', 'kdBody', () => ({ mode: 'choose' }), pic('body-choose', '#9B6BEA')),
+        act('match', m('Match the Body Part', 'Padankan Anggota Badan'), '🔗', 'kdBody', () => ({ mode: 'match' }), pic('body-match', '#9B6BEA')),
+        act('label', m('Label the Body Part', 'Label Anggota Badan'), '🏷️', 'kdBody', () => ({ mode: 'label' }), pic('body-label', '#9B6BEA')),
       ],
     },
     {
