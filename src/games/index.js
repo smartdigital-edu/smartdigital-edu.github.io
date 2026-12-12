@@ -17,6 +17,7 @@ const ENGINES = {
   // Games ported from the original Kiddora site (src/games/kd/)
   kdLearnAbc: () => import('./kd/learnAbc.js'),
   kdSpellItRight: () => import('./kd/spellItRight.js'),
+  kdChoo: () => import('./kd/choo.js'),
   colouring: () => import('./colouring.js'),
   spelling: () => import('./spelling.js'),
   buildSentence: () => import('./buildSentence.js'),

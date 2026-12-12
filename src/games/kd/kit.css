@@ -3,12 +3,12 @@
  * (cards, flashcards, buttons, fonts), measured from the old site and scoped to .kd.
  */
 @import '@fontsource/fredoka-one/400.css';
-@import '@fontsource/quicksand/400.css';
+@import '@fontsource/quicksand/500.css';
 @import '@fontsource/quicksand/700.css';
 
 .screen.play[class*='engine-kd'] > .screen-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .kd { --kd-yellow: #FFDE59; --kd-pink: #FF66C4; --kd-blue: #5CE1E6; --kd-green: #7ED957; --kd-purple: #C38FFF; --kd-dark: #2C3E50;
-  font-family: Quicksand, sans-serif; color: var(--kd-dark); text-align: center;
+  font-family: Quicksand, sans-serif; font-size: 16px; line-height: normal; color: var(--kd-dark); text-align: center;
   width: min(730px, 100%); margin: 45px auto 0; padding: 30px; box-sizing: border-box; animation: kdFadeIn .4s ease-in-out; }
 .kd *, .kd *::before, .kd *::after { box-sizing: border-box; }
 @keyframes kdFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
