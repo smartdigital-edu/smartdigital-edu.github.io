@@ -24,6 +24,7 @@
 | Planet pictures (`public/images/kiddora/kd/space/<planet>.webp`, `<planet>-body.webp`) | Solar System Scope / INOVE textures (https://www.solarsystemscope.com/textures/), made into shaded globes for the original Kiddora site | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) |
 | Puzzle menu picture and 19 puzzle pictures (`public/images/kiddora/activities/puzzle.webp`, `public/images/kiddora/kd/puzzle/`) | The original Kiddora site (owner's Imgur uploads) | Owned by the app owner |
 | Emergency Hero menu picture, 12 emergency pictures, logo and vehicle artwork, and recorded voices (`public/images/kiddora/activities/emergency-hero.webp`, `public/images/kiddora/kd/emergency/`, `public/audio/kiddora/emergency/`) | The original Kiddora site (owner's files) | Owned by the app owner |
+| Little Money Explorer menu picture, Malaysian coin and note pictures, shop background, customers, 20 shop items and recorded voices (`public/images/kiddora/activities/money-explorer.webp`, `public/images/kiddora/kd/money/`, `public/audio/kiddora/money/`) | The original Kiddora site (owner's files) | Owned by the app owner |
 | App icons | Original SVG (`scripts/icons/*.svg`), rendered to PNG with `npm run icons` | Same licence as this project |
 | Feedback sounds | Generated in the browser with the Web Audio API (`src/core/audio.js`) – no sound files | Same licence as this project |
 | Speech | The browser's Web Speech API voices; optional MP3s you add to `public/audio/` | Your own recordings |

@@ -5,7 +5,7 @@
  */
 import '@fontsource/fredoka/400.css';
 import '@fontsource/fredoka/600.css';
-import { B, M } from './builders.js';
+import { B } from './builders.js';
 import ciciTimes from './cici-timings.js';
 
 const m = (en, ms) => ({ en, ms });
@@ -183,12 +183,8 @@ export default {
     },
     {
       id: 'money', tint: '#F2705D', image: 'images/kiddora/modules/money.webp', title: m('Money', 'Duit'), emoji: '💰', color: '#FFE08A',
-      activities: [
-        act('know', m('Know Your Money', 'Kenali Duit'), '💵', 'shopScene', M.know),
-        act('more', m('Which Is More?', 'Mana Lebih Banyak?'), '⚖️', 'shopScene', M.more),
-        act('count', m('Count the Money', 'Kira Duit'), '🧮', 'shopScene', M.count),
-        act('pay', m('Pay the Shopkeeper', 'Bayar Penjual'), '🛒', 'shopScene', M.pay),
-      ],
+      activities: [act('explorer', m('Little Money Explorer', 'Little Money Explorer'), '💰', 'kdMoney', () => ({}), pic('money-explorer', '#F2705D'))],
+      direct: 'explorer',
     },
     { id: 'reads', tint: '#F2C46B', image: 'images/kiddora/modules/reads.webp', title: m('Kiddy Reads', 'Kiddy Membaca'), emoji: '📖', color: '#FFE9B5', comingSoon: true, activities: [] },
   ],
