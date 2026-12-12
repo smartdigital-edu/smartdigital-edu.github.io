@@ -751,46 +751,47 @@ body[data-app='kiddora'] .module-card.pic { color: var(--on-bg); }
 
 /* ---------- Kids slide-in menu (apps with mascotFly) ---------- */
 .app-menu:has(.km-brand) {
-  width: min(394px, 92vw); box-sizing: border-box; display: flex; flex-direction: column;
-  padding: max(24px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
-  background: radial-gradient(circle at 30% 75%, #26457f 0, transparent 55%), #223f78; color: #fff;
+  width: min(292px, 86vw); box-sizing: border-box; display: flex; flex-direction: column;
+  padding: max(20px, env(safe-area-inset-top)) 17px max(24px, env(safe-area-inset-bottom));
+  background: radial-gradient(circle at 30% 80%, #1a4a8c 0, transparent 60%), #133e79; color: #fff;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .45); /* dims the page behind the menu */
 }
 body[data-app] .app-menu:has(.km-brand) { color: #fff; }
 .km-close {
-  position: absolute; top: max(24px, env(safe-area-inset-top)); left: 22px; width: 76px; height: 72px;
-  border-radius: 16px; border: 2px solid #8fb2ff; background: #1d3a72; color: #fff;
-  font-size: 1.9rem; font-weight: 400; line-height: 1; cursor: pointer;
+  position: absolute; top: max(20px, env(safe-area-inset-top)); left: 18px; width: 52px; height: 48px;
+  border-radius: 10px; border: 1.5px solid rgba(143, 178, 255, .35); background: #163f7e; color: #fff;
+  font-size: 1.35rem; line-height: 1; cursor: pointer; box-shadow: 0 3px 8px rgba(0, 0, 0, .25);
 }
-.km-close:hover { background: #28498a; }
+.km-close:hover { background: #22508f; }
 .km-brand { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 4px; }
-.km-logo { width: 128px; height: 128px; border-radius: 50%; box-sizing: border-box; padding: 3px; border: 3px dashed #9bd86a; background: #f6efe0; }
-.km-name { margin-top: 18px; font-size: 2.15rem; font-weight: 700; line-height: 1.1; letter-spacing: .01em; text-transform: uppercase; color: #ffd84d; text-shadow: 0 3px 0 #1a2f5c, 0 4px 10px rgba(0, 0, 0, .3); }
-.km-sub { margin-top: 6px; font-size: 1.25rem; color: #c9d4ee; }
+.km-logo { width: 96px; height: 96px; border-radius: 50%; box-sizing: border-box; padding: 2px; border: 3px dashed #9bd86a; background: #f6efe0; }
+.km-name { margin-top: 12px; font-size: 1.6rem; font-weight: 700; line-height: 1.1; letter-spacing: .01em; text-transform: uppercase; color: #ffd84d; text-shadow: 0 2px 0 #1a2f5c, 0 3px 8px rgba(0, 0, 0, .3); }
+.km-sub { margin-top: 4px; font-size: .95rem; color: #c9d4ee; }
 .km-lang {
-  margin-top: 22px; padding: 14px 12px; border-radius: 18px; border: 2.5px solid #b18cf5;
-  background: rgba(255, 255, 255, .12); display: grid; justify-items: center; gap: 10px;
+  margin-top: 16px; padding: 9px 10px; border-radius: 12px; border: 2px solid #b18cf5;
+  background: rgba(255, 255, 255, .12); display: grid; justify-items: center; gap: 6px;
 }
-.km-lang-label { font-weight: 700; font-size: 1.15rem; color: #ffd84d; }
-.km-pills { display: flex; gap: 10px; }
+.km-lang-label { font-weight: 700; font-size: .88rem; color: #ffd84d; }
+.km-pills { display: flex; gap: 7px; }
 .km-pill {
-  min-width: 96px; min-height: 34px; padding: 2px 16px; border: 0; border-radius: 12px; cursor: pointer;
-  background: #5b6f9a; color: #fff; font: inherit; font-weight: 700; font-size: 1.15rem;
+  min-width: 70px; min-height: 26px; padding: 1px 12px; border: 0; border-radius: 9px; cursor: pointer;
+  background: #67758d; color: #fff; font: inherit; font-weight: 700; font-size: .88rem;
 }
-.km-pill.on { background: #ee6fc0; box-shadow: 0 0 14px rgba(238, 111, 192, .7); }
-.app-menu .km-list { list-style: none; margin: 22px 0 0; padding: 0; border-top: 0; display: grid; gap: 15px; }
-.app-menu .km-list.km-bottom { margin-top: auto; padding-top: 24px; gap: 22px; }
+.km-pill.on { background: #ff65c5; box-shadow: 0 0 10px rgba(255, 101, 197, .6); }
+.app-menu .km-list { list-style: none; margin: 15px 0 0; padding: 0; border-top: 0; display: grid; gap: 11px; }
+.app-menu .km-list.km-bottom { margin-top: auto; padding-top: 20px; gap: 16px; }
 .km-item {
-  display: flex; align-items: center; gap: 4px; width: 100%; box-sizing: border-box; min-height: 62px; padding: 12px 22px;
-  border: 0; border-radius: 18px; background: #34508a; text-align: left; text-decoration: none; cursor: pointer;
-  font: inherit; font-weight: 700; font-size: 1.4rem; line-height: 1.3; box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+  display: flex; align-items: center; width: 100%; box-sizing: border-box; min-height: 45px; padding: 8px 16px;
+  border: 0; border-radius: 12px; background: #2d5489; text-align: left; text-decoration: none; cursor: pointer;
+  font: inherit; font-weight: 700; font-size: 1.05rem; line-height: 1.3; box-shadow: 0 3px 8px rgba(0, 0, 0, .15);
   transition: transform .1s, filter .15s;
 }
 body[data-app] .app-menu .km-item { color: #fff; }
-.km-icon { font-family: var(--emoji); font-size: 1.25rem; margin-right: 6px; }
+.km-icon { font-family: var(--emoji); font-size: .95rem; margin-right: 6px; }
 .km-item:hover { filter: brightness(1.12); transform: translateX(3px); }
-.km-item.active { background: #ee70c1; }
-.km-item.wa { background: #62d26e; }
-.km-item.out { background: #d75747; }
+.km-item.active { background: #ff65c5; }
+.km-item.wa { background: #25d366; }
+.km-item.out { background: #e64c3b; }
 .km-close:focus-visible, .km-pill:focus-visible, .km-item:focus-visible { outline: 3px solid #ffd84d; outline-offset: 2px; }
 
 /* ---------- "Who's learning today?" (apps with mascotFly) ---------- */
