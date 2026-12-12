@@ -1,7 +1,7 @@
 /**
  * Learn ABC – ported from the original Kiddora site (startABC / renderABCFlashcard).
  * Same words, layout, buttons and voice lines. The original photos came from Google Images
- * and Unsplash, which the owner hasn't cleared for copying, so each word shows an emoji picture.
+ * and Unsplash; at the owner's request those photos are now copied into the app (emoji is the fallback).
  */
 import { el } from '../../core/ui.js';
 import './kit.css';
@@ -18,6 +18,8 @@ const MS = [['A', 'Ayam', '🐔'], ['B', 'Bola', '⚽'], ['C', 'Cicak', '🦎'],
   ['S', 'Susu', '🥛'], ['T', 'Topi', '🧢'], ['U', 'Ular', '🐍'], ['V', 'Van', '🚐'], ['W', 'Wisel', '📣'], ['X', 'X-ray', '🩻'],
   ['Y', 'Yoyo', '🪀'], ['Z', 'Zirafah', '🦒']];
 
+const slug = (w) => w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export default function learnAbc(root, _config, api) {
   const ms = api.lang === 'ms';
   const list = ms ? MS : EN;
@@ -27,6 +29,8 @@ export default function learnAbc(root, _config, api) {
   const progress = el('p.kd-sub', { 'aria-live': 'polite' });
   const letter = el('div.kd-letter');
   const pic = el('span.kd-emoji', { role: 'img' });
+  const photo = el('img', { alt: '', draggable: 'false' });
+  const box = el('div.kd-img', {}, photo);
   const caption = el('div.kd-caption');
   const listen = el('button.kd-sound', { type: 'button', onclick: () => say() }, ms ? '🔊 Dengar' : '🔊 Listen');
   const prev = el('button.kd-btn.red', { type: 'button', onclick: () => { api.sfx.matchGrab(); go(-1); } }, '⬅ Prev');
@@ -35,7 +39,7 @@ export default function learnAbc(root, _config, api) {
 
   root.append(el('div.kd', {},
     title, progress,
-    el('div.kd-flashcard', {}, letter, el('div.kd-img', {}, pic), caption, listen),
+    el('div.kd-flashcard', {}, letter, box, caption, listen),
     el('div.kd-nav', {}, prev, back, next)));
 
   const text = () => { const [l, w] = list[i]; return ms ? `${l} untuk ${w}` : `${l} is for ${w}`; };
@@ -46,6 +50,10 @@ export default function learnAbc(root, _config, api) {
     letter.textContent = l;
     pic.textContent = e;
     pic.setAttribute('aria-label', w);
+    photo.alt = w;
+    photo.onerror = () => box.replaceChildren(pic);
+    box.replaceChildren(photo);
+    photo.src = `images/kiddora/kd/abc/${ms ? 'learn-ms' : 'learn-en'}/${slug(w)}.webp`;
     caption.textContent = text();
     prev.hidden = i === 0;
     next.textContent = i === list.length - 1 ? (ms ? 'Tamat 🏁' : 'Finish 🏁') : 'Next ➡';

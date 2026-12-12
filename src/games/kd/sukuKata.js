@@ -2,7 +2,7 @@
  * Bijak Suku Kata – ported from the original Kiddora site (openBijakSukuKataMenu / startBijakSukuKata2).
  * Same menu ("Aktiviti 1"), 40 words, 5 sets of 4 pictures, drag (or tap) the right second syllable
  * onto the wooden plank, same wording, sounds, applause and "ALL DONE!" popup. The original photos
- * (Google Images) aren't cleared for copying, so each word shows an emoji. Score saves at the end.
+ * (Google Images) are copied into the app at the owner's request; emoji is the fallback. Score saves at the end.
  */
 import { el, clear } from '../../core/ui.js';
 import { shuffle } from '../../core/scoring.js';
@@ -98,7 +98,8 @@ export default function sukuKata(root, _config, api) {
       const decoy = pairs.find((p) => p.key !== index && p.second !== correct.second) || pairs.find((p) => p.key !== index);
       const options = el('div.suku2-options', {}, ...shuffle([correct, decoy]).map((p) => choice(p.second)));
       const row = el('div.suku2-row', { 'data-second': item.second, 'data-word': item.word },
-        el('div.suku2-pic', {}, el('span.kd-emoji', { role: 'img', 'aria-label': item.word }, item.pic)),
+        el('div.suku2-pic', {}, el('img.suku2-photo', { src: `images/kiddora/kd/abc/suku/${item.word}.webp`, alt: item.word, draggable: 'false',
+          onerror: (e) => e.currentTarget.replaceWith(el('span.kd-emoji', { role: 'img', 'aria-label': item.word }, item.pic)) })),
         el('div.suku2-plank', {}, first, drop), options);
       return row;
     }));

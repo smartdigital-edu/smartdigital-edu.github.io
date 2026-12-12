@@ -1,7 +1,7 @@
 /**
  * Spell it Right – ported from the original Kiddora site (startSpellItRight / beginSpellSession).
  * Same 25 words, 5/10/15/20 choice, spelled-out letters, tap-the-letters game and messages.
- * The original photos (Google Images) aren't cleared for copying, so each word shows an emoji.
+ * Each word shows the original site's photo (copied at the owner's request); emoji is the fallback.
  * The score is now saved to the learner's account at the end.
  */
 import { el, clear } from '../../core/ui.js';
@@ -35,6 +35,7 @@ export default function spellItRight(root, _config, api) {
   // ---- game area ----
   const progress = el('span'); const scoreEl = el('span');
   const pic = el('span.kd-emoji', { role: 'img' });
+  const photo = el('img.kd-spell-photo', { alt: '', draggable: 'false' });
   const word = el('div.kd-spell-word');
   const ins = el('div.kd-spell-ins', { 'aria-live': 'polite' });
   const slots = el('div.kd-spell-slots');
@@ -45,7 +46,7 @@ export default function spellItRight(root, _config, api) {
   const game = el('div', {},
     el('div.kd-topbar', {}, el('span', 'Word ', progress), el('span', '⭐ ', scoreEl)),
     el('div.kd-card', {},
-      el('div.kd-spell-pic', {}, pic), word, ins,
+      el('div.kd-spell-pic', {}, photo), word, ins,
       el('button.kd-sound', { type: 'button', onclick: () => spellOut(current()[0]) }, '🔊 Hear again'),
       slots, bank, feedback, next, retry));
 
@@ -77,6 +78,10 @@ export default function spellItRight(root, _config, api) {
     progress.textContent = `${index + 1} / ${session.length}`;
     scoreEl.textContent = score;
     pic.textContent = e; pic.setAttribute('aria-label', w.toLowerCase());
+    photo.alt = w.toLowerCase();
+    photo.onerror = () => photo.replaceWith(pic);
+    if (!photo.isConnected) pic.replaceWith(photo);
+    photo.src = `images/kiddora/kd/abc/spell/${w.toLowerCase()}.webp`;
     word.textContent = w.split('').join('   ');
     ins.textContent = `Listen: ${w.split('').join(' - ')}`;
     feedback.textContent = ''; next.hidden = true; retry.hidden = true;

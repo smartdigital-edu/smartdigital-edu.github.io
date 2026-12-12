@@ -12,6 +12,7 @@
 | Colour menu pictures, sock photographs, crayon photo and crayon box (`public/images/kiddora/activities/colour-*.jpeg`, `public/images/kiddora/kd/colour/`) | Original Kiddora site files and menu pictures (Imgur), supplied by the app owner | Owner's own assets |
 | Animal menu pictures and Complete the Animal pictures (`public/images/kiddora/activities/animals-*.webp`, `public/images/kiddora/kd/animals/`) | Original Kiddora site menu and game pictures (Imgur), supplied by the app owner | Owner's own assets |
 | Animal photos for Learn, Match and Find (`public/images/kiddora/kd/animals/photos/`) | Thumbnails the original Kiddora site loaded from Google Images (one from Bing); copied at the app owner's request, who accepts responsibility for their use | Third-party photos, rights not verified |
+| Learn ABC, Spell it Right and Bijak Suku Kata photos (`public/images/kiddora/kd/abc/`) | Pictures the original Kiddora site loaded from Google Images and Unsplash; copied at the app owner's request, who accepts responsibility for their use | Third-party photos, rights not verified |
 | App icons | Original SVG (`scripts/icons/*.svg`), rendered to PNG with `npm run icons` | Same licence as this project |
 | Feedback sounds | Generated in the browser with the Web Audio API (`src/core/audio.js`) – no sound files | Same licence as this project |
 | Speech | The browser's Web Speech API voices; optional MP3s you add to `public/audio/` | Your own recordings |
