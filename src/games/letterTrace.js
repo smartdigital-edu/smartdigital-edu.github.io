@@ -282,52 +282,78 @@ export default function letterTrace(root, config, api) {
   };
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   let tracing = false;
+  let down = false; // finger / pen / mouse is on the paper (it may be between strokes)
+  const pointAt = (st) => st.pts[Math.min(st.pts.length - 1, Math.round((st.done / st.len) * (st.pts.length - 1)))];
+  // A pen (Apple Pencil, stylus) or finger is less exact than a mouse: catch it from further away.
+  const reach = (e) => (e.pointerType === 'mouse' ? 15 : 22);
 
-  paper.addEventListener('pointerdown', (e) => {
+  /** Start (or pick up again) the current stroke if the pointer is near where the ink stopped. */
+  function tryStart(e, p, { quiet = false } = {}) {
     const s = strokes[current];
-    if (!s || showAnim) return;
-    e.preventDefault();
-    const p = toPaper(e);
-    const at = s.pts[Math.min(s.pts.length - 1, Math.round((s.done / s.len) * (s.pts.length - 1)))];
-    if (dist(p, at) > (s.tap ? 16 : 15)) {
-      hint.textContent = T.start;
-      s.dotEl?.classList.remove('lt-wiggle'); void s.dotEl?.getBBox(); s.dotEl?.classList.add('lt-wiggle');
-      return;
+    if (!s || showAnim) return false;
+    if (dist(p, pointAt(s)) > reach(e)) {
+      if (!quiet) {
+        hint.textContent = T.start;
+        s.dotEl?.classList.remove('lt-wiggle'); void s.dotEl?.getBBox(); s.dotEl?.classList.add('lt-wiggle');
+      }
+      return false;
     }
-    if (s.tap) { strokeComplete(); return; }
+    if (s.tap) { strokeComplete(); return true; }
     tracing = true;
     hint.textContent = '';
+    return true;
+  }
+
+  /** Move the ink along the stroke to follow the pointer. */
+  function follow(e, p) {
+    const s = strokes[current];
+    // look ahead of what is already traced (further for quick pen strokes); never jump far
+    const from = Math.round((s.done / s.len) * (s.pts.length - 1));
+    const to = Math.min(s.pts.length - 1, from + 40);
+    let best = -1; let bestD = Infinity;
+    for (let i = from; i <= to; i += 1) {
+      const d = dist(p, s.pts[i]);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    if (bestD > s.width * (e.pointerType === 'mouse' ? 1.25 : 1.5)) { // wandered off: stop the ink, keep what is done
+      tracing = false;
+      retried.add(`${kase}:${sets[kase][index]}`);
+      hint.textContent = T.stay;
+      api.sfx.tap();
+      return;
+    }
+    if (s.pts[best].d > s.done) setDone(s, s.pts[best].d);
+    // done: the next stroke lights up, and the pen can slide straight onto it without lifting
+    if (s.done >= s.len - 2) { tracing = false; strokeComplete(); }
+  }
+
+  paper.addEventListener('pointerdown', (e) => {
+    if (!strokes[current] || showAnim) return;
+    e.preventDefault();
+    down = true;
     try { paper.setPointerCapture(e.pointerId); } catch { /* synthetic or already released pointer */ }
+    tryStart(e, toPaper(e));
   });
   paper.addEventListener('pointermove', (e) => {
-    if (!tracing) return;
-    const s = strokes[current];
+    if (!down || !strokes[current]) return;
     const list = e.getCoalescedEvents?.();
     const events = list && list.length ? list : [e];
     for (const ev of events) {
+      if (!strokes[current]) return;
       const p = toPaper(ev);
-      // look a little ahead of what is already traced; never jump to a far part of the stroke
-      const from = Math.round((s.done / s.len) * (s.pts.length - 1));
-      const to = Math.min(s.pts.length - 1, from + 22);
-      let best = -1; let bestD = Infinity;
-      for (let i = from; i <= to; i += 1) {
-        const d = dist(p, s.pts[i]);
-        if (d < bestD) { bestD = d; best = i; }
-      }
-      if (bestD > s.width * 1.25) { // wandered off the stroke: stop the ink, keep what is done
-        tracing = false;
-        retried.add(`${kase}:${sets[kase][index]}`);
-        hint.textContent = T.stay;
-        api.sfx.tap();
-        return;
-      }
-      if (s.pts[best].d > s.done) setDone(s, s.pts[best].d);
-      if (s.done >= s.len - 2) { tracing = false; strokeComplete(); return; }
+      // pen still down but not tracing (between strokes, or slipped off): pick up again when it is back on the ink
+      if (!tracing && !tryStart(e, p, { quiet: true })) continue;
+      if (tracing) follow(e, p);
     }
   });
-  const up = () => { tracing = false; };
+  const up = () => { tracing = false; down = false; };
   paper.addEventListener('pointerup', up);
   paper.addEventListener('pointercancel', up);
+  paper.addEventListener('lostpointercapture', up);
+  // iPad / iPhone: stop the page scrolling, the magnifier or text selection while writing
+  const noScroll = (e) => { if (e.cancelable) e.preventDefault(); };
+  paper.addEventListener('touchstart', noScroll, { passive: false });
+  paper.addEventListener('touchmove', noScroll, { passive: false });
 
   /* ---------- show me: a hand traces the remaining strokes ---------- */
   function showMe() {
