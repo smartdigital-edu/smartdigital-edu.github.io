@@ -82,7 +82,8 @@ function drawRope(ctx, start, end, startItem, endItem, vis, inset) {
  * Cards are `[data-side="left|right"][data-key]`. Calls `onTry(from, to)` when a rope is dropped
  * on a card of the other side; return true to keep the rope (a correct match).
  */
-export function ropeMatch({ wrapper, canvas, selector = '.rope-item[data-side]', visual, inset = 0, onGrab, onTry }) {
+// plain: straight lines instead of the rope (the original's Match Me) – pink while dragging, purple once matched.
+export function ropeMatch({ wrapper, canvas, selector = '.rope-item[data-side]', visual, inset = 0, onGrab, onTry, plain = false }) {
   const vis = (item) => visualOf(item, visual);
   const lines = [];
   let active = null, dragX = 0, dragY = 0, eyeletSize = '';
@@ -91,7 +92,12 @@ export function ropeMatch({ wrapper, canvas, selector = '.rope-item[data-side]',
     const w = wrapper.getBoundingClientRect(), r = el.getBoundingClientRect();
     return { x: r.left + r.width / 2 - w.left, y: r.top + r.height / 2 - w.top };
   };
+  function line(ctx, a, b, colour) {
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = colour; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.stroke();
+  }
   function syncEyelets() {
+    if (plain) return;
     const items = wrapper.querySelectorAll(selector);
     const size = `${wrapper.clientWidth}x${wrapper.clientHeight}`;
     if (items.length && eyeletSize === size && items[0].querySelector(':scope > .matching-eyelet')) return;
@@ -114,6 +120,11 @@ export function ropeMatch({ wrapper, canvas, selector = '.rope-item[data-side]',
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     syncEyelets();
+    if (plain) {
+      lines.forEach(([from, to]) => line(ctx, centre(from), centre(to), '#5E17EB'));
+      if (active) line(ctx, centre(active), { x: dragX, y: dragY }, '#FF66C4');
+      return;
+    }
     lines.forEach(([from, to]) => drawRope(ctx, centre(from), centre(to), from, to, vis, inset));
     if (active) drawRope(ctx, centre(active), { x: dragX, y: dragY }, active, null, vis, inset);
   }

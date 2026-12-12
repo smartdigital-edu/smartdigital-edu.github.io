@@ -124,11 +124,12 @@ export default {
     },
     {
       id: 'shapes', tint: '#F6B52C', image: 'images/kiddora/modules/shapes.webp', title: m('Shapes', 'Bentuk'), emoji: '🔺', color: '#BDB2FF',
+      page: { title: m('Shape Module 🔷', 'Modul Bentuk 🔷'), sub: m('Choose a fun shape activity!', 'Pilih aktiviti bentuk yang menyeronokkan!') },
       activities: [
-        act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnShapes),
-        act('match', m('Match', 'Padankan'), '🔗', 'matchLines', B.matchShapes),
-        act('draw', m('Draw the Shape', 'Lukis Bentuk'), '✍️', 'tracing', B.drawShape),
-        act('matchme', m('Match Me', 'Padankan Saya'), '🎯', 'matchLines', B.matchMe),
+        act('learn', m('Learn the Shape', 'Belajar Bentuk'), '📚', 'kdShapes', () => ({ mode: 'learn' }), pic('shapes-learn', '#F6B52C')),
+        act('match', m('Match the Shape', 'Suaikan Bentuk'), '🔗', 'kdShapes', () => ({ mode: 'match' }), pic('shapes-match', '#F6B52C')),
+        act('draw', m('Draw the Shape', 'Lukis Bentuk'), '✍️', 'kdShapes', () => ({ mode: 'draw' }), pic('shapes-draw', '#F6B52C')),
+        act('matchme', m('Match Me', 'Suaikan Saya'), '🎯', 'kdShapes', () => ({ mode: 'matchme' }), pic('shapes-matchme', '#F6B52C')),
       ],
     },
     {
