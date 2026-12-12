@@ -74,6 +74,15 @@ export default {
       ],
     },
     {
+      id: 'animals', tint: '#6CBF3A', image: 'images/kiddora/modules/animals.webp', title: m('Animals', 'Haiwan'), emoji: '🐘', color: '#CAFFBF',
+      activities: [
+        act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnAnimals),
+        act('match', m('Match', 'Padankan'), '🔗', 'matchLines', B.matchAnimals),
+        act('find', m('Find', 'Cari'), '🔍', 'findIt', B.findAnimal),
+        act('complete', m('Complete the Animal', 'Lengkapkan Haiwan'), '🧩', 'dragToSlot', B.completeAnimal),
+      ],
+    },
+    {
       id: 'colour', tint: '#4AA8F0', image: 'images/kiddora/modules/colour.webp', title: m('Colour', 'Warna'), emoji: '🌈', color: '#FFADAD',
       activities: [
         act('learn', m('Learn Colour', 'Belajar Warna'), '📚', 'learnCards', B.learnColour),
@@ -95,19 +104,12 @@ export default {
       ],
     },
     {
-      id: 'animals', tint: '#6CBF3A', image: 'images/kiddora/modules/animals.webp', title: m('Animals', 'Haiwan'), emoji: '🐘', color: '#CAFFBF',
+      id: 'shapes', tint: '#F6B52C', image: 'images/kiddora/modules/shapes.webp', title: m('Shapes', 'Bentuk'), emoji: '🔺', color: '#BDB2FF',
       activities: [
-        act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnAnimals),
-        act('match', m('Match', 'Padankan'), '🔗', 'matchLines', B.matchAnimals),
-        act('find', m('Find', 'Cari'), '🔍', 'findIt', B.findAnimal),
-        act('complete', m('Complete the Animal', 'Lengkapkan Haiwan'), '🧩', 'dragToSlot', B.completeAnimal),
-      ],
-    },
-    {
-      id: 'food', tint: '#F06292', image: 'images/kiddora/modules/food.webp', title: m('Fruit & Vegetable', 'Buah & Sayur'), emoji: '🍎', color: '#FDFFB6',
-      activities: [
-        act('fruit', m('Learn Fruit', 'Belajar Buah'), '📚', 'learnCards', B.learnFruit),
-        act('sort', m('Fruit or Vegetable', 'Buah atau Sayur'), '🧺', 'sortBuckets', B.fruitOrVeg),
+        act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnShapes),
+        act('match', m('Match', 'Padankan'), '🔗', 'matchLines', B.matchShapes),
+        act('draw', m('Draw the Shape', 'Lukis Bentuk'), '✍️', 'tracing', B.drawShape),
+        act('matchme', m('Match Me', 'Padankan Saya'), '🎯', 'matchLines', B.matchMe),
       ],
     },
     {
@@ -119,14 +121,26 @@ export default {
       ],
     },
     {
-      id: 'shapes', tint: '#F6B52C', image: 'images/kiddora/modules/shapes.webp', title: m('Shapes', 'Bentuk'), emoji: '🔺', color: '#BDB2FF',
+      id: 'food', tint: '#F06292', image: 'images/kiddora/modules/food.webp', title: m('Fruit & Vegetable', 'Buah & Sayur'), emoji: '🍎', color: '#FDFFB6',
       activities: [
-        act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnShapes),
-        act('match', m('Match', 'Padankan'), '🔗', 'matchLines', B.matchShapes),
-        act('draw', m('Draw the Shape', 'Lukis Bentuk'), '✍️', 'tracing', B.drawShape),
-        act('matchme', m('Match Me', 'Padankan Saya'), '🎯', 'matchLines', B.matchMe),
+        act('fruit', m('Learn Fruit', 'Belajar Buah'), '📚', 'learnCards', B.learnFruit),
+        act('sort', m('Fruit or Vegetable', 'Buah atau Sayur'), '🧺', 'sortBuckets', B.fruitOrVeg),
       ],
     },
+    {
+      id: 'jobs', tint: '#4A8FE6', image: 'images/kiddora/modules/jobs.webp', title: m('Jobs & Professions', 'Pekerjaan'), emoji: '🧑‍🚒', color: '#FFD6A5',
+      activities: [act('learn', m('Jobs & Professions', 'Pekerjaan'), '📚', 'learnCards', B.jobs)],
+      direct: 'learn',
+    },
+    {
+      id: 'colouring', tint: '#2D9CF0', image: 'images/kiddora/modules/colouring.webp', title: m('Colouring', 'Mewarna'), emoji: '🖍️', color: '#9BF6FF',
+      activities: [act('book', m('Colouring', 'Mewarna'), '🎨', 'colouring', B.colouring)],
+      direct: 'book',
+    },
+    // Coming soon (comingSoon: true): picture tile only, not playable yet.
+    { id: 'space', tint: '#7B5CE0', image: 'images/kiddora/modules/space.webp', title: m('Space Adventure', 'Pengembaraan Angkasa'), emoji: '🚀', color: '#9B8CFF', comingSoon: true, activities: [] },
+    { id: 'puzzle', tint: '#F7931E', image: 'images/kiddora/modules/puzzle.webp', title: m('Puzzle', 'Teka-teki'), emoji: '🧩', color: '#8CC8FF', comingSoon: true, activities: [] },
+    { id: 'emergency', tint: '#2BB3A3', image: 'images/kiddora/modules/emergency.webp', title: m('Emergency Hero', 'Wira Kecemasan'), emoji: '🚑', color: '#7ED6C4', comingSoon: true, activities: [] },
     {
       id: 'money', tint: '#F2705D', image: 'images/kiddora/modules/money.webp', title: m('Money', 'Duit'), emoji: '💰', color: '#FFE08A',
       activities: [
@@ -136,20 +150,6 @@ export default {
         act('pay', m('Pay the Shopkeeper', 'Bayar Penjual'), '🛒', 'shopScene', M.pay),
       ],
     },
-    {
-      id: 'jobs', tint: '#4A8FE6', image: 'images/kiddora/modules/jobs.webp', title: m('Jobs & Professions', 'Pekerjaan'), emoji: '🧑‍🚒', color: '#FFD6A5',
-      activities: [act('learn', m('Jobs & Professions', 'Pekerjaan'), '📚', 'learnCards', B.jobs)],
-      direct: 'learn',
-    },
-    {
-      id: 'colouring', tint: '#C49AF0', image: 'images/kiddora/modules/colouring.webp', title: m('Colouring', 'Mewarna'), emoji: '🖍️', color: '#9BF6FF',
-      activities: [act('book', m('Colouring', 'Mewarna'), '🎨', 'colouring', B.colouring)],
-      direct: 'book',
-    },
-    // Coming soon: picture tile only, not playable yet.
-    { id: 'emergency', tint: '#2BB3A3', image: 'images/kiddora/modules/emergency.webp', title: m('Emergency Hero', 'Wira Kecemasan'), emoji: '🚑', color: '#7ED6C4', comingSoon: true, activities: [] },
-    { id: 'puzzle', tint: '#4A90E2', image: 'images/kiddora/modules/puzzle.webp', title: m('Puzzle', 'Teka-teki'), emoji: '🧩', color: '#8CC8FF', comingSoon: true, activities: [] },
-    { id: 'space', tint: '#7B5CE0', image: 'images/kiddora/modules/space.webp', title: m('Space Adventure', 'Pengembaraan Angkasa'), emoji: '🚀', color: '#9B8CFF', comingSoon: true, activities: [] },
     { id: 'reads', tint: '#F2C46B', image: 'images/kiddora/modules/reads.webp', title: m('Kiddy Reads', 'Kiddy Membaca'), emoji: '📖', color: '#FFE9B5', comingSoon: true, activities: [] },
   ],
 };
