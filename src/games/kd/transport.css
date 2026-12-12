@@ -97,3 +97,8 @@
   .transport-zone-title { font-size: .91rem; margin-bottom: 5px; }
   .transport-zone-items { gap: 3px; }
 }
+
+/* Fruit or Vegetable? – the same board with two plain boxes */
+.transport-sort-zones.food-zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.transport-sort-zone.food-zone { background: rgba(255, 255, 255, .88); min-height: 306px; }
+@media (max-width: 768px) { .transport-sort-zone.food-zone { min-height: 190px; } .food-zones .transport-zone-items { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

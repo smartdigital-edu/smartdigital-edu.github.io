@@ -24,6 +24,7 @@ const ENGINES = {
   kdBody: () => import('./kd/body.js'),
   kdShapes: () => import('./kd/shapes.js'),
   kdTransport: () => import('./kd/transport.js'),
+  kdFood: () => import('./kd/food.js'),
   kdSpellItRight: () => import('./kd/spellItRight.js'),
   kdChoo: () => import('./kd/choo.js'),
   kdSukuKata: () => import('./kd/sukuKata.js'),

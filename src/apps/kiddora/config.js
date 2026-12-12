@@ -144,9 +144,11 @@ export default {
     },
     {
       id: 'food', tint: '#F06292', image: 'images/kiddora/modules/food.webp', title: m('Fruit & Vegetable', 'Buah & Sayur'), emoji: '🍎', color: '#FDFFB6',
+      page: { title: m('Food Module 🍎🥕', 'Modul Makanan 🍎🥕'), sub: m('Choose a fun food activity!', 'Pilih aktiviti makanan yang menyeronokkan!') },
       activities: [
-        act('fruit', m('Learn Fruit', 'Belajar Buah'), '📚', 'learnCards', B.learnFruit),
-        act('sort', m('Fruit or Vegetable', 'Buah atau Sayur'), '🧺', 'sortBuckets', B.fruitOrVeg),
+        act('fruit', m('Learn Fruit', 'Belajar Buah'), '📚', 'kdFood', () => ({ mode: 'fruit' }), pic('food-fruit', '#F06292')),
+        act('vegetable', m('Learn Vegetable', 'Belajar Sayur'), '🥕', 'kdFood', () => ({ mode: 'vegetable' }), pic('food-vegetable', '#F06292')),
+        act('sort', m('Fruit or Vegetable?', 'Buah atau Sayur?'), '🧺', 'kdFood', () => ({ mode: 'sort' }), pic('food-sort', '#F06292')),
       ],
     },
     {
