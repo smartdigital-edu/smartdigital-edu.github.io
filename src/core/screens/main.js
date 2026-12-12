@@ -17,6 +17,7 @@ const findModule = (id) => session.app.modules.find((m) => m.id === id);
 export function homeScreen() {
   const p = session.profile;
   const app = session.app;
+  if (app.home) return designedHome(app, p);
   show(el('section.screen.home', {},
     el('div.home-hello', {},
       el('span.avatar.big', { 'aria-hidden': 'true' }, p.avatar),
@@ -26,6 +27,18 @@ export function homeScreen() {
       el('a.btn.secondary.small', { href: '#/profiles' }, el('span.btn-icon', { 'aria-hidden': 'true' }, '🔄'), t('profiles.switch'))),
     el('ul.module-grid', {}, app.modules.map((m) => el('li', {}, moduleTile(m, app)))),
     (app.decor || []).map(decoration)));
+}
+
+/** Home with its own design (Kiddora): logo badge, big greeting, picture tiles, corner monsters. */
+function designedHome(app, p) {
+  const h = app.home;
+  show(el('section.screen.home.home-designed', {},
+    h.monsters.map((mo) => el(`img.home-monster.${mo.corner}`, { src: mo.src, alt: '', 'aria-hidden': 'true', draggable: 'false' })),
+    el('div.home-head', {},
+      el('img.home-logo', { src: h.logo, alt: app.name, width: 78, height: 78, draggable: 'false' }),
+      el('h1.home-hi', { tabindex: '-1' }, tx(h.hello).replace('{name}', p.name), ' ', el('span.wave', { 'aria-hidden': 'true' }, '👋')),
+      el('p.home-pick', tx(h.pick))),
+    el('ul.module-grid', {}, app.modules.map((m) => el('li', {}, moduleTile(m, app))))));
 }
 
 let greetedProfile = null;

@@ -43,6 +43,17 @@ export default {
     },
     { src: 'images/kiddora/paws.webp', side: 'right' },
   ],
+  /** Home screen design: round logo badge, "Hi {name}! 👋", and monsters peeking in from three corners. */
+  home: {
+    logo: 'images/kiddora/home/logo-badge.webp',
+    hello: m('Hi {name}!', 'Hai {name}!'),
+    pick: m('Pick a fun module below to start learning!', 'Pilih modul yang seronok di bawah untuk mula belajar!'),
+    monsters: [
+      { src: 'images/kiddora/home/monster-top.webp', corner: 'top-right' },
+      { src: 'images/kiddora/home/monster-left.webp', corner: 'bottom-left' },
+      { src: 'images/kiddora/home/monster-right.webp', corner: 'bottom-right' },
+    ],
+  },
   avatars: ['🦁', '🐼', '🐰', '🦊', '🐯', '🐨', '🐸', '🐵', '🦄', '🐙', '🐥', '🐶'],
   levels: [3, 4, 5, 6].map((n) => ({ value: n, label: m(`Age ${n}`, `Umur ${n}`) })),
   modules: [

@@ -959,3 +959,52 @@ body[data-app] .pg-panel .pg-settings summary { color: var(--pg-muted); }
   .activity-grid.pics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
   .activity-card.pic { min-height: 0; }
 }
+
+/* ---------- Designed home (Kiddora): floating menu + sound buttons, logo badge, greeting, corner monsters ---------- */
+body:has(.home-designed) { background: #0a2e66; }
+body:has(.home-designed) .app-header {
+  background: none; box-shadow: none; pointer-events: none;
+  padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 8px; padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
+}
+body:has(.home-designed) .app-header > * { pointer-events: auto; }
+body:has(.home-designed) .app-header :is(.logo, .lang-btn, a.icon-btn) { visibility: hidden; }
+body:has(.home-designed) .app-header .logo { pointer-events: none; }
+body:has(.home-designed) .menu-toggle {
+  min-width: 44px; width: 44px; height: 42px; padding: 0; border: 0; border-radius: 10px;
+  background: #1c4a8f; color: #fff; font-size: 1.05rem; box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
+}
+body:has(.home-designed) .header-actions { flex-direction: row-reverse; } /* sound button stays at the far right */
+body:has(.home-designed) .header-actions > button:not(.lang-btn) {
+  min-width: 42px; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%;
+  background: #fff; font-size: 1.05rem; box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
+}
+body:has(.home-designed) .app-main { padding-top: 23px; }
+.home-designed { position: relative; }
+.home-designed > :not(.home-monster) { position: relative; z-index: 1; }
+.home-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 18px; }
+.home-logo { width: 78px; height: 78px; border-radius: 50%; display: block; box-shadow: 0 6px 14px rgba(0, 0, 0, .3); }
+.home-hi {
+  margin: 20px 0 0; font-size: 1.65rem; font-weight: 700; line-height: 1.2; outline: none;
+  color: #6c3cf0; text-shadow: 0 0 6px rgba(190, 170, 255, .85), 0 0 1px #fff;
+}
+.home-hi .wave { display: inline-block; text-shadow: none; }
+.home-pick {
+  margin: 2px 0 0; font-size: .9rem; font-weight: 600; color: #d6d9e6;
+  text-shadow: -1px -1px 0 #2a2f3f, 1px -1px 0 #2a2f3f, -1px 1px 0 #2a2f3f, 1px 1px 0 #2a2f3f;
+}
+.home-designed .module-grid:has(.module-card.pic) { max-width: 626px; gap: 14px; }
+.home-designed .module-img { padding: 7%; border-radius: 12%; box-shadow: 0 6px 14px rgba(0, 0, 0, .3); }
+/* full colour "coming soon" tiles, as in the design (tapping still says "Coming soon") */
+.home-designed .module-card.soon .module-img { filter: none; }
+.home-designed .soon-ribbon { display: none; }
+/* monsters peek in from three corners, behind the tiles */
+.screen.home.home-designed > .home-monster { position: fixed; z-index: 0; width: auto; pointer-events: none; user-select: none; animation: monsterIn .8s cubic-bezier(.2, 1.4, .4, 1) both; }
+.home-monster.top-right { top: 0; right: 0; height: min(14.9vh, 22vw); --from: translate(0, -100%); }
+.home-monster.bottom-left { left: 0; bottom: 0; height: min(47.2vh, 34vw); --from: translate(-100%, 0); animation-delay: .1s; }
+.home-monster.bottom-right { right: 0; bottom: 0; height: min(21.9vh, 30vw); --from: translate(0, 100%); animation-delay: .2s; }
+@keyframes monsterIn { from { transform: var(--from); } }
+@media (prefers-reduced-motion: reduce) { .home-monster { animation: none; } }
+@media (max-width: 640px) {
+  .home-hi { font-size: 1.4rem; margin-top: 14px; }
+  .home-designed .module-grid:has(.module-card.pic) { gap: 10px; }
+}
