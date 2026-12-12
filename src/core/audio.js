@@ -222,7 +222,28 @@ function tone(freq, start, dur, type = 'sine', gain = 0.18) {
   o.stop(c.currentTime + start + dur + 0.05);
 }
 
+/** Same shape as the original Kiddora site's sounds: start at full volume, fade straight down. */
+function note(type, freq, start, dur, gain = 0.3, toFreq = null, exp = false) {
+  const c = audioCtx();
+  if (!c) return;
+  const o = c.createOscillator();
+  const g = c.createGain();
+  const t0 = c.currentTime + start;
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t0);
+  if (toFreq) o.frequency[exp ? 'exponentialRampToValueAtTime' : 'linearRampToValueAtTime'](toFreq, t0 + dur);
+  g.gain.setValueAtTime(gain, t0);
+  g.gain.linearRampToValueAtTime(0.01, t0 + dur);
+  o.connect(g).connect(c.destination);
+  o.start(t0);
+  o.stop(t0 + dur);
+}
+
 export const sfx = {
+  // Match the Letters – the sounds from the original Kiddora site
+  matchGrab() { if (!enabled) return; note('sine', 600, 0, 0.08, 0.2, 300, true); }, // click when picking up a bee/flower
+  matchRight() { if (!enabled) return; note('triangle', 523.25, 0, 0.15); note('triangle', 659.25, 0.1, 0.2); }, // two-note "ding-ding"
+  matchWrong() { if (!enabled) return; note('sawtooth', 220, 0, 0.25, 0.3, 130); }, // low buzz sliding down
   correct() { if (!enabled) return; tone(660, 0, 0.12); tone(880, 0.1, 0.18); tone(1175, 0.22, 0.25); },
   wrong() { if (!enabled) return; tone(220, 0, 0.18, 'triangle', 0.2); tone(180, 0.16, 0.25, 'triangle', 0.2); },
   tap() { if (!enabled) return; tone(520, 0, 0.06, 'sine', 0.08); },

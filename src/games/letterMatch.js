@@ -151,7 +151,7 @@ export default function letterMatch(root, config, api) {
         const flower = bee === a ? b : a;
         if (bee.dataset.key !== flower.dataset.key) {
           wrongOnce.add(bee.dataset.key);
-          api.sfx.wrong();
+          api.sfx.matchWrong();
           [bee, flower].forEach((n) => { n.classList.remove('lm-shake'); void n.offsetWidth; n.classList.add('lm-shake'); });
           return false;
         }
@@ -167,8 +167,8 @@ export default function letterMatch(root, config, api) {
         if (first) firstTryTotal += 1;
         items.push({ label: `${key.toLowerCase()}–${key}`, result: first ? 'first' : 'retry' });
         paintBar();
-        api.sfx.correct();
-        api.speak(key);
+        api.sfx.matchRight();
+        setTimeout(() => api.speak(key), 320); // say the letter just after the ding
         if (matched === set.length) pageDone();
         return true;
       }
@@ -177,6 +177,7 @@ export default function letterMatch(root, config, api) {
         const n = e.target.closest('.lm-bee, .lm-flower');
         if (!n || n.disabled) return;
         e.preventDefault();
+        api.sfx.matchGrab();
         from = n;
         n.classList.add('active');
         live = mkLine('lm-line live');
