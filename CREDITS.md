@@ -20,6 +20,8 @@
 | Fruit & Vegetable photos (`public/images/kiddora/kd/food/`) | Google Images thumbnails used by the original Kiddora site | Third-party photos, copied at the owner's request (2026-12-12) |
 | Jobs menu pictures and job pictures (`public/images/kiddora/activities/jobs-*.webp`, `public/images/kiddora/kd/jobs/`) | The original Kiddora site (owner's Imgur uploads) | Owned by the app owner |
 | Colouring pages (35 line drawings in `src/games/kd/colouringArt.js`) | The original Kiddora site's colouring book (scripts/app-08.js) | Owned by the app owner |
+| Space Adventure menu picture, Astro the astronaut and the Sun (`public/images/kiddora/activities/space-adventure.webp`, `public/images/kiddora/kd/space/astro.webp`, `sun.webp`) | The original Kiddora site (owner's files) | Owned by the app owner |
+| Planet pictures (`public/images/kiddora/kd/space/<planet>.webp`, `<planet>-body.webp`) | Solar System Scope / INOVE textures (https://www.solarsystemscope.com/textures/), made into shaded globes for the original Kiddora site | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) |
 | App icons | Original SVG (`scripts/icons/*.svg`), rendered to PNG with `npm run icons` | Same licence as this project |
 | Feedback sounds | Generated in the browser with the Web Audio API (`src/core/audio.js`) – no sound files | Same licence as this project |
 | Speech | The browser's Web Speech API voices; optional MP3s you add to `public/audio/` | Your own recordings |

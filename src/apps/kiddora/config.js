@@ -166,7 +166,11 @@ export default {
       direct: 'book',
     },
     // Coming soon (comingSoon: true): picture tile only, not playable yet.
-    { id: 'space', tint: '#7B5CE0', image: 'images/kiddora/modules/space.webp', title: m('Space Adventure', 'Pengembaraan Angkasa'), emoji: '🚀', color: '#9B8CFF', comingSoon: true, activities: [] },
+    {
+      id: 'space', tint: '#7B5CE0', image: 'images/kiddora/modules/space.webp', title: m('Space Adventure', 'Pengembaraan Angkasa'), emoji: '🚀', color: '#9B8CFF',
+      activities: [act('adventure', m('Space Adventure', 'Pengembaraan Angkasa'), '🚀', 'kdSpace', () => ({}), pic('space-adventure', '#7B5CE0'))],
+      direct: 'adventure',
+    },
     { id: 'puzzle', tint: '#F7931E', image: 'images/kiddora/modules/puzzle.webp', title: m('Puzzle', 'Teka-teki'), emoji: '🧩', color: '#8CC8FF', comingSoon: true, activities: [] },
     { id: 'emergency', tint: '#2BB3A3', image: 'images/kiddora/modules/emergency.webp', title: m('Emergency Hero', 'Wira Kecemasan'), emoji: '🚑', color: '#7ED6C4', comingSoon: true, activities: [] },
     {

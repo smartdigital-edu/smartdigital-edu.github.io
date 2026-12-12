@@ -27,6 +27,7 @@ const ENGINES = {
   kdFood: () => import('./kd/food.js'),
   kdJobs: () => import('./kd/jobs.js'),
   kdColouring: () => import('./kd/colouring.js'),
+  kdSpace: () => import('./kd/space.js'),
   kdSpellItRight: () => import('./kd/spellItRight.js'),
   kdChoo: () => import('./kd/choo.js'),
   kdSukuKata: () => import('./kd/sukuKata.js'),
