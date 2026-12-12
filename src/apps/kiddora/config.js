@@ -153,8 +153,12 @@ export default {
     },
     {
       id: 'jobs', tint: '#4A8FE6', image: 'images/kiddora/modules/jobs.webp', title: m('Jobs & Professions', 'Pekerjaan'), emoji: '🧑‍🚒', color: '#FFD6A5',
-      activities: [act('learn', m('Jobs & Professions', 'Pekerjaan'), '📚', 'learnCards', B.jobs)],
-      direct: 'learn',
+      page: { title: m('Jobs & Profession 👩‍⚕️', 'Pekerjaan & Profesion 👩‍⚕️'), sub: m('Choose an activity!', 'Pilih aktiviti pekerjaan!') },
+      activities: [
+        act('learn', m('Jobs', 'Pekerjaan'), '📚', 'kdJobs', () => ({ mode: 'learn' }), pic('jobs-learn', '#4A8FE6')),
+        act('choose', m('Choose the Correct Job', 'Pilih Pekerjaan Yang Betul'), '👆', 'kdJobs', () => ({ mode: 'choose' }), pic('jobs-choose', '#4A8FE6')),
+        act('who', m('Who Am I?', 'Siapakah Saya?'), '❓', 'kdJobs', () => ({ mode: 'who' }), pic('jobs-who', '#4A8FE6')),
+      ],
     },
     {
       id: 'colouring', tint: '#2D9CF0', image: 'images/kiddora/modules/colouring.webp', title: m('Colouring', 'Mewarna'), emoji: '🖍️', color: '#9BF6FF',

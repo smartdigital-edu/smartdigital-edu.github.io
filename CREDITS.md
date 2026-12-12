@@ -18,6 +18,7 @@
 | Transport menu pictures, vehicle pictures and Match the Transport pictures (`public/images/kiddora/activities/transport-*.webp`, `public/images/kiddora/kd/transport/`) | The original Kiddora site (owner's Imgur uploads and the pictures embedded in its Match the Transport game) | Owned by the app owner |
 | Fruit & Vegetable menu pictures (`public/images/kiddora/activities/food-*.webp`) | The original Kiddora site (owner's Imgur uploads) | Owned by the app owner |
 | Fruit & Vegetable photos (`public/images/kiddora/kd/food/`) | Google Images thumbnails used by the original Kiddora site | Third-party photos, copied at the owner's request (2026-12-12) |
+| Jobs menu pictures and job pictures (`public/images/kiddora/activities/jobs-*.webp`, `public/images/kiddora/kd/jobs/`) | The original Kiddora site (owner's Imgur uploads) | Owned by the app owner |
 | App icons | Original SVG (`scripts/icons/*.svg`), rendered to PNG with `npm run icons` | Same licence as this project |
 | Feedback sounds | Generated in the browser with the Web Audio API (`src/core/audio.js`) – no sound files | Same licence as this project |
 | Speech | The browser's Web Speech API voices; optional MP3s you add to `public/audio/` | Your own recordings |

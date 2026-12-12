@@ -1,0 +1,30 @@
+/* Jobs & Profession – sizes from the original Kiddora site. */
+.jobs-progress, .jobs-status { font-weight: 800; }
+.kd-jobs.jobs-choose-mode { width: 100%; max-width: none; }
+.jobs-choose-mode .jobs-grid { grid-template-columns: minmax(0, 1fr); width: 100%; }
+.jobs-choose-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 12px; padding: 14px; width: 100%; box-sizing: border-box; }
+.jobs-choose-card .jobs-prompt { grid-column: 1 / -1; font-size: clamp(15px, 2vw, 23px); font-weight: 900; color: #194580; overflow-wrap: anywhere;
+  display: flex; align-items: center; justify-content: center; gap: 8px; }
+.jobs-audio-btn { width: 42px; height: 42px; flex: 0 0 42px; border: 0; border-radius: 50%; background: var(--kd-pink, #FF66C4); color: #fff; font-size: 1.25rem;
+  display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #b33687, 0 5px 10px rgba(0, 0, 0, .12); cursor: pointer; touch-action: manipulation; }
+.jobs-audio-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #b33687; }
+.jobs-pick { border: 3px solid #5E17EB; border-radius: 16px; background: #FFF7D6; padding: 5px; cursor: pointer; min-width: 0; }
+.jobs-pick img { width: 100%; height: clamp(200px, 25vw, 340px); object-fit: contain; display: block; pointer-events: none; }
+.jobs-pick.wrong { border-color: #E53935; background: #FFCCCC; }
+.jobs-pick.correct { border-color: #28A745; background: #D6FFD7; }
+.jobs-who-card:nth-child(4n+1) { background: #FFF0CF; }
+.jobs-who-card:nth-child(4n+2) { background: #DFF5FF; }
+.jobs-who-card:nth-child(4n+3) { background: #FFE3EF; }
+.jobs-who-card:nth-child(4n) { background: #E6F8DC; }
+.jobs-who-card .transport-guess-img { object-fit: contain; }
+.jobs-pop { position: fixed; inset: 0; z-index: 10000; background: rgba(12, 29, 60, .52); display: grid; place-items: center; padding: 16px; }
+.jobs-pop-inner { background: #FFF8DE; border: 5px solid #FFCE55; border-radius: 25px; padding: 20px; display: grid; text-align: center; gap: 12px; width: min(340px, 90vw); box-shadow: 0 15px 40px #2228; }
+.jobs-pop-inner img { width: 100%; height: 220px; object-fit: contain; }
+.jobs-pop-inner strong { font-size: clamp(22px, 5vw, 32px); color: #244783; }
+@media (max-width: 768px) {
+  .jobs-choose-mode .jobs-grid { gap: 10px; }
+  .jobs-choose-mode .jobs-choose-card { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; row-gap: 8px; padding: 8px 4px 10px; border-width: 2px; border-radius: 12px; }
+  .jobs-choose-card .jobs-prompt { font-size: clamp(19px, 5vw, 28px); }
+  .jobs-choose-mode .jobs-pick { width: 100%; padding: 0; border-width: 2px; border-radius: 8px; overflow: hidden; }
+  .jobs-choose-mode .jobs-pick img { height: clamp(150px, calc((100svh - 280px) / 2), 360px); }
+}
