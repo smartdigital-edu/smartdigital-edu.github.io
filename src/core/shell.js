@@ -8,6 +8,7 @@ import { isSoundOn, setSound, onSoundChange, stopSpeaking } from './audio.js';
 import { session } from './session.js';
 import { whatsappLink, DEMO_MODE, STAGE } from './config.js';
 import { navigate, resolve } from './router.js';
+import { syncMusic } from './music.js';
 
 let outlet;
 let header;
@@ -38,6 +39,7 @@ export function mountShell(root) {
 
 export function renderHeader() {
   const app = session.app;
+  syncMusic(); // header redraws on sign-in/out and sound changes – the music follows them
   const signedIn = !!session.user;
   clear(header).append(
     signedIn

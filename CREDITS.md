@@ -26,6 +26,7 @@
 | Emergency Hero menu picture, 12 emergency pictures, logo and vehicle artwork, and recorded voices (`public/images/kiddora/activities/emergency-hero.webp`, `public/images/kiddora/kd/emergency/`, `public/audio/kiddora/emergency/`) | The original Kiddora site (owner's files) | Owned by the app owner |
 | Little Money Explorer menu picture, Malaysian coin and note pictures, shop background, customers, 20 shop items and recorded voices (`public/images/kiddora/activities/money-explorer.webp`, `public/images/kiddora/kd/money/`, `public/audio/kiddora/money/`) | The original Kiddora site (owner's files) | Owned by the app owner |
 | Kiddy Reads: 50 storybooks (text, 750 page pictures, page narration with word timings, 937 word recordings) and its logo (`src/games/kd/readsBooks.json`, `public/images/kiddora/kd/reads/`, `public/audio/kiddora/reads/`, `public/images/kiddora/activities/kiddy-reads.webp`) | The original Kiddora site's KiddyReads (owner's files; logo from the owner's Imgur) | Owned by the app owner |
+| Background music (`public/audio/kiddora/music.mp3`) | The original Kiddora site (`audio/asset-f86a0e446eec4a29.mp3`, owner's file) | Owned by the app owner |
 | App icons | Original SVG (`scripts/icons/*.svg`), rendered to PNG with `npm run icons` | Same licence as this project |
 | Feedback sounds | Generated in the browser with the Web Audio API (`src/core/audio.js`) – no sound files | Same licence as this project |
 | Speech | The browser's Web Speech API voices; optional MP3s you add to `public/audio/` | Your own recordings |
