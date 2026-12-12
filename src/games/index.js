@@ -10,6 +10,7 @@ const ENGINES = {
   swapToMatch: () => import('./swapToMatch.js'),
   popBalloon: () => import('./popBalloon.js'),
   tracing: () => import('./tracing.js'),
+  letterTrace: () => import('./letterTrace.js'),
   colouring: () => import('./colouring.js'),
   spelling: () => import('./spelling.js'),
   buildSentence: () => import('./buildSentence.js'),

@@ -199,8 +199,10 @@ function designedModule(m) {
 }
 
 /** The home decorations again, softly blurred behind activity lists and games. */
-const backdrop = () => (session.app.decor || [])
-  .map((d) => el(`img.home-deco.bg.${d.side}`, { src: d.src, alt: '', 'aria-hidden': 'true', draggable: 'false' }));
+// Apps with the designed home (Kiddora) show its corner monsters, softly blurred.
+const backdrop = () => (session.app.home?.monsters
+  ? session.app.home.monsters.map((mo) => el(`img.home-monster.bg.${mo.corner}`, { src: mo.src, alt: '', 'aria-hidden': 'true', draggable: 'false' }))
+  : (session.app.decor || []).map((d) => el(`img.home-deco.bg.${d.side}`, { src: d.src, alt: '', 'aria-hidden': 'true', draggable: 'false' })));
 
 /* ---------------- play ---------------- */
 let lastResult = null;
@@ -235,6 +237,7 @@ export async function playScreen({ params, query }) {
     start(stage, cfg, {
       t, tx, speak, sfx, lang: getLang(), app: session.app,
       title,
+      back: back.replace(/^#/, ''),
       kids: !!session.app.kids,
       navigate,
       finish: async ({ correct, total, items, save = true }) => {

@@ -183,7 +183,7 @@ export const B = {
   },
   async abcTracing() {
     const { letters } = await load('alphabet');
-    return { count: 10, keepOrder: false, questions: letters.map((l) => ({ text: l.letter })) };
+    return { letters: letters.map((l) => l.letter) }; // letterTrace: A→Z in order (a→z on the Lowercase tab)
   },
   async completeAbc() {
     const L = (await load('alphabet')).letters.map((l) => l.letter);
