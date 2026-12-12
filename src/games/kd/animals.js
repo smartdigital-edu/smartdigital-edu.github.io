@@ -37,7 +37,10 @@ export default function animalsGame(root, config, api) {
       backBtn(api, toMenu)));
   }
 
-  const pic = (a, cls = 'animal-pic') => el(`span.${cls}`, { role: 'img', 'aria-label': name(a) }, a.emoji);
+  // The original photo when there is one, else the emoji.
+  const pic = (a, cls = 'animal-pic') => (a.img
+    ? el(`span.${cls}.has-photo`, {}, el('img', { src: a.img, alt: name(a), draggable: 'false' }))
+    : el(`span.${cls}`, { role: 'img', 'aria-label': name(a) }, a.emoji));
 
   // ---------------------------------------------------------------- Learn
   function learnCategories() {

@@ -100,3 +100,12 @@
   .animal-match-pic { width: 104px; height: 104px; font-size: 70px; }
 }
 @media (prefers-reduced-motion: reduce) { .animal-cat-btn, .animal-card, .animal-popup-card { transition: none; } }
+
+/* the original site's animal photos */
+.has-photo img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
+.kd-animal .animal-flash-img .kd-emoji.has-photo { width: 100%; height: 100%; font-size: 0; }
+.animal-match-pic.has-photo { overflow: hidden; background: #fff; }
+.animal-match-pic.has-photo img { border-radius: 18px; }
+.animal-card .animal-pic.has-photo { width: 100%; height: 100%; font-size: 0; }
+.animal-card .has-photo img { border-radius: 17px; }
+.animal-popup-pic.has-photo { overflow: hidden; font-size: 0; }

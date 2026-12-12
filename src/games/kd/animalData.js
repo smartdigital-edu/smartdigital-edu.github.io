@@ -1,9 +1,6 @@
 /**
  * Animal list from the original Kiddora site (animalMasterDatabase): same names, order and categories.
- * The original photos came from Google Images, which the owner hasn't cleared for copying, so each
- * animal shows an emoji. `pic: false` marks animals with no fitting emoji: Learn shows them with a
- * paw print and they are left out of the picture games (Match, Find) so a child never sees the wrong animal.
- * `same` groups animals that share an emoji, so they are never offered side by side.
+ * Each animal shows the original site's photo (see the loop below); the emoji is the fallback.
  */
 const A = (bm, en, emoji, cat, pic = true) => ({ bm, en, emoji, cat, pic });
 const NONE = '🐾';
@@ -63,6 +60,14 @@ export const animals = [
     .map(([bm, en]) => A(bm, en, NONE, 'Haiwan Unik / Menarik', false)),
 ];
 
+// The original site's own photo for each animal (copied into the app at the owner's request).
+// Orangutan had no photo on the old site (it pointed at the wooden-plank picture), so it keeps its emoji.
+for (const a of animals) {
+  const slug = a.en.toLowerCase().replace(/ /g, '-');
+  a.img = slug === 'orangutan' ? null : `images/kiddora/kd/animals/photos/${slug}.webp`;
+  a.pic = Boolean(a.img) || a.emoji !== NONE;
+}
+
 export const categories = [
   { id: 'Haiwan Ladang', ms: '🐮 Haiwan Ladang', en: '🐮 Farm Animals' },
   { id: 'Haiwan Liar', ms: '🦁 Haiwan Liar', en: '🦁 Wild Animals' },
@@ -89,12 +94,13 @@ export const completePool = [
 
 /** Pick `n` picture animals, no two sharing an emoji (so every choice looks different). */
 export function distinctPics(pool, n, exclude = []) {
-  const used = new Set(exclude.map((a) => a.emoji));
+  const look = (a) => a.img || a.emoji;
+  const used = new Set(exclude.map(look));
   const out = [];
   for (const a of pool) {
     if (out.length >= n) break;
-    if (!a.pic || used.has(a.emoji)) continue;
-    used.add(a.emoji);
+    if (!a.pic || used.has(look(a))) continue;
+    used.add(look(a));
     out.push(a);
   }
   return out;

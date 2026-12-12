@@ -21,7 +21,7 @@ Port every game from the old Kiddora site (https://bijakdigital21-lang.github.io
 ### Pictures
 
 - The old site's own files and its Imgur pictures belong to the owner: copy them into `public/images/kiddora/` and add a row to `CREDITS.md`.
-- Google Images and Unsplash pictures must **not** be copied: use emoji instead.
+- Google Images and Unsplash pictures: since 2026-12-12 the owner has chosen to copy these too (their decision, after being told they are other people's photos). Copy them into `public/images/kiddora/`, list them in `CREDITS.md` as Google/Unsplash thumbnails used at the owner's request, and use emoji only when a picture can't be fetched. ABC games ported earlier still show emoji.
 
 ## Rules
 
