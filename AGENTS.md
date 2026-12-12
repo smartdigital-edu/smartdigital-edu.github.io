@@ -7,8 +7,8 @@ One Vite + vanilla JS codebase that builds two PWAs: **Kiddora** (bilingual EN/B
 Port every game from the old Kiddora site (https://bijakdigital21-lang.github.io/KIDDORA/, source: github.com/bijakdigital21-lang/KIDDORA, main code in `scripts/app-05-transport-*.js`) into this app, module by module.
 
 - **No iframe, bridge or redirect.** Copy the layout, questions, sounds (Web Audio, same notes), messages and sizes 1:1.
-- **Done:** ABC (8 games), 123 (10 games), Colour (7), Animals (4), Body Parts (4) and Shapes (4). See `src/games/kd/` and the git log on `dev`.
-- **Next, in order:** Transport, Fruit & Vegetable, Jobs, Colouring, Space, Puzzle, Emergency Hero, Money, Kiddy Reads. Then the old site's background music.
+- **Done:** ABC (8 games), 123 (10 games), Colour (7), Animals (4), Body Parts (4), Shapes (4) and Transport (4). See `src/games/kd/` and the git log on `dev`.
+- **Next, in order:** Fruit & Vegetable, Jobs, Colouring, Space, Puzzle, Emergency Hero, Money, Kiddy Reads. Then the old site's background music.
 
 ### How a game is wired
 

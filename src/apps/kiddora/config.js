@@ -134,10 +134,12 @@ export default {
     },
     {
       id: 'transport', tint: '#3CC6E0', image: 'images/kiddora/modules/transport.webp', title: m('Transport', 'Pengangkutan'), emoji: '🚗', color: '#A0C4FF',
+      page: { title: m('Transport Module 🚗', 'Modul Pengangkutan 🚗'), sub: m('Choose a fun transport activity!', 'Pilih aktiviti pengangkutan yang menyeronokkan!') },
       activities: [
-        act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnTransport),
-        act('sort', m('Sort the Transport', 'Asingkan Kenderaan'), '🗂️', 'sortBuckets', B.sortTransport),
-        act('guess', m('Guess the Transport', 'Teka Kenderaan'), '❓', 'multipleChoice', B.guessTransport),
+        act('learn', m("Let's Learn Transport", 'Mari Belajar Pengangkutan'), '📚', 'kdTransport', () => ({ mode: 'learn' }), pic('transport-learn', '#3CC6E0')),
+        act('sort', m('Sort the Transport', 'Asingkan Pengangkutan'), '🗂️', 'kdTransport', () => ({ mode: 'sort' }), pic('transport-sort', '#3CC6E0')),
+        act('guess', m('Guess the Transport', 'Teka Pengangkutan'), '❓', 'kdTransport', () => ({ mode: 'guess' }), pic('transport-guess', '#3CC6E0')),
+        act('match', m('Match the Transport', 'Padankan Kenderaan'), '🔗', 'kdTransport', () => ({ mode: 'match' }), pic('transport-match', '#3CC6E0')),
       ],
     },
     {
