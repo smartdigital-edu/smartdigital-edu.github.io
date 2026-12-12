@@ -59,15 +59,17 @@ export default {
   modules: [
     {
       id: 'abc', tint: '#F25F5C', image: 'images/kiddora/modules/abc.webp', title: m('ABC', 'ABC'), emoji: '🔤', color: '#FFD166',
+      // Designed activity page: big title, subtitle, white picture cards, "Back to Home" at the bottom.
+      page: { title: m('ABC Modules', 'Modul ABC'), sub: m('Choose your preferred activity to learn the alphabet!', 'Pilih aktiviti kegemaran anda untuk belajar abjad!') },
       activities: [
         act('learn', m('Learn ABC', 'Belajar ABC'), '📚', 'learnCards', B.learnAbc, pic('abc-learn', '#008BFD')),
         act('match', m('Match the Letters', 'Padankan Huruf'), '🔗', 'matchLines', B.matchLetters, pic('abc-match', '#B340FA')),
-        act('find', m('Find the Letter', 'Cari Huruf'), '🔍', 'spaceFind', B.findLetter, pic('abc-find', '#010F4D')),
+        act('find', m('Find the Letters', 'Cari Huruf'), '🔍', 'spaceFind', B.findLetter, pic('abc-find', '#010F4D')),
         act('spell', m('Spell it Right', 'Eja dengan Betul'), '✏️', 'spelling', B.spellIt, pic('abc-spell', '#FB3137')),
         act('trace', m('ABC Tracing', 'Surih ABC'), '✍️', 'tracing', B.abcTracing, pic('abc-trace', '#01CDCB')),
         act('complete', m('Complete the ABC', 'Lengkapkan ABC'), '🧩', 'dragToSlot', B.completeAbc, pic('abc-complete', '#FDC002')),
-        act('sukukata', m('Bijak Suku Kata', 'Bijak Suku Kata'), '🅱️', 'dragToSlot', B.sukuKata, pic('abc-sukukata', '#EE047D')),
         act('train', m('Choo-Choo ABC', 'Choo-Choo ABC'), '🚂', 'dragToSlot', B.chooChooAbc, pic('abc-train', '#0025EF')),
+        act('sukukata', m('Bijak Suku Kata', 'Bijak Suku Kata'), '🅱️', 'dragToSlot', B.sukuKata, pic('abc-sukukata', '#EE047D')),
       ],
     },
     {

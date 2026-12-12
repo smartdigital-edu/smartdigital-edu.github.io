@@ -165,6 +165,7 @@ function moduleTile(m, app) {
 export function moduleScreen({ params }) {
   const m = findModule(params.module);
   if (!m || m.comingSoon) return navigate('/home', { replace: true });
+  if (m.page) return designedModule(m);
   show(screen(tx(m.title), { back: '#/home', cls: 'module' },
     el(`ul.activity-grid${m.activities.every((a) => a.image) ? '.pics' : ''}`, {}, m.activities.map((a) => el('li', {},
       el(`a.activity-card${a.image ? '.pic' : ''}`, {
@@ -177,6 +178,23 @@ export function moduleScreen({ params }) {
         : el('span.activity-emoji', { 'aria-hidden': 'true' }, a.emoji || m.emoji),
       el(`span.activity-title${a.image && getLang() === 'en' ? '.sr-only' : ''}`, tx(a.title)))))),
     backdrop()));
+}
+
+/** Activity page with its own design (e.g. Kiddora ABC): title, subtitle, white picture cards, "Back to Home". */
+function designedModule(m) {
+  show(el('section.screen.module.module-designed', {},
+    el('div.md-head', {},
+      el('h1.md-title', { tabindex: '-1' }, tx(m.page.title), ' ', el('span.md-emoji', { 'aria-hidden': 'true' }, m.emoji)),
+      el('p.md-sub', tx(m.page.sub))),
+    el('ul.md-grid', {}, m.activities.map((a) => el('li', {},
+      el('a.md-card', {
+        href: `#/play/${m.id}/${a.id}`,
+        onclick: () => { sfx.tap(); speak(tx(a.title)); },
+      },
+      el('img.md-img', { src: a.image, alt: '', decoding: 'async', draggable: 'false' }),
+      el('span.sr-only', tx(a.title)))))),
+    el('div.md-foot', {},
+      el('a.md-back', { href: '#/home' }, t('nav.backHome'), ' ', el('span', { 'aria-hidden': 'true' }, '🏠')))));
 }
 
 /** The home decorations again, softly blurred behind activity lists and games. */

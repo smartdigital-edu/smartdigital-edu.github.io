@@ -227,5 +227,6 @@
   "error.retry": "Cuba lagi",
   "nav.kidsApp": "Aplikasi Pendidikan Kanak-kanak",
   "nav.installLong": "Tambah aplikasi ini ke skrin utama",
-  "nav.logoutShort": "Log Keluar"
+  "nav.logoutShort": "Log Keluar",
+  "nav.backHome": "Kembali ke Utama"
 }

@@ -227,5 +227,6 @@
   "error.retry": "Try again",
   "nav.kidsApp": "Kids Education App",
   "nav.installLong": "Add this app to home screen",
-  "nav.logoutShort": "Logout"
+  "nav.logoutShort": "Logout",
+  "nav.backHome": "Back to Home"
 }
