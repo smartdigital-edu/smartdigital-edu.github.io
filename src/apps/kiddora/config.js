@@ -67,7 +67,7 @@ export default {
         act('find', m('Find the Letters', 'Cari Huruf'), '🔍', 'spaceFind', B.findLetter, pic('abc-find', '#010F4D')),
         act('spell', m('Spell it Right', 'Eja dengan Betul'), '✏️', 'spelling', B.spellIt, pic('abc-spell', '#FB3137')),
         act('trace', m('ABC Tracing', 'Surih ABC'), '✍️', 'letterTrace', B.abcTracing, pic('abc-trace', '#01CDCB')),
-        act('complete', m('Complete the ABC', 'Lengkapkan ABC'), '🧩', 'dragToSlot', B.completeAbc, pic('abc-complete', '#FDC002')),
+        act('complete', m('Complete the ABC', 'Lengkapkan ABC'), '🧩', 'beePath', B.completeAbc, pic('abc-complete', '#FDC002')),
         act('train', m('Choo-Choo ABC', 'Choo-Choo ABC'), '🚂', 'dragToSlot', B.chooChooAbc, pic('abc-train', '#0025EF')),
         act('sukukata', m('Bijak Suku Kata', 'Bijak Suku Kata'), '🅱️', 'dragToSlot', B.sukuKata, pic('abc-sukukata', '#EE047D')),
       ],

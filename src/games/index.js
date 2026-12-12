@@ -11,6 +11,7 @@ const ENGINES = {
   popBalloon: () => import('./popBalloon.js'),
   tracing: () => import('./tracing.js'),
   letterTrace: () => import('./letterTrace.js'),
+  beePath: () => import('./beePath.js'),
   colouring: () => import('./colouring.js'),
   spelling: () => import('./spelling.js'),
   buildSentence: () => import('./buildSentence.js'),

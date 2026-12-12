@@ -961,24 +961,24 @@ body[data-app] .pg-panel .pg-settings summary { color: var(--pg-muted); }
 }
 
 /* ---------- Designed home (Kiddora): floating menu + sound buttons, logo badge, greeting, corner monsters ---------- */
-body:has(.home-designed, .module-designed, .engine-letterTrace) { background: #0a2e66; }
-body:has(.home-designed, .module-designed, .engine-letterTrace) .app-header {
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath) { background: #0a2e66; }
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath) .app-header {
   background: none; box-shadow: none; pointer-events: none;
   padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 8px; padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
 }
-body:has(.home-designed, .module-designed, .engine-letterTrace) .app-header > * { pointer-events: auto; }
-body:has(.home-designed, .module-designed, .engine-letterTrace) .app-header :is(.logo, .lang-btn, a.icon-btn) { visibility: hidden; }
-body:has(.home-designed, .module-designed, .engine-letterTrace) .app-header .logo { pointer-events: none; }
-body:has(.home-designed, .module-designed, .engine-letterTrace) .menu-toggle {
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath) .app-header > * { pointer-events: auto; }
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath) .app-header :is(.logo, .lang-btn, a.icon-btn) { visibility: hidden; }
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath) .app-header .logo { pointer-events: none; }
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath) .menu-toggle {
   min-width: 44px; width: 44px; height: 42px; padding: 0; border: 0; border-radius: 10px;
   background: #1c4a8f; color: #fff; font-size: 1.05rem; box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
 }
-body:has(.home-designed, .module-designed, .engine-letterTrace) .header-actions { flex-direction: row-reverse; } /* sound button stays at the far right */
-body:has(.home-designed, .module-designed, .engine-letterTrace) .header-actions > button:not(.lang-btn) {
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath) .header-actions { flex-direction: row-reverse; } /* sound button stays at the far right */
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath) .header-actions > button:not(.lang-btn) {
   min-width: 42px; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%;
   background: #fff; font-size: 1.05rem; box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
 }
-body:has(.home-designed, .module-designed, .engine-letterTrace) .app-main { padding-top: 23px; }
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath) .app-main { padding-top: 23px; }
 .home-designed { position: relative; }
 .home-designed > :not(.home-monster) { position: relative; z-index: 1; }
 .home-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 18px; }
@@ -1061,6 +1061,6 @@ body[data-app] .md-back { color: #fff; }
 .screen:has(> img.home-monster.bg) > :not(.home-monster) { position: relative; z-index: 1; }
 /* ABC tracing: the board sits at the top, between the floating menu and sound buttons */
 @media (min-width: 620px) {
-  body:has(.engine-letterTrace) .app-header { position: absolute; left: 0; right: 0; }
-  body:has(.engine-letterTrace) .app-main { padding-top: 8px; }
+  body:has(.engine-letterTrace, .engine-beePath) .app-header { position: absolute; left: 0; right: 0; }
+  body:has(.engine-letterTrace, .engine-beePath) .app-main { padding-top: 8px; }
 }

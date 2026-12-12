@@ -187,7 +187,7 @@ export const B = {
   },
   async completeAbc() {
     const L = (await load('alphabet')).letters.map((l) => l.letter);
-    return sequence(L, { n: 10, len: 5, gaps: 2, prompt: both('Complete the ABC', 'Lengkapkan ABC') });
+    return { letters: L, rounds: 5, missing: 12 }; // beePath: bee trail A→Z, 12 empty circles per round
   },
   async chooChooAbc() {
     const L = (await load('alphabet')).letters.map((l) => l.letter);
