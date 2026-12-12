@@ -255,6 +255,26 @@ export const sfx = {
   matchGrab() { if (!enabled) return; note('sine', 600, 0, 0.08, 0.2, 300, true); }, // click when picking up a bee/flower
   matchRight() { if (!enabled) return; note('triangle', 523.25, 0, 0.15); note('triangle', 659.25, 0.1, 0.2); }, // two-note "ding-ding"
   matchWrong() { if (!enabled) return; note('sawtooth', 220, 0, 0.25, 0.3, 130); }, // low buzz sliding down
+  /** The original Kiddora site's "all done" applause: 8 filtered noise claps (playCompletionApplause). */
+  applause() {
+    if (!enabled) return;
+    const c = audioCtx();
+    if (!c) return;
+    const duration = 0.16;
+    const buffer = c.createBuffer(1, Math.ceil(c.sampleRate * duration), c.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    const now = c.currentTime;
+    for (const offset of [0, 0.11, 0.22, 0.34, 0.47, 0.60, 0.75, 0.91]) {
+      const src = c.createBufferSource(), filter = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = buffer; filter.type = 'bandpass'; filter.frequency.value = 1100 + offset * 420;
+      g.gain.setValueAtTime(0.001, now + offset);
+      g.gain.exponentialRampToValueAtTime(0.24, now + offset + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, now + offset + duration);
+      src.connect(filter).connect(g).connect(c.destination);
+      src.start(now + offset); src.stop(now + offset + duration);
+    }
+  },
   correct() { if (!enabled) return; tone(660, 0, 0.12); tone(880, 0.1, 0.18); tone(1175, 0.22, 0.25); },
   wrong() { if (!enabled) return; tone(220, 0, 0.18, 'triangle', 0.2); tone(180, 0.16, 0.25, 'triangle', 0.2); },
   tap() { if (!enabled) return; tone(520, 0, 0.06, 'sine', 0.08); },

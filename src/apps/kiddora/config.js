@@ -69,7 +69,7 @@ export default {
         act('trace', m('ABC Tracing', 'Surih ABC'), '✍️', 'letterTrace', B.abcTracing, pic('abc-trace', '#01CDCB')),
         act('complete', m('Complete the ABC', 'Lengkapkan ABC'), '🧩', 'beePath', B.completeAbc, pic('abc-complete', '#FDC002')),
         act('train', m('Choo-Choo ABC', 'Choo-Choo ABC'), '🚂', 'kdChoo', () => ({}), pic('abc-train', '#0025EF')),
-        act('sukukata', m('Bijak Suku Kata', 'Bijak Suku Kata'), '🅱️', 'dragToSlot', B.sukuKata, pic('abc-sukukata', '#EE047D')),
+        act('sukukata', m('Bijak Suku Kata', 'Bijak Suku Kata'), '🅱️', 'kdSukuKata', () => ({}), pic('abc-sukukata', '#EE047D')),
       ],
     },
     {

@@ -1,0 +1,63 @@
+/* Bijak Suku Kata – the original Kiddora site's wooden-plank design (final values of its style overrides) */
+.kd.kd-suku { width: min(100%, 1100px); padding: 12px clamp(8px, 2vw, 24px); }
+.kd.kd-suku:not(.kd-suku-menu) { width: min(100%, 1180px); padding-inline: clamp(4px, 1vw, 12px); }
+.kd-suku-menu .kd-lead { margin: 6px 0; }
+.suku-activity-grid { display: grid; grid-template-columns: minmax(180px, 320px); justify-content: center; gap: 18px; max-width: 620px; margin: 26px auto; }
+.suku-activity-btn, .suku2-choice, .suku2-plank, .suku2-drag-ghost { background: var(--kd-plank) center / 100% 100% no-repeat transparent; /* --kd-plank set inline (relative to the page) */ }
+.suku-activity-btn { border: 0; border-radius: 0; padding: 28px 14px; min-height: 105px; font: 400 clamp(1.35rem, 4vw, 2rem) 'Fredoka One', cursive;
+  color: #42210e; text-shadow: 1px 2px #fff4dc; cursor: pointer; transition: .15s; }
+.suku-activity-btn:active { transform: translateY(3px); }
+.suku2-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(255, 249, 196, .95); padding: 10px 20px;
+  border-radius: 15px; box-shadow: 0 4px 10px rgba(0, 0, 0, .05); margin: 0 0 15px; font-weight: 700; color: #243b53; }
+.suku2-topbar > span { white-space: nowrap; }
+.suku2-title { font-family: 'Fredoka One', cursive; color: #5E17EB; font-size: clamp(.98rem, 2.5vw, 1.35rem); }
+.suku2-instruction { margin: 0 0 15px; color: #444; font-weight: 700; line-height: 1.4; }
+.suku2-board { display: grid; grid-template-columns: 1fr; gap: clamp(8px, 1.5vw, 16px); user-select: none; }
+.suku2-row { display: grid; grid-template-columns: 135px minmax(140px, 1fr) minmax(100px, 160px); align-items: center; gap: clamp(8px, 2.5vw, 28px); min-height: 135px; }
+.suku2-pic { width: 135px; height: 135px; display: grid; place-items: center; overflow: hidden; border: 6px ridge #9b5826; border-radius: 23px; background: #fff;
+  box-shadow: 0 5px 0 #5b3117, 0 8px 14px #38210b66; }
+.suku2-pic .kd-emoji { font-size: 82px; line-height: 1; }
+.suku2-plank { min-width: 0; height: 112px; display: flex; align-items: center; justify-content: center; gap: clamp(4px, 1.5vw, 15px); padding: 10px clamp(12px, 2vw, 24px); }
+.suku2-first { color: #44210e; font: 400 clamp(1.35rem, 4vw, 2rem) 'Fredoka One', cursive; letter-spacing: .04em; text-shadow: 1px 2px #fff4dd; }
+.suku2-row.matched .suku2-first { font-size: clamp(1.55rem, 4vw, 2.35rem); letter-spacing: .07em; }
+.suku2-drop { display: flex; align-items: center; justify-content: center; width: clamp(60px, 9vw, 92px); height: clamp(65px, 9vw, 90px);
+  border: 3px dashed #8d542b; border-radius: 17px; background: #fff9e9; color: #44210e; font: 400 clamp(1.2rem, 3vw, 1.8rem) 'Fredoka One', cursive; touch-action: none; cursor: pointer; }
+.suku2-drop.hover { background: #fff0b5; border-color: #4d8f32; }
+.suku2-drop.wrong { background: #ffd2c9; border-color: #d93434; animation: suku2Shake .25s ease; }
+.suku2-drop:focus-visible, .suku2-choice:focus-visible { outline: 3px solid #ffd84d; outline-offset: 2px; }
+.suku2-options { display: grid; gap: 6px; }
+.suku2-choice { width: 100%; height: 54px; border: 0; padding: 0; color: #42210e; font: 400 clamp(1.15rem, 3vw, 1.6rem) 'Fredoka One', cursive; text-shadow: 1px 2px #fff5df;
+  cursor: grab; touch-action: none; user-select: none; transition: .15s; }
+.suku2-choice:active { cursor: grabbing; }
+.suku2-choice.selected { filter: drop-shadow(0 0 6px #7c3aed); }
+.suku2-choice.matched { visibility: hidden; }
+.suku2-choice.wrong { background-color: #ffb9a0; animation: suku2Shake .25s ease; }
+.suku2-choice.dragging { opacity: .65; }
+.suku2-drag-ghost { position: fixed; z-index: 10000; pointer-events: none; transform: translate(-50%, -50%); width: 110px; height: 58px; display: grid; place-items: center;
+  color: #42210e; font: 400 1.5rem 'Fredoka One', cursive; text-shadow: 1px 2px #fff; }
+.suku2-message { min-height: 30px; margin-top: 12px; font: 400 1.2rem 'Fredoka One', cursive; color: #ff0; text-shadow: 2px 2px 0 #5E17EB; }
+@keyframes suku2Shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.suku-pop { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .25); }
+.suku-pop-inner { background: #fff8c7; border: 5px solid #FFDE59; border-radius: 28px; padding: 28px 34px; box-shadow: 0 15px 45px rgba(0, 0, 0, .28);
+  font-family: 'Fredoka One', cursive; color: #5E17EB; text-align: center; animation: sukuPop .25s ease; }
+@keyframes sukuPop { from { transform: scale(.65); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (max-width: 768px) {
+  .suku2-row { grid-template-columns: 116px minmax(110px, 1fr) minmax(85px, 120px); gap: 8px; min-height: 116px; }
+  .suku2-pic { width: 116px; height: 116px; } .suku2-pic .kd-emoji { font-size: 70px; }
+}
+@media (max-width: 600px) {
+  .kd.kd-suku { padding: 8px 5px; }
+  .suku2-plank { height: clamp(76px, 22vw, 100px); padding: 6px; gap: 3px; }
+  .suku2-drop { width: clamp(44px, 11vw, 65px); height: clamp(56px, 16vw, 72px); }
+  .suku2-choice { height: clamp(37px, 11vw, 48px); }
+  .suku2-options { gap: 3px; }
+  .suku2-instruction { font-size: .88rem; }
+}
+@media (max-width: 430px) {
+  .suku2-row { grid-template-columns: 110px minmax(90px, 1fr) minmax(72px, 88px); gap: 4px; min-height: 110px; }
+  .suku2-pic { width: 110px; height: 110px; border-width: 4px; } .suku2-pic .kd-emoji { font-size: 64px; }
+  .suku2-plank { height: 85px; padding: 5px; } .suku2-first { font-size: 1.2rem; }
+  .suku2-drop { width: 42px; height: 62px; flex: none; } .suku2-choice { font-size: 1.15rem; }
+  .suku2-topbar { padding: 10px 8px; gap: 4px; font-size: .8rem; } .suku2-title { font-size: .95rem; } .suku2-instruction { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .suku-pop-inner, .suku2-drop.wrong, .suku2-choice.wrong { animation: none; } }
