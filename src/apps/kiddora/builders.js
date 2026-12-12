@@ -145,12 +145,8 @@ export const B = {
   },
   async matchLetters() {
     const { letters } = await load('alphabet');
-    return matchRounds(letters.map((l) => ({ key: l.letter, en: l.letter, ms: l.letter })), {
-      rounds: 6, per: 4,
-      prompt: both('Match the big letter to the small letter', 'Padankan huruf besar dengan huruf kecil'),
-      left: (x) => ({ text: x.key, size: '2.4rem' }),
-      right: (x) => ({ text: x.key.toLowerCase(), size: '2.4rem' }),
-    });
+    // letterMatch: pick 5/10/15/20 pages, 5 bee (lowercase) → flower (uppercase) pairs per page
+    return { letters: letters.map((l) => l.letter), pages: [5, 10, 15, 20], per: 5 };
   },
   async findLetter() {
     const { letters } = await load('alphabet');

@@ -12,6 +12,7 @@ const ENGINES = {
   tracing: () => import('./tracing.js'),
   letterTrace: () => import('./letterTrace.js'),
   beePath: () => import('./beePath.js'),
+  letterMatch: () => import('./letterMatch.js'),
   colouring: () => import('./colouring.js'),
   spelling: () => import('./spelling.js'),
   buildSentence: () => import('./buildSentence.js'),
