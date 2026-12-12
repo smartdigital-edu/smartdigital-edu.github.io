@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
 import { APPS } from './src/apps/meta.js';
@@ -45,6 +45,8 @@ export default defineConfig(({ mode }) => {
           for (const kind of ['images', 'audio']) {
             try { files.push(...walk(join(dir, kind, app)).map((f) => f.slice(dir.length + 1).split('\\').join('/'))); } catch { /* none for this app */ }
           }
+          // Kiddora's recorded Malay voice: the phrase list works offline; each clip is cached the first time it plays.
+          if (app === 'kiddora') files.push('audio/kiddora-voice/index.json');
           // Version from file names AND contents: a picture or the manifest replaced under the same
           // name (e.g. a new logo, the app renamed) still gets a fresh cache on the next visit.
           const hash = createHash('sha256');
@@ -57,6 +59,8 @@ export default defineConfig(({ mode }) => {
             .replace('const PRECACHE = [];', `const PRECACHE = ${JSON.stringify(files.map((f) => `./${f}`))};`);
           if (!sw.includes(`const VERSION = "${version}"`)) throw new Error('sw-precache: placeholders not found in sw.js');
           writeFileSync(swPath, sw);
+          // Kiddora's Malay voice clips (~23 MB) belong to Kiddora only.
+          if (app !== 'kiddora') rmSync(join(dir, 'audio', 'kiddora-voice'), { recursive: true, force: true });
         },
       },
     ],

@@ -14,6 +14,8 @@ const ENGINES = {
   beePath: () => import('./beePath.js'),
   letterMatch: () => import('./letterMatch.js'),
   appleFind: () => import('./appleFind.js'),
+  // Games ported from the original Kiddora site (src/games/kd/)
+  kdLearnAbc: () => import('./kd/learnAbc.js'),
   colouring: () => import('./colouring.js'),
   spelling: () => import('./spelling.js'),
   buildSentence: () => import('./buildSentence.js'),

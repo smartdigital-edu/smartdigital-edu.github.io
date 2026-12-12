@@ -4,6 +4,10 @@
  */
 import { store } from './storage.js';
 import { speechLang, getLang } from './i18n/index.js';
+import { loadMalayVoice, clipsFor } from './malayVoice.js';
+
+// Kiddora's recorded Malay voice from the original site (only Kiddora ships the files).
+if (typeof fetch === 'function' && typeof document !== 'undefined') loadMalayVoice();
 
 let enabled = store.get('sound', true);
 let ctx;
@@ -105,16 +109,23 @@ let currentAudio = null;
 export function speak(text, { lang = getLang(), audioSrc, rate = 0.85, pitch = 1.05, onStart } = {}) {
   if (!enabled || !text) return Promise.resolve();
   if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-  if (audioSrc) {
+  // BM with no file given: the recorded voice, phrase by phrase, when every word has a recording.
+  const files = audioSrc ? [audioSrc] : (lang === 'ms' ? clipsFor(text) : null);
+  if (files) {
     stopSpeaking();
     return new Promise((resolve) => {
       const a = getPlayer();
       if (!a) { tts(text, lang, rate, pitch, onStart).then(resolve); return; }
       currentAudio = a;
-      a.onended = () => { if (currentAudio === a) currentAudio = null; resolve(); };
+      let i = 0;
+      a.onended = () => {
+        if (currentAudio !== a) return resolve();
+        if (++i < files.length) { a.src = files[i]; a.play().catch(() => { currentAudio = null; resolve(); }); return; }
+        currentAudio = null; resolve();
+      };
       a.onplaying = () => { a.onplaying = null; onStart?.('audio'); };
       a.onerror = () => { a.onerror = null; currentAudio = null; tts(text, lang, rate, pitch, onStart).then(resolve); };
-      a.src = audioSrc;
+      a.src = files[0];
       a.play().catch((e) => {
         if (currentAudio !== a) return resolve(); // replaced meanwhile
         currentAudio = null;
