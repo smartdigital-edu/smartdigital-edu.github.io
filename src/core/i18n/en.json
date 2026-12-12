@@ -224,5 +224,8 @@
   "help.body4": "Need help with your account? Contact us on WhatsApp.",
   "error.load": "This activity could not be loaded. Please check your connection and try again.",
   "error.notFound": "Page not found.",
-  "error.retry": "Try again"
+  "error.retry": "Try again",
+  "nav.kidsApp": "Kids Education App",
+  "nav.installLong": "Add this app to home screen",
+  "nav.logoutShort": "Logout"
 }

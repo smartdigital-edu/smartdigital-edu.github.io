@@ -224,5 +224,8 @@
   "help.body4": "Perlukan bantuan akaun? Hubungi kami di WhatsApp.",
   "error.load": "Aktiviti ini tidak dapat dimuatkan. Sila semak sambungan anda dan cuba lagi.",
   "error.notFound": "Halaman tidak dijumpai.",
-  "error.retry": "Cuba lagi"
+  "error.retry": "Cuba lagi",
+  "nav.kidsApp": "Aplikasi Pendidikan Kanak-kanak",
+  "nav.installLong": "Tambah aplikasi ini ke skrin utama",
+  "nav.logoutShort": "Log Keluar"
 }

@@ -12,6 +12,8 @@ import { navigate, resolve } from './router.js';
 let outlet;
 let header;
 let menu;
+/** Set by the menu's language buttons: the page re-renders in the new language but the menu stays open. */
+let keepMenuFor = null;
 
 export function getOutlet() { return outlet; }
 
@@ -86,36 +88,41 @@ function renderMenu() {
   );
 }
 
-/** Illustrated menu (apps with `mascotFly`): brand header with the mascot, coloured "Explore" items, account tools. */
+/** Kids menu (apps with `mascotFly`): round logo, name, language switch, big coloured buttons; WhatsApp + Logout at the bottom. */
 function renderArtMenu() {
   const app = session.app;
-  const icon = (ch) => el('span.mi-icon', { 'aria-hidden': 'true' }, ch);
-  const link = (cls, ch, key, href) => el('li', el(`a.mi.${cls}`, { href, onclick: closeMenu, 'data-route': href }, icon(ch), el('span.mi-label', t(key)), el('span.mi-dot', { 'aria-hidden': 'true' })));
-  const tool = (ch, key, attrs, cls = '') => el('li', el(`${attrs.href ? 'a' : 'button'}.mi.tool${cls}`, { ...attrs, ...(attrs.href ? {} : { type: 'button' }) }, icon(ch), el('span.mi-label', t(key))));
+  const ic = (ch) => el('span.km-icon', { 'aria-hidden': 'true' }, ch);
+  const link = (ch, key, href) => el('li', el('a.km-item', { href, onclick: closeMenu, 'data-route': href }, ic(ch), el('span', t(key))));
+  const pill = (code, label) => el(`button.km-pill${getLang() === code ? '.on' : ''}`, {
+    type: 'button', lang: code, 'aria-pressed': String(getLang() === code),
+    onclick: () => {
+      keepMenuFor = code;
+      setTimeout(() => { keepMenuFor = null; }, 1500);
+      setLang(code);
+      menu.querySelector(`.km-pill[lang="${code}"]`)?.focus();
+    },
+  }, label);
   clear(menu).append(
-    el('div.mh', {},
-      el('div.mh-brand', {},
-        el('div.mh-logo', {}, el('img', { src: `./icons/${app.id}-192.png`, alt: '', width: 44, height: 44 }), el('span', app.name)),
-        el('span.mh-sub', t('nav.learningMenu'))),
-      el('img.mh-art', { src: app.mascotFly, alt: '', draggable: 'false' }),
-      el('button.mh-close', { type: 'button', 'aria-label': t('nav.close'), onclick: closeMenu }, '✕')),
-    el('div.mb', {},
-      el('p.mb-label', t('nav.explore')),
-      el('ul.mb-list', {},
-        link('home', '🏠', 'nav.home', '#/home'),
-        link('profiles', '👧', 'nav.profiles', '#/profiles'),
-        link('scores', '🏆', 'nav.scores', '#/scores')),
-      el('p.mb-label', t('nav.accountTools')),
-      session.user?.email ? el('p.mb-account', session.user.email) : null,
-      el('ul.mb-list.tools', {},
-        tool('📲', 'nav.install', { href: '#/install', onclick: closeMenu }),
-        tool('🔑', 'nav.password', { href: '#/password', onclick: closeMenu }),
-        session.role === 'admin' ? tool('🛡️', 'nav.admin', { href: '#/admin', onclick: closeMenu }) : null),
-      el('hr.mb-rule'),
-      el('ul.mb-list.tools', {},
-        tool('💬', 'nav.whatsapp', { href: whatsappLink(`Hi ${app.name}`), target: '_blank', rel: 'noopener' }, '.wa'),
-        tool('🚪', 'nav.logout', { onclick: logout }))),
+    el('button.km-close', { type: 'button', 'aria-label': t('nav.close'), onclick: closeMenu }, '✕'),
+    el('div.km-brand', {},
+      el('img.km-logo', { src: app.home?.logo || `./icons/${app.id}-192.png`, alt: '', width: 128, height: 128, draggable: 'false' }),
+      el('strong.km-name', app.name),
+      el('span.km-sub', t('nav.kidsApp'))),
+    app.bilingual ? el('div.km-lang', { role: 'group', 'aria-label': 'Language / Bahasa' },
+      el('span.km-lang-label', el('span', { 'aria-hidden': 'true' }, '🌐 '), 'Language / Bahasa'),
+      el('div.km-pills', {}, pill('en', 'English'), pill('ms', 'Melayu'))) : null,
+    el('ul.km-list', {},
+      link('📚', 'nav.home', '#/home'),
+      link('👤', 'nav.profiles', '#/profiles'),
+      link('🏆', 'nav.scores', '#/scores'),
+      link('📲', 'nav.installLong', '#/install'),
+      link('🔑', 'nav.password', '#/password'),
+      session.role === 'admin' ? link('🛡️', 'nav.admin', '#/admin') : null),
+    el('ul.km-list.km-bottom', {},
+      el('li', el('a.km-item.wa', { href: whatsappLink(`Hi ${app.name}`), target: '_blank', rel: 'noopener' }, ic('💬'), el('span', 'WhatsApp'))),
+      el('li', el('button.km-item.out', { type: 'button', onclick: logout }, ic('🚪'), el('span', t('nav.logoutShort'))))),
   );
+  if (!menu.hidden) markActive();
 }
 
 /** Mark the menu item for the current page. */
@@ -154,8 +161,11 @@ async function logout() {
 /** Render a screen node into the outlet and move focus to its heading. */
 export function show(node) {
   stopSpeaking();
-  closeMenu();
+  const keep = keepMenuFor;
+  keepMenuFor = null;
+  if (!keep) closeMenu();
   clear(outlet).append(node);
   window.scrollTo(0, 0);
-  (outlet.querySelector('h1') || outlet).focus({ preventScroll: true });
+  if (keep && !menu.hidden) menu.querySelector(`.km-pill[lang="${keep}"]`)?.focus();
+  else (outlet.querySelector('h1') || outlet).focus({ preventScroll: true });
 }
