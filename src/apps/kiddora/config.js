@@ -176,7 +176,11 @@ export default {
       activities: [act('play', m('Puzzle', 'Teka-teki'), '🧩', 'kdPuzzle', () => ({}), pic('puzzle', '#F7931E'))],
       direct: 'play',
     },
-    { id: 'emergency', tint: '#2BB3A3', image: 'images/kiddora/modules/emergency.webp', title: m('Emergency Hero', 'Wira Kecemasan'), emoji: '🚑', color: '#7ED6C4', comingSoon: true, activities: [] },
+    {
+      id: 'emergency', tint: '#2BB3A3', image: 'images/kiddora/modules/emergency.webp', title: m('Emergency Hero', 'Wira Kecemasan'), emoji: '🚑', color: '#7ED6C4',
+      activities: [act('play', m('Emergency Hero', 'Wira Kecemasan'), '🚑', 'kdEmergency', () => ({}), pic('emergency-hero', '#2BB3A3'))],
+      direct: 'play',
+    },
     {
       id: 'money', tint: '#F2705D', image: 'images/kiddora/modules/money.webp', title: m('Money', 'Duit'), emoji: '💰', color: '#FFE08A',
       activities: [

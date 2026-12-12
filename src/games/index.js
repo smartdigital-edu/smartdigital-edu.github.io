@@ -29,6 +29,7 @@ const ENGINES = {
   kdColouring: () => import('./kd/colouring.js'),
   kdSpace: () => import('./kd/space.js'),
   kdPuzzle: () => import('./kd/puzzle.js'),
+  kdEmergency: () => import('./kd/emergency.js'),
   kdSpellItRight: () => import('./kd/spellItRight.js'),
   kdChoo: () => import('./kd/choo.js'),
   kdSukuKata: () => import('./kd/sukuKata.js'),
