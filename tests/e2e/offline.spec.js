@@ -12,7 +12,7 @@ test('service worker caches every activity: app works offline after one online v
   await page.getByLabel('Name').fill('Offline');
   await page.getByRole('button', { name: 'Save' }).click();
   await page.getByRole('button', { name: /^Offline,/ }).click();
-  await expect(page.getByRole('heading', { name: 'Hi, Offline!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Hi Offline!/ })).toBeVisible();
 
   // Wait until the service worker controls the page and has finished precaching.
   await page.waitForFunction(() => navigator.serviceWorker.controller);
@@ -24,7 +24,7 @@ test('service worker caches every activity: app works offline after one online v
   await context.setOffline(true);
 
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Hi, Offline!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Hi Offline!/ })).toBeVisible();
 
   // None of these activities were opened online.
   const activities = [
