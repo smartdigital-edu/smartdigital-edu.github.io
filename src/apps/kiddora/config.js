@@ -162,7 +162,7 @@ export default {
     },
     {
       id: 'colouring', tint: '#2D9CF0', image: 'images/kiddora/modules/colouring.webp', title: m('Colouring', 'Mewarna'), emoji: '🖍️', color: '#9BF6FF',
-      activities: [act('book', m('Colouring', 'Mewarna'), '🎨', 'colouring', B.colouring)],
+      activities: [act('book', m('Colouring', 'Mewarna'), '🎨', 'kdColouring', () => ({}))],
       direct: 'book',
     },
     // Coming soon (comingSoon: true): picture tile only, not playable yet.
