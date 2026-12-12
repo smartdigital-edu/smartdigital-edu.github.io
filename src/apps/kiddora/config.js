@@ -65,7 +65,7 @@ export default {
         act('learn', m('Learn ABC', 'Belajar ABC'), '📚', 'kdLearnAbc', () => ({}), pic('abc-learn', '#008BFD')),
         act('match', m('Match the Letters', 'Padankan Huruf'), '🔗', 'letterMatch', B.matchLetters, pic('abc-match', '#B340FA')),
         act('find', m('Find the Letters', 'Cari Huruf'), '🔍', 'appleFind', B.findLetterTree, pic('abc-find', '#010F4D')),
-        act('spell', m('Spell it Right', 'Eja dengan Betul'), '✏️', 'spelling', B.spellIt, pic('abc-spell', '#FB3137')),
+        act('spell', m('Spell it Right', 'Eja dengan Betul'), '✏️', 'kdSpellItRight', () => ({}), pic('abc-spell', '#FB3137')),
         act('trace', m('ABC Tracing', 'Surih ABC'), '✍️', 'letterTrace', B.abcTracing, pic('abc-trace', '#01CDCB')),
         act('complete', m('Complete the ABC', 'Lengkapkan ABC'), '🧩', 'beePath', B.completeAbc, pic('abc-complete', '#FDC002')),
         act('train', m('Choo-Choo ABC', 'Choo-Choo ABC'), '🚂', 'dragToSlot', B.chooChooAbc, pic('abc-train', '#0025EF')),

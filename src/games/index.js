@@ -16,6 +16,7 @@ const ENGINES = {
   appleFind: () => import('./appleFind.js'),
   // Games ported from the original Kiddora site (src/games/kd/)
   kdLearnAbc: () => import('./kd/learnAbc.js'),
+  kdSpellItRight: () => import('./kd/spellItRight.js'),
   colouring: () => import('./colouring.js'),
   spelling: () => import('./spelling.js'),
   buildSentence: () => import('./buildSentence.js'),
