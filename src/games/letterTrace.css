@@ -123,3 +123,5 @@
   80% { opacity: var(--peak); }
   100% { transform: translate(var(--x), calc(var(--y) + var(--fall))) scale(.8) rotate(var(--rot)); opacity: 0; }
 }
+.lt-arrow { transition: opacity .15s; }
+.lt-arrow.gone { opacity: 0; }

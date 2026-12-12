@@ -194,14 +194,22 @@ export default function letterTrace(root, config, api) {
     const s = strokes[current];
     if (!s) return;
     const g = svg('g', { class: 'lt-guide', 'aria-hidden': 'true' });
+    s.arrows = [];
     if (!s.tap) {
-      g.append(svg('path', { d: s.d, class: 'lt-dash' }));
+      // The dotted line disappears behind the ink as the child traces: a mask hides the traced part.
+      const id = `lt-mask-${Math.random().toString(36).slice(2, 8)}`;
+      const mask = svg('mask', { id, maskUnits: 'userSpaceOnUse', x: VIEW.x, y: VIEW.y, width: VIEW.w, height: VIEW.h });
+      s.maskPath = svg('path', { d: s.d, fill: 'none', stroke: '#000', 'stroke-width': s.width + 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': `${s.len + 1} ${s.len + 1}`, 'stroke-dashoffset': s.len + 1 - s.done });
+      mask.append(svg('rect', { x: VIEW.x, y: VIEW.y, width: VIEW.w, height: VIEW.h, fill: '#fff' }), s.maskPath);
+      g.append(mask, svg('path', { d: s.d, class: 'lt-dash', mask: `url(#${id})` }));
       // arrowheads along the stroke, pointing the way to go
       [0.28, 0.58, 0.88].forEach((f) => {
         const i = Math.min(s.pts.length - 2, Math.round(f * (s.pts.length - 1)));
         const a = s.pts[i]; const b = s.pts[Math.min(s.pts.length - 1, i + 2)];
         const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
-        g.append(svg('path', { d: 'M3 0 L-3 -3 L-3 3 Z', class: 'lt-arrow', transform: `translate(${a.x} ${a.y}) rotate(${ang}) scale(1.15)` }));
+        const arrow = svg('path', { d: 'M3 0 L-3 -3 L-3 3 Z', class: 'lt-arrow', transform: `translate(${a.x} ${a.y}) rotate(${ang}) scale(1.15)` });
+        s.arrows.push({ at: a.d, el: arrow });
+        g.append(arrow);
       });
     }
     const p = s.pts[0];
@@ -219,6 +227,8 @@ export default function letterTrace(root, config, api) {
   function setDone(s, d) {
     s.done = d;
     s.ink.setAttribute('stroke-dashoffset', String(Math.max(0, s.len + 1 - d)));
+    s.maskPath?.setAttribute('stroke-dashoffset', String(Math.max(0, s.len + 1 - d)));
+    s.arrows?.forEach((ar) => ar.el.classList.toggle('gone', ar.at <= d)); // arrows vanish once passed
     if (s.dotEl && !s.tap) {
       const p = s.pts[Math.min(s.pts.length - 1, Math.round((d / s.len) * (s.pts.length - 1)))];
       s.dotEl.setAttribute('transform', `translate(${p.x} ${p.y})`);
