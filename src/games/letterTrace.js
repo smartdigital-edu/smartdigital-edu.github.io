@@ -317,6 +317,7 @@ export default function letterTrace(root, config, api) {
     }
     if (bestD > s.width * (e.pointerType === 'mouse' ? 1.25 : 1.5)) { // wandered off: stop the ink, keep what is done
       tracing = false;
+      if (!down) return; // mouse hovering away (e.g. to a button): just pause, no telling-off
       retried.add(`${kase}:${sets[kase][index]}`);
       hint.textContent = T.stay;
       api.sfx.tap();
@@ -334,8 +335,10 @@ export default function letterTrace(root, config, api) {
     try { paper.setPointerCapture(e.pointerId); } catch { /* synthetic or already released pointer */ }
     tryStart(e, toPaper(e));
   });
+  // Mouse: no need to click – just move over the ink and it follows (like a pen that is always down).
+  const hovering = (e) => e.pointerType === 'mouse' && !down;
   paper.addEventListener('pointermove', (e) => {
-    if (!down || !strokes[current]) return;
+    if ((!down && !hovering(e)) || !strokes[current]) return;
     const list = e.getCoalescedEvents?.();
     const events = list && list.length ? list : [e];
     for (const ev of events) {
@@ -350,6 +353,7 @@ export default function letterTrace(root, config, api) {
   paper.addEventListener('pointerup', up);
   paper.addEventListener('pointercancel', up);
   paper.addEventListener('lostpointercapture', up);
+  paper.addEventListener('pointerleave', (e) => { if (hovering(e)) tracing = false; });
   // iPad / iPhone: stop the page scrolling, the magnifier or text selection while writing
   const noScroll = (e) => { if (e.cancelable) e.preventDefault(); };
   paper.addEventListener('touchstart', noScroll, { passive: false });
