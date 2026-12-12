@@ -1,0 +1,43 @@
+/* Kiddy Reads – copied from the original Kiddora site (kiddyreads/reader-autoread-v3.html), scoped to .kd-reads. */
+.kd-reads { width: 100%; max-width: 1100px; margin: 0 auto 20px; color: #33464B; background: #FFF9EB; font-family: system-ui, sans-serif; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, .2); text-align: left; }
+.kd-reads *, .kd-reads *::before { box-sizing: border-box; }
+.kd-reads button, .kd-reads input { font: inherit; }
+.kd-reads button { cursor: pointer; border: 0; border-radius: 18px; padding: 12px 18px; background: #287C71; color: #fff; font-weight: 750; }
+.kd-reads button:disabled { opacity: .4; cursor: default; }
+.kd-reads button:focus-visible, .kd-reads input:focus-visible { outline: 3px solid #DE8B2B; outline-offset: 3px; }
+.kd-reads [hidden] { display: none !important; }
+.kd-reads header { display: flex; align-items: center; gap: 14px; padding: 15px 20px; background: #E0EFE3; border-bottom: 2px solid #C8DCCA; }
+.kd-reads header img { width: 62px; height: 62px; border-radius: 15px; object-fit: cover; }
+.kd-reads h1 { font-size: 26px; margin: 0; color: #23675D; }
+.kd-reads header p { margin: 3px 0 0; font-size: 13px; }
+.kd-reads main { max-width: 1100px; margin: auto; padding: 20px; }
+.kd-reads .kr-search { width: 100%; border: 2px solid #BED4CA; border-radius: 16px; padding: 14px; background: #fff; margin: 8px 0 20px; }
+.kd-reads .kr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 18px; }
+.kd-reads .kr-book { padding: 0 0 14px; background: #fff; color: #33464B; overflow: hidden; box-shadow: 0 4px 14px #3B6C5A18; border: 1px solid #E3DFD0; text-align: left; }
+.kd-reads .kr-book img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.kd-reads .kr-book strong, .kd-reads .kr-book small { display: block; margin: 10px 12px 0; }
+.kd-reads .kr-book small { color: #657C70; }
+.kd-reads .kr-toolbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.kd-reads .kr-toolbar h2 { font-size: 18px; margin: 0; text-align: center; }
+.kd-reads .kr-page { max-width: 650px; margin: auto; background: #fff; border-radius: 24px; box-shadow: 0 8px 25px #294D4420; overflow: hidden; touch-action: pan-y; }
+.kd-reads .kr-scene { width: 100%; max-height: 48dvh; object-fit: contain; display: block; background: #E7F0E5; }
+.kd-reads .kr-text { font-size: clamp(23px, 4.5vw, 32px); font-weight: 650; line-height: 1.65; text-align: center; padding: 18px 20px; min-height: 120px; margin: 0; }
+.kd-reads .kr-word { color: inherit; background: none; padding: 1px 3px; border-radius: 6px; font: inherit; font-weight: inherit; }
+.kd-reads .kr-word.key { color: #B25523; }
+.kd-reads .kr-word.active { background: #FFE27B; color: #243B36; }
+.kd-reads nav { display: flex; gap: 12px; justify-content: center; align-items: center; padding: 20px 0; flex-wrap: wrap; }
+.kd-reads .kr-count { font-weight: 700; min-width: 90px; text-align: center; }
+.kd-reads .kr-status { text-align: center; min-height: 24px; color: #496A5C; }
+.kd-reads .kr-finish { position: fixed; inset: 0; z-index: 50; background: #183E3977; display: grid; place-items: center; padding: 24px; }
+.kd-reads .kr-finish > div { background: #FFF9EB; border-radius: 26px; padding: 32px; text-align: center; max-width: 350px; }
+.kd-reads .kr-finish h2 { font-size: 30px; }
+.kd-reads .turn { animation: kr-turn .25s ease; }
+@keyframes kr-turn { from { opacity: .35; transform: perspective(1000px) rotateY(-12deg); } to { opacity: 1; transform: none; } }
+@media (max-width: 480px) {
+  .kd-reads main { padding: 12px; }
+  .kd-reads header { padding: 10px 14px; }
+  .kd-reads .kr-grid { gap: 12px; grid-template-columns: repeat(2, 1fr); }
+  .kd-reads .kr-toolbar button { padding: 10px 12px; }
+  .kd-reads nav { gap: 8px; }
+  .kd-reads nav button { padding: 12px; }
+}

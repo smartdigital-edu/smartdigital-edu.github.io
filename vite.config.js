@@ -45,6 +45,9 @@ export default defineConfig(({ mode }) => {
           for (const kind of ['images', 'audio']) {
             try { files.push(...walk(join(dir, kind, app)).map((f) => f.slice(dir.length + 1).split('\\').join('/'))); } catch { /* none for this app */ }
           }
+          // Kiddy Reads' 50 storybooks (~51 MB of pages, narration and word sounds) are not downloaded up front:
+          // each page is cached the first time it is opened, so a book read once also works offline.
+          for (let i = files.length - 1; i >= 0; i--) if (/^(images|audio)\/kiddora\/(kd\/)?reads\//.test(files[i])) files.splice(i, 1);
           // Kiddora's recorded Malay voice: the phrase list works offline; each clip is cached the first time it plays.
           if (app === 'kiddora') files.push('audio/kiddora-voice/index.json');
           // Version from file names AND contents: a picture or the manifest replaced under the same
@@ -61,6 +64,7 @@ export default defineConfig(({ mode }) => {
           writeFileSync(swPath, sw);
           // Kiddora's Malay voice clips (~23 MB) belong to Kiddora only.
           if (app !== 'kiddora') rmSync(join(dir, 'audio', 'kiddora-voice'), { recursive: true, force: true });
+          if (app !== 'kiddora') for (const d of [['images', 'kiddora', 'kd', 'reads'], ['audio', 'kiddora', 'reads']]) rmSync(join(dir, ...d), { recursive: true, force: true });
         },
       },
     ],
