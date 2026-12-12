@@ -13,6 +13,7 @@ const ENGINES = {
   letterTrace: () => import('./letterTrace.js'),
   beePath: () => import('./beePath.js'),
   letterMatch: () => import('./letterMatch.js'),
+  appleFind: () => import('./appleFind.js'),
   colouring: () => import('./colouring.js'),
   spelling: () => import('./spelling.js'),
   buildSentence: () => import('./buildSentence.js'),

@@ -148,6 +148,12 @@ export const B = {
     // letterMatch: pick 5/10/15/20 pages, 5 bee (lowercase) → flower (uppercase) pairs per page
     return { letters: letters.map((l) => l.letter), pages: [5, 10, 15, 20], per: 5 };
   },
+  /** Apple tree: find every apple with the letter and put it in the basket (5 rounds). */
+  async findLetterTree() {
+    const { letters } = await load('alphabet');
+    return { letters: letters.map((l) => l.letter), rounds: 5, tree: 'images/kiddora/find/apple-tree.webp', apple: 'images/kiddora/find/apple.webp' };
+  },
+  /** Letter Space Rescue (spaceFind) – kept for a later module. */
   async findLetter() {
     const { letters } = await load('alphabet');
     const L = letters.map((l) => l.letter);

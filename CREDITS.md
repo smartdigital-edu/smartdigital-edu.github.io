@@ -6,6 +6,7 @@
 | Fredoka font (Kiddora) | [Fontsource `@fontsource/fredoka`](https://fontsource.org/fonts/fredoka) – bundled locally at build time | SIL Open Font License 1.1 |
 | Nunito font (Grammar Hub) | [Fontsource `@fontsource/nunito`](https://fontsource.org/fonts/nunito) – bundled locally at build time | SIL Open Font License 1.1 |
 | Colouring outlines, shapes, body figure, paint tubes, socks, crayons, balloons | Original SVG paths written for this project (`src/content/kiddora/*.json`, `src/games/art.js`) | Same licence as this project |
+| Find the Letter apple tree and apple (`public/images/kiddora/find/`) | From the original Kiddora site (bijakdigital21-lang.github.io/KIDDORA), supplied by the app owner | Owner's own assets |
 | App icons | Original SVG (`scripts/icons/*.svg`), rendered to PNG with `npm run icons` | Same licence as this project |
 | Feedback sounds | Generated in the browser with the Web Audio API (`src/core/audio.js`) – no sound files | Same licence as this project |
 | Speech | The browser's Web Speech API voices; optional MP3s you add to `public/audio/` | Your own recordings |

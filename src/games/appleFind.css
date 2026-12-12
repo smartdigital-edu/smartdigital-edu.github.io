@@ -1,0 +1,76 @@
+/* appleFind – Find the Letter on the apple tree (Kiddora) */
+.screen.play.engine-appleFind > .screen-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.engine-appleFind .play-stage { padding-top: 0; }
+
+.af-game { width: min(676px, 100%); margin: 0 auto; text-align: center; }
+.af-bar {
+  box-sizing: border-box; height: 29px; padding: 0 14px; border-radius: 9px; background: #f6edc0; color: #3b3b3b;
+  font-size: .78rem; font-weight: 600; display: flex; align-items: center; justify-content: space-between;
+}
+.af-ask { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 20px 0 8px; }
+.af-ask-text { margin: 0; font-size: .85rem; font-weight: 600; color: #2a4378; }
+.af-say {
+  width: 28px; height: 24px; padding: 0; border: 0; border-radius: 9px; background: #f25fb4; color: #fff;
+  font-size: .7rem; box-shadow: 0 3px 0 #b8357f; cursor: pointer;
+}
+.af-tree {
+  position: relative; width: min(563px, 100%, (100dvh - 168px) * .8); aspect-ratio: 4 / 5; margin: 0 auto; overflow: hidden;
+  border-radius: 16px; background: center / 100% 100% no-repeat; box-shadow: 0 10px 24px rgba(0, 0, 0, .3);
+  container-type: inline-size;
+}
+.af-tree.af-drop-ready .af-basket { filter: drop-shadow(0 0 10px #ffe75c); background: rgba(255, 231, 92, .25); }
+.af-apple {
+  position: absolute; width: 15.5%; height: 11%; translate: -50% -50%; padding: 0; border: 0; border-radius: 46%;
+  background: var(--apple) center / contain no-repeat; color: #fff;
+  font: 900 8.6cqw/1 Arial, Helvetica, sans-serif; text-shadow: 0 2px 3px rgba(80, 0, 0, .65);
+  display: grid; place-items: center; padding-top: 4%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  transition: filter .2s, transform .15s; -webkit-tap-highlight-color: transparent;
+}
+.af-apple:hover { filter: brightness(1.15); transform: scale(1.06); }
+.af-apple:focus-visible { outline: 3px solid #ffd84d; outline-offset: 2px; }
+.af-apple.af-lifted { opacity: .35; }
+.af-apple.collected { opacity: 0; pointer-events: none; }
+.af-apple.af-no { animation: afNo .45s ease; }
+@keyframes afNo { 0%, 100% { filter: none; } 30%, 70% { filter: grayscale(1) brightness(.6); transform: translateX(-5px); } 50% { transform: translateX(5px); } }
+.af-drag { position: fixed; translate: none; z-index: 60; pointer-events: none; transform: scale(1.12); filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); cursor: grabbing; }
+.af-basket {
+  position: absolute; left: 15%; top: 82%; width: 29%; height: 12%; z-index: 3; box-sizing: border-box; border-radius: 30%;
+  display: flex; flex-wrap: wrap; align-content: end; align-items: center; justify-content: center; gap: 2px; padding: 1% 3% 2%; pointer-events: none;
+}
+.af-in-basket {
+  width: 23%; aspect-ratio: 1; background: var(--apple) center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); animation: afIn .3s ease;
+}
+@keyframes afIn { from { transform: translateY(-40px) scale(.5); opacity: 0; } }
+.af-done {
+  position: absolute; left: 50%; top: 42%; translate: -50% -50%; z-index: 6; padding: 18px 26px; border: 4px solid #ffcc4a; border-radius: 22px;
+  background: #fff9df; color: #3b762c; box-shadow: 0 14px 34px rgba(0, 0, 0, .27); white-space: nowrap;
+  font: 900 clamp(1.4rem, 6cqw, 2.4rem)/1.2 Arial, Helvetica, sans-serif; animation: afIn .3s ease;
+}
+.af-foot { margin-top: 14px; }
+.af-back {
+  height: 34px; padding: 0 18px; border: 0; border-radius: 12px; background: #3398da; color: #fff;
+  font: inherit; font-size: .85rem; font-weight: 700; box-shadow: 0 4px 0 #20618d; cursor: pointer;
+}
+.af-back:active, .af-say:active { transform: translateY(3px); box-shadow: none; }
+
+.af-stars { position: absolute; left: 50%; top: 42%; width: 0; height: 0; pointer-events: none; z-index: 5; }
+.af-star {
+  position: absolute; left: 0; top: 0; width: var(--size); height: var(--size); translate: -50% -50%; background: var(--c); --peak: var(--o);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: afStar 1.9s ease-out var(--delay) both;
+}
+@keyframes afStar {
+  0% { transform: translate(0, 0) scale(.2); opacity: 0; }
+  12% { opacity: var(--peak); }
+  35% { transform: translate(var(--x), var(--y)) scale(1.2) rotate(calc(var(--rot) * .4)); opacity: var(--peak); }
+  80% { opacity: var(--peak); }
+  100% { transform: translate(var(--x), calc(var(--y) + var(--fall))) scale(.8) rotate(var(--rot)); opacity: 0; }
+}
+@media (max-width: 619px) {
+  .af-bar { font-size: .72rem; padding: 0 10px; }
+  .af-ask { margin: 12px 0 8px; }
+  .af-ask-text { color: #dbe4ff; }
+  .af-tree { width: min(100%, (100dvh - 230px) * .8); }
+}
+@media (prefers-reduced-motion: reduce) { .af-apple.af-no, .af-in-basket, .af-done { animation: none; } }
