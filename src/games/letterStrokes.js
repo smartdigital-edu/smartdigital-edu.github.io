@@ -71,4 +71,18 @@ export const LOWER = {
 };
 
 /** Strokes for one letter (upper- or lowercase), or null if unknown. */
-export const strokesFor = (letter) => UPPER[letter] || LOWER[letter] || null;
+/** Numbers 1–10 for 123 Tracing: the original Kiddora site's number shapes (same writing lines; "10" is a squeezed 1 and 0). */
+export const DIGITS = {
+  '1': ['M-20 22 L4 0 L4 100'],
+  '2': ['M-28 22 C-26 8 -16 0 0 0 C18 0 28 10 28 26 C28 42 16 56 2 70 L-28 100 H30'],
+  '3': ['M-26 14 C-20 4 -10 0 0 0 C16 0 26 8 26 22 C26 36 14 46 -4 48 C16 48 30 58 30 74 C30 90 18 100 0 100 C-12 100 -24 94 -30 82'],
+  '4': ['M14 0 L-34 70 H38', 'M14 0 L14 100'],
+  '5': ['M24 0 H-22 L-26 46 C-18 41 -10 38 -2 38 C18 38 30 52 30 70 C30 88 18 100 -2 100 C-14 100 -24 94 -30 84'],
+  '6': ['M20 6 C10 -2 -2 0 -10 10 C-22 26 -28 46 -28 68 C-28 88 -16 100 0 100 C18 100 28 88 28 72 C28 56 16 46 0 46 C-14 46 -24 54 -28 66'],
+  '7': ['M-30 0 H30 L-8 100'],
+  '8': ['M0 0 C-18 0 -24 10 -24 22 C-24 36 -12 44 0 50 C16 58 28 66 28 78 C28 92 16 100 0 100 C-16 100 -28 92 -28 78 C-28 66 -16 58 0 50 C12 44 24 36 24 22 C24 10 18 0 0 0'],
+  '9': ['M28 26 C28 10 16 0 0 0 C-16 0 -28 10 -28 26 C-28 42 -16 52 0 52 C16 52 28 42 28 26', 'M28 26 C28 60 24 84 8 94 C-2 100 -14 100 -22 94'],
+  '10': ['M-33.8 22 L-18.2 0 L-18.2 100', 'M16 0 C0.4 0 -3.5 26 -3.5 50 C-3.5 74 0.4 100 16 100 C31.6 100 35.5 74 35.5 50 C35.5 26 31.6 0 16 0'],
+};
+
+export const strokesFor = (letter) => UPPER[letter] || LOWER[letter] || DIGITS[letter] || null;

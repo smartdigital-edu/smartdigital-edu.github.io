@@ -16,13 +16,20 @@ const TEXT = {
   en: { question: 'Question', instruction: 'Drag the letters into the empty carriages in order.', correct: 'Correct!', wrong: 'try again', done: 'Amazing! You completed all 5 ABC trains! 🎉' },
   ms: { question: 'Soalan', instruction: 'Seret huruf ke gerabak kosong mengikut turutan.', correct: 'Betul!', wrong: 'cuba lagi', done: 'Hebat! Semua 5 kereta api ABC berjaya dilengkapkan! 🎉' },
 };
+// Choo Choo 123 (startChoo123): the same train with numbers 1–20.
+const TEXT_NUM = {
+  en: { question: 'Question', instruction: 'Drag the numbers into the empty carriages in order.', correct: 'Correct!', wrong: 'try again', done: 'Amazing! You completed all 5 trains! 🎉' },
+  ms: { question: 'Soalan', instruction: 'Seret nombor ke gerabak kosong mengikut turutan.', correct: 'Betul!', wrong: 'cuba lagi', done: 'Hebat! Semua 5 kereta api berjaya dilengkapkan! 🎉' },
+};
 
-export default function choo(root, _config, api) {
+export default function choo(root, config, api) {
   const ms = api.lang === 'ms';
-  const t = TEXT[ms ? 'ms' : 'en'];
-  const label = (n) => String.fromCharCode(65 + n);
-  // 5 trains: a run of 5 letters starting anywhere from A to V, 3 random carriages empty.
-  const questions = shuffle(Array.from({ length: 22 }, (_, i) => i)).slice(0, 5)
+  const isNum = config?.mode === 'num';
+  const t = (isNum ? TEXT_NUM : TEXT)[ms ? 'ms' : 'en'];
+  const label = isNum ? (n) => String(n) : (n) => String.fromCharCode(65 + n);
+  // 5 trains: a run of 5 letters starting anywhere from A to V (or numbers starting 1–16), 3 random carriages empty.
+  const starts = isNum ? Array.from({ length: 16 }, (_, i) => i + 1) : Array.from({ length: 22 }, (_, i) => i);
+  const questions = shuffle(starts).slice(0, 5)
     .map((start) => ({ start, empty: shuffle([0, 1, 2, 3, 4]).slice(0, 3) }));
   let index = 0, score = 0, filled = new Set(), advancing = false, alive = true, drag = null, float = null;
   let right = 0, total = 0;
@@ -34,7 +41,7 @@ export default function choo(root, _config, api) {
   const status = el('div.choo-status', { role: 'status', 'aria-live': 'polite' });
   const back = el('button.kd-btn.home', { type: 'button', onclick: () => { api.sfx.matchGrab(); leave(); } }, 'Back ↩️');
   root.append(el('div.kd.kd-choo', {},
-    el('h2.kd-head.purple', { 'aria-hidden': 'true' }, '🚂 Choo-Choo ABC'),
+    el('h2.kd-head.purple', { 'aria-hidden': 'true' }, isNum ? '🚂 Choo Choo 123' : '🚂 Choo-Choo ABC'),
     el('div.kd-pill', {}, progress, ' · ⭐ ', scoreEl),
     el('div.choo-board', {}, el('p.choo-instruction', t.instruction), train),
     bank, status, back));

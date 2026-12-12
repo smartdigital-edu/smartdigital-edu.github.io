@@ -7,7 +7,6 @@ import { shuffle, sample } from '../../core/scoring.js';
 
 const content = {
   alphabet: () => import('../../content/kiddora/alphabet.json'),
-  numbers: () => import('../../content/kiddora/numbers.json'),
   colours: () => import('../../content/kiddora/colours.json'),
   body: () => import('../../content/kiddora/body.json'),
   animals: () => import('../../content/kiddora/animals.json'),
@@ -24,7 +23,6 @@ const name = (x) => ({ en: x.en, ms: x.ms });
 const both = (en, ms) => ({ en, ms });
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-const repeat = (emoji, n) => Array.from({ length: n }, () => emoji).join('');
 const article = (w) => (/^[aeiou]/i.test(w) ? 'an' : 'the');
 
 /** Speech text helper: { en: 'Find the cat', ms: 'Cari kucing' } */
@@ -215,88 +213,7 @@ export const B = {
     };
   },
 
-  /* 123 */
-  async learn123() {
-    const { numbers, objects } = await load('numbers');
-    return {
-      items: numbers.map((x, i) => ({
-        text: String(x.n),
-        visual: x.n > 0 && x.n <= 10 ? repeat(objects[i % objects.length], x.n) : undefined,
-        word: name(x),
-      })),
-    };
-  },
-  async tracing123() { return { count: 10, questions: range(0, 9).map((n) => ({ text: String(n) })) }; },
-  async matchNumber() {
-    const { numbers, objects } = await load('numbers');
-    return matchRounds(numbers.filter((x) => x.n >= 1 && x.n <= 10).map((x) => ({ ...x, key: x.n, obj: objects[rint(0, objects.length - 1)] })), {
-      rounds: 5, per: 4,
-      prompt: both('Match the number to the right group', 'Padankan nombor dengan kumpulan yang betul'),
-      left: (x) => ({ text: String(x.n), size: '2.4rem' }),
-      right: (x) => ({ text: repeat(x.obj, x.n), size: x.n > 6 ? '1rem' : '1.4rem' }),
-    });
-  },
-  async letsCount() {
-    const { objects } = await load('numbers');
-    return {
-      questions: range(1, 15).map(() => {
-        const n = rint(1, 10);
-        const o = objects[rint(0, objects.length - 1)];
-        const opts = shuffle([n, ...sample(range(1, 10).filter((x) => x !== n), 2)]);
-        return {
-          prompt: both('How many can you count?', 'Berapa banyak yang kamu kira?'),
-          visual: repeat(o, n), visualSize: n > 6 ? 'md' : 'lg',
-          options: opts.map((x) => ({ value: x, label: String(x) })),
-          answer: n,
-        };
-      }),
-    };
-  },
-  async addition({ profile }) {
-    const max = (profile?.level ?? 4) >= 5 ? 20 : 10;
-    const { objects } = await load('numbers');
-    return {
-      questions: range(1, 15).map(() => {
-        const a = rint(0, max / 2);
-        const b = rint(0, Math.min(max - a, max / 2));
-        return { a, b, op: '+', emoji: objects[rint(0, objects.length - 1)], max };
-      }),
-    };
-  },
-  async addThemUp() {
-    const { objects } = await load('numbers');
-    return {
-      questions: range(1, 10).map(() => {
-        const a = rint(1, 5);
-        const b = rint(1, 5);
-        return { a, b, count: a + b, emoji: objects[rint(0, objects.length - 1)] };
-      }),
-    };
-  },
-  async takingAway({ profile }) {
-    const max = (profile?.level ?? 4) >= 5 ? 20 : 10;
-    const { objects } = await load('numbers');
-    return {
-      questions: range(1, 15).map(() => {
-        const a = rint(2, Math.min(max, 12));
-        const b = rint(1, a - 1);
-        return { a, b, op: '-', emoji: objects[rint(0, objects.length - 1)], max };
-      }),
-    };
-  },
-  async chooChoo123() {
-    return sequence(range(1, 20).map(String), { n: 10, len: 5, gaps: 2, layout: 'train', art: TRAIN_ART, prompt: both('Put the missing numbers on the train', 'Letakkan nombor yang hilang di atas kereta api') });
-  },
-  async findNumber() {
-    const N = range(0, 20).map(String);
-    return {
-      questions: sample(N, 15).map((c) => ({
-        prompt: both(`Find the number ${c}`, `Cari nombor ${c}`),
-        answer: c,
-        items: shuffle([c, ...sample(N.filter((x) => x !== c), 5)]).map((x) => ({ id: x, text: x, label: x })),
-      })),
-    };
-  },
+  /* 123: all games are native ports of the original site (src/games/kd/) */
 
   /* Colour */
   async learnColour() {

@@ -27,12 +27,14 @@ const svg = (tag, attrs = {}) => {
 
 const TEXT = {
   en: {
+    number: 'Number', writeNum: (n) => `Write number ${n}`,
     letter: 'Letter', upper: 'ABC • Uppercase', lower: 'abc • Lowercase', show: 'Show me', back: 'Back', next: 'Next', redo: 'Redo',
     write: (c, l) => `Write ${c === 'upper' ? 'uppercase' : 'lowercase'} ${l}`,
     help: 'Put your finger on the green dot and follow the arrows.', start: 'Start at the green dot!', stay: 'Stay on the yellow path!',
     great: (l) => `Great job! ${l}!`, exit: 'Back to activities', listen: 'Listen', help1: 'Help', sound: 'Sound',
   },
   ms: {
+    number: 'Nombor', writeNum: (n) => `Tulis nombor ${n}`,
     letter: 'Huruf', upper: 'ABC • Huruf Besar', lower: 'abc • Huruf Kecil', show: 'Tunjuk', back: 'Undur', next: 'Seterusnya', redo: 'Ulang',
     write: (c, l) => `Tulis huruf ${c === 'upper' ? 'besar' : 'kecil'} ${l}`,
     help: 'Letak jari pada titik hijau dan ikut anak panah.', start: 'Mula di titik hijau!', stay: 'Ikut laluan kuning!',
@@ -56,7 +58,8 @@ function sample(path) {
 export default function letterTrace(root, config, api) {
   const T = TEXT[api.lang] || TEXT.en;
   const UP = config.letters;
-  const sets = { upper: UP, lower: UP.map((l) => l.toLowerCase()) };
+  const isNum = config.mode === 'num'; // 123 Tracing: numbers 1–10, no case tabs
+  const sets = isNum ? { upper: UP, lower: UP } : { upper: UP, lower: UP.map((l) => l.toLowerCase()) };
   let kase = 'upper';
   let index = 0;
   const done = { upper: new Set(), lower: new Set() };
@@ -90,7 +93,7 @@ export default function letterTrace(root, config, api) {
     el('div.lt-top', {},
       el('button.lt-icon', { type: 'button', 'aria-label': T.exit, onclick: () => { stop(); api.navigate(api.back || '/home'); } }, '‹'),
       el('div.lt-progress', { role: 'progressbar', 'aria-valuemin': 1, 'aria-valuemax': UP.length },
-        el('span.lt-label', T.letter), count, el('span.lt-bar', {}, fill)),
+        el('span.lt-label', isNum ? T.number : T.letter), count, el('span.lt-bar', {}, fill)),
       el('button.lt-icon', { type: 'button', 'aria-label': T.help1, onclick: () => { hint.textContent = T.help; api.speak(T.help); } }, '?'),
       soundBtn),
     el('div.lt-head', {},
@@ -100,7 +103,7 @@ export default function letterTrace(root, config, api) {
         el('div.lt-head-btns', {},
           el('button.lt-icon.small', { type: 'button', 'aria-label': T.listen, onclick: speakPrompt }, '🔊'),
           el('button.lt-show', { type: 'button', onclick: () => showMe() }, el('span', { 'aria-hidden': 'true' }, '✋'), ` ${T.show}`)))),
-    el('div.lt-tabs', { role: 'tablist' }, tabUpper, tabLower),
+    isNum ? null : el('div.lt-tabs', { role: 'tablist' }, tabUpper, tabLower),
     el('div.lt-paper', {}, paper, hint),
     el('div.lt-bottom', {},
       el('button.lt-btn', { type: 'button', onclick: () => go(-1) }, `⬅ ${T.back}`),
@@ -152,7 +155,7 @@ export default function letterTrace(root, config, api) {
   function draw() {
     stop();
     const letter = sets[kase][index];
-    const width = kase === 'upper' ? 20 : 17;
+    const width = isNum ? (letter === '10' ? 15 : 20) : kase === 'upper' ? 20 : 17;
     tabUpper.classList.toggle('on', kase === 'upper');
     tabLower.classList.toggle('on', kase === 'lower');
     tabUpper.setAttribute('aria-selected', String(kase === 'upper'));
@@ -161,7 +164,7 @@ export default function letterTrace(root, config, api) {
     fill.style.width = `${((index + 1) / sets[kase].length) * 100}%`;
     count.parentElement.setAttribute('aria-valuenow', index + 1);
     letterCard.textContent = letter;
-    say.textContent = T.write(kase, letter);
+    say.textContent = isNum ? T.writeNum(letter) : T.write(kase, letter);
     hint.textContent = '';
     paper.setAttribute('aria-label', say.textContent);
 

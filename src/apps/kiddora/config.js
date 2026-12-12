@@ -74,16 +74,19 @@ export default {
     },
     {
       id: 'numbers', tint: '#FBB92F', image: 'images/kiddora/modules/numbers.webp', title: m('123', '123'), emoji: '🔢', color: '#8EECF5',
+      // Same activity page and pictures as the original site's 123 menu (the owner's own Imgur pictures).
+      page: { title: m('123 Module', 'Modul 123'), sub: m('Choose a fun number activity!', 'Pilih aktiviti nombor yang menyeronokkan!') },
       activities: [
-        act('learn', m('Learn 123', 'Belajar 123'), '📚', 'learnCards', B.learn123),
-        act('trace', m('123 Tracing', 'Surih 123'), '✍️', 'tracing', B.tracing123),
-        act('match', m('Match the Number', 'Padankan Nombor'), '🔗', 'matchLines', B.matchNumber),
-        act('count', m("Let's Count", 'Jom Kira'), '🧮', 'multipleChoice', B.letsCount),
-        act('add', m('Addition', 'Tambah'), '➕', 'arithmetic', B.addition),
-        act('addup', m('Add Them Up', 'Campurkan Semua'), '🧺', 'dragToCount', B.addThemUp),
-        act('subtract', m('Taking Away', 'Tolak'), '➖', 'arithmetic', B.takingAway),
-        act('train', m('Choo Choo 123', 'Choo Choo 123'), '🚂', 'dragToSlot', B.chooChoo123),
-        act('find', m('Find the Number', 'Cari Nombor'), '🔍', 'findIt', B.findNumber),
+        act('learn', m('Learn 123', 'Belajar 123'), '📚', 'kdLearn123', () => ({}), pic('n123-learn', '#FFC21A')),
+        act('match', m('Match the Number', 'Suaikan Nombor'), '🔗', 'kdMatch123', () => ({}), pic('n123-match', '#2E7DF6')),
+        act('count', m("Let's Count", 'Mari Mengira'), '🧮', 'kdCount123', () => ({}), pic('n123-count', '#F0412F')),
+        act('find', m('Find the Number', 'Cari Nombor'), '🔍', 'kdFind123', () => ({}), pic('n123-find', '#7BC043')),
+        act('trace', m('123 Tracing', 'Surih 123'), '✍️', 'letterTrace', () => ({ mode: 'num', letters: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'] }), pic('n123-trace', '#2E7DF6')),
+        act('addup', m('Add Them Up', 'Tambah Semuanya'), '🧺', 'kdAddUp', () => ({}), pic('n123-addup', '#F0412F')),
+        act('train', m('Choo Choo 123', 'Choo Choo 123'), '🚂', 'kdChoo', () => ({ mode: 'num' }), pic('n123-train', '#FFC21A')),
+        act('subtract', m('Taking Away', 'Taking Away'), '➖', 'kdTakeAway', () => ({}), pic('n123-takeaway', '#7BC043')),
+        act('add', m('Addition', 'Tambah'), '➕', 'kdColumn', () => ({ mode: 'addition' }), pic('n123-add', '#FFC21A')),
+        act('minus', m('Subtraction', 'Tolak'), '➖', 'kdColumn', () => ({ mode: 'subtraction' }), pic('n123-subtract', '#2E7DF6')),
       ],
     },
     {

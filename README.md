@@ -84,7 +84,7 @@ All learning content is JSON in `src/content/`.
   "info": { "en": "An owl hunts at night.", "ms": "Burung hantu memburu pada waktu malam." } }
 ```
 
-Other files: `alphabet.json` (letters + spelling words per language), `numbers.json`, `colours.json`, `body.json` (incl. figure label positions), `food.json`, `transport.json`, `shapes.json` (SVG paths), `jobs.json`, `syllables.json` (Bijak Suku Kata), `colouring.json` (outline SVG paths + palette).
+Other files: `alphabet.json` (letters + spelling words per language), `colours.json`, `body.json` (incl. figure label positions), `food.json`, `transport.json`, `shapes.json` (SVG paths), `jobs.json`, `syllables.json` (Bijak Suku Kata), `colouring.json` (outline SVG paths + palette).
 
 **Grammar Hub** – one file per topic in `src/content/grammarhub/<topic>.json`:
 
