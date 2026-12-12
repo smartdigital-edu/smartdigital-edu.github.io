@@ -109,16 +109,17 @@
 }
 
 /* star shower when a letter is finished */
-.lt-paper:has(.lt-stars) { overflow: visible; }
 .lt-stars { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; z-index: 3; }
 .lt-star {
-  position: absolute; left: 0; top: 0; font-size: var(--size); line-height: 1; translate: -50% -50%;
-  animation: ltStar 1.9s ease-out var(--delay) both; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25));
+  position: absolute; left: 0; top: 0; width: var(--size); height: var(--size); translate: -50% -50%;
+  background: var(--c); --peak: var(--o);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: ltStar 1.9s ease-out var(--delay) both;
 }
 @keyframes ltStar {
   0% { transform: translate(0, 0) scale(.2) rotate(0deg); opacity: 0; }
-  12% { opacity: 1; }
-  35% { transform: translate(var(--x), var(--y)) scale(1.2) rotate(calc(var(--rot) * .4)); opacity: 1; }
-  80% { opacity: 1; }
+  12% { opacity: var(--peak); }
+  35% { transform: translate(var(--x), var(--y)) scale(1.2) rotate(calc(var(--rot) * .4)); opacity: var(--peak); }
+  80% { opacity: var(--peak); }
   100% { transform: translate(var(--x), calc(var(--y) + var(--fall))) scale(.8) rotate(var(--rot)); opacity: 0; }
 }

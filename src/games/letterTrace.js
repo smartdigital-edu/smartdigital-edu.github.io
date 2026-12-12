@@ -253,7 +253,8 @@ export default function letterTrace(root, config, api) {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const box = paper.parentElement;
     const burst = el('div.lt-stars', { 'aria-hidden': 'true' });
-    const glyphs = ['⭐', '🌟', '✨', '⭐', '💫'];
+    // flat, soft-coloured stars (pastel green, purple, pink, coral, brown, yellow)
+    const colours = ['#a8e06e', '#c7a4ff', '#ff9fb6', '#f28b78', '#8d6e63', '#ffd36b', '#9fd0ff'];
     for (let i = 0; i < 22; i += 1) {
       const ang = (Math.PI * 2 * i) / 22 + Math.random() * 0.4;
       const r = 100 + Math.random() * 110; // how far it pops out (px)
@@ -261,9 +262,10 @@ export default function letterTrace(root, config, api) {
         style: {
           '--x': `${Math.cos(ang) * r}px`, '--y': `${Math.sin(ang) * r * 0.8 - 40}px`,
           '--fall': `${180 + Math.random() * 160}px`, '--rot': `${Math.random() * 720 - 360}deg`,
-          '--size': `${18 + Math.random() * 18}px`, '--delay': `${Math.random() * 0.15}s`,
+          '--size': `${18 + Math.random() * 22}px`, '--delay': `${Math.random() * 0.15}s`,
+          '--c': colours[i % colours.length], '--o': (0.45 + Math.random() * 0.35).toFixed(2),
         },
-      }, glyphs[i % glyphs.length]);
+      });
       burst.append(star);
     }
     box.append(burst);
