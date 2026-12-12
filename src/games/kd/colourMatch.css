@@ -51,3 +51,9 @@
   .colour-swatch-item { width: 130px; height: 110px; flex-basis: 110px; }
 }
 @media (prefers-reduced-motion: reduce) { .kd-colour-match .rope-item { transition: none; } }
+/* small phones: keep both columns on screen; instruction readable on the dark background */
+.colour-match-ins { text-shadow: 0 2px 5px rgba(255, 255, 255, .95); }
+@media (max-width: 430px) {
+  .colour-match-col.left { transform: translateX(-14px); }
+  .colour-match-col.right { transform: translateX(14px); }
+}
