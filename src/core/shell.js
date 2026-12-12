@@ -12,6 +12,8 @@ import { navigate, resolve } from './router.js';
 let outlet;
 let header;
 let menu;
+/** Set by the menu's language buttons: the page re-renders in the new language but the menu stays open. */
+let keepMenuFor = null;
 
 export function getOutlet() { return outlet; }
 
@@ -64,6 +66,7 @@ export function renderHeader() {
 }
 
 function renderMenu() {
+  if (session.app.mascotFly) { renderArtMenu(); return; }
   const items = [
     ['🏠', 'nav.home', '#/home'],
     ['👧', 'nav.profiles', '#/profiles'],
@@ -85,9 +88,57 @@ function renderMenu() {
   );
 }
 
+/** Kids menu (apps with `mascotFly`): round logo, name, language switch, big coloured buttons; WhatsApp + Logout at the bottom. */
+function renderArtMenu() {
+  const app = session.app;
+  const ic = (ch) => el('span.km-icon', { 'aria-hidden': 'true' }, ch);
+  const link = (ch, key, href) => el('li', el('a.km-item', { href, onclick: closeMenu, 'data-route': href }, ic(ch), el('span', t(key))));
+  const pill = (code, label) => el(`button.km-pill${getLang() === code ? '.on' : ''}`, {
+    type: 'button', lang: code, 'aria-pressed': String(getLang() === code),
+    onclick: () => {
+      keepMenuFor = code;
+      setTimeout(() => { keepMenuFor = null; }, 1500);
+      setLang(code);
+      menu.querySelector(`.km-pill[lang="${code}"]`)?.focus();
+    },
+  }, label);
+  clear(menu).append(
+    el('button.km-close', { type: 'button', 'aria-label': t('nav.close'), onclick: closeMenu }, '✕'),
+    el('div.km-brand', {},
+      el('img.km-logo', { src: app.home?.logo || `./icons/${app.id}-192.png`, alt: '', width: 128, height: 128, draggable: 'false' }),
+      el('strong.km-name', app.name),
+      el('span.km-sub', t('nav.kidsApp'))),
+    app.bilingual ? el('div.km-lang', { role: 'group', 'aria-label': 'Language / Bahasa' },
+      el('span.km-lang-label', el('span', { 'aria-hidden': 'true' }, '🌐 '), 'Language / Bahasa'),
+      el('div.km-pills', {}, pill('en', 'English'), pill('ms', 'Melayu'))) : null,
+    el('ul.km-list', {},
+      link('📚', 'nav.home', '#/home'),
+      link('👤', 'nav.profiles', '#/profiles'),
+      link('🏆', 'nav.scores', '#/scores'),
+      link('📲', 'nav.installLong', '#/install'),
+      link('🔑', 'nav.password', '#/password'),
+      session.role === 'admin' ? link('🛡️', 'nav.admin', '#/admin') : null),
+    el('ul.km-list.km-bottom', {},
+      el('li', el('a.km-item.wa', { href: whatsappLink(`Hi ${app.name}`), target: '_blank', rel: 'noopener' }, ic('💬'), el('span', 'WhatsApp'))),
+      el('li', el('button.km-item.out', { type: 'button', onclick: logout }, ic('🚪'), el('span', t('nav.logoutShort'))))),
+  );
+  if (!menu.hidden) markActive();
+}
+
+/** Mark the menu item for the current page. */
+function markActive() {
+  const here = location.hash.split('?')[0] || '#/home';
+  menu.querySelectorAll('[data-route]').forEach((a) => {
+    const on = here === a.dataset.route || (a.dataset.route === '#/home' && /^#\/(m|play)\//.test(here));
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+}
+
 function toggleMenu() { if (menu.hidden) openMenu(); else closeMenu(); }
 function openMenu() {
   menu.hidden = false;
+  markActive();
   header.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'true');
   menu.querySelector('a, button')?.focus();
   document.addEventListener('keydown', escClose);
@@ -110,8 +161,11 @@ async function logout() {
 /** Render a screen node into the outlet and move focus to its heading. */
 export function show(node) {
   stopSpeaking();
-  closeMenu();
+  const keep = keepMenuFor;
+  keepMenuFor = null;
+  if (!keep) closeMenu();
   clear(outlet).append(node);
   window.scrollTo(0, 0);
-  (outlet.querySelector('h1') || outlet).focus({ preventScroll: true });
+  if (keep && !menu.hidden) menu.querySelector(`.km-pill[lang="${keep}"]`)?.focus();
+  else (outlet.querySelector('h1') || outlet).focus({ preventScroll: true });
 }

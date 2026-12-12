@@ -5,10 +5,13 @@
  */
 import '@fontsource/fredoka/400.css';
 import '@fontsource/fredoka/600.css';
-import { B } from './builders.js';
+import { B, M } from './builders.js';
+import ciciTimes from './cici-timings.js';
 
 const m = (en, ms) => ({ en, ms });
-const act = (id, title, emoji, engine, build) => ({ id, title, emoji, engine, build });
+const act = (id, title, emoji, engine, build, extra = {}) => ({ id, title, emoji, engine, build, ...extra });
+/** Picture card for an activity (the picture shows the title; `tint` = its background, for the hover glow). */
+const pic = (name, tint) => ({ image: `images/kiddora/activities/${name}.webp`, tint });
 
 export default {
   id: 'kiddora',
@@ -16,24 +19,59 @@ export default {
   bilingual: true,
   kids: true,
   heroEmoji: '🦄',
+  /** Home-screen decorations beside the grid (wide screens only): waving cat on the left, paws reaching in on the right. */
+  /** Flying Cici: slide-in menu header and the "Who's learning today?" banner. */
+  mascotFly: 'images/kiddora/cici-fly.webp',
+  decor: [
+    {
+      src: 'images/kiddora/mascot.webp', side: 'left',
+      // Cici's lines: `greet` when the home screen opens after a learner is picked, `tap` when the child taps her.
+      // Recorded natural voices (EN: Ana, BM: Yasmin) by scripts/cici-voice.py; `times` = when each word is
+      // spoken, so the bubble follows her voice. The device voice is the fallback.
+      greet: {
+        text: m('Hi! My name is Cici. Welcome to Kiddora! Ready to learn and play? Let\'s go!',
+          'Hai! Nama saya Cici. Selamat datang ke Kiddora! Sedia untuk belajar dan bermain? Jom!'),
+        audio: m('audio/kiddora/cici-hello-en.mp3', 'audio/kiddora/cici-hello-ms.mp3'),
+        times: ciciTimes.hello,
+      },
+      tap: {
+        text: m('Let\'s learn together! Pick an activity to get started!',
+          'Jom belajar bersama! Pilih aktiviti untuk bermula!'),
+        audio: m('audio/kiddora/cici-tap-en.mp3', 'audio/kiddora/cici-tap-ms.mp3'),
+        times: ciciTimes.tap,
+      },
+    },
+    { src: 'images/kiddora/paws.webp', side: 'right' },
+  ],
+  /** Home screen design: round logo badge, "Hi {name}! 👋", and monsters peeking in from three corners. */
+  home: {
+    logo: 'images/kiddora/home/logo-badge.webp',
+    hello: m('Hi {name}!', 'Hai {name}!'),
+    pick: m('Pick a fun module below to start learning!', 'Pilih modul yang seronok di bawah untuk mula belajar!'),
+    monsters: [
+      { src: 'images/kiddora/home/monster-top.webp', corner: 'top-right' },
+      { src: 'images/kiddora/home/monster-left.webp', corner: 'bottom-left' },
+      { src: 'images/kiddora/home/monster-right.webp', corner: 'bottom-right' },
+    ],
+  },
   avatars: ['🦁', '🐼', '🐰', '🦊', '🐯', '🐨', '🐸', '🐵', '🦄', '🐙', '🐥', '🐶'],
   levels: [3, 4, 5, 6].map((n) => ({ value: n, label: m(`Age ${n}`, `Umur ${n}`) })),
   modules: [
     {
-      id: 'abc', title: m('ABC', 'ABC'), emoji: '🔤', color: '#FFD166',
+      id: 'abc', tint: '#F25F5C', image: 'images/kiddora/modules/abc.webp', title: m('ABC', 'ABC'), emoji: '🔤', color: '#FFD166',
       activities: [
-        act('learn', m('Learn ABC', 'Belajar ABC'), '📚', 'learnCards', B.learnAbc),
-        act('match', m('Match the Letters', 'Padankan Huruf'), '🔗', 'matchLines', B.matchLetters),
-        act('find', m('Find the Letter', 'Cari Huruf'), '🔍', 'findIt', B.findLetter),
-        act('spell', m('Spell it Right', 'Eja dengan Betul'), '✏️', 'spelling', B.spellIt),
-        act('trace', m('ABC Tracing', 'Surih ABC'), '✍️', 'tracing', B.abcTracing),
-        act('complete', m('Complete the ABC', 'Lengkapkan ABC'), '🧩', 'dragToSlot', B.completeAbc),
-        act('sukukata', m('Bijak Suku Kata', 'Bijak Suku Kata'), '🅱️', 'dragToSlot', B.sukuKata),
-        act('train', m('Choo-Choo ABC', 'Choo-Choo ABC'), '🚂', 'dragToSlot', B.chooChooAbc),
+        act('learn', m('Learn ABC', 'Belajar ABC'), '📚', 'learnCards', B.learnAbc, pic('abc-learn', '#008BFD')),
+        act('match', m('Match the Letters', 'Padankan Huruf'), '🔗', 'matchLines', B.matchLetters, pic('abc-match', '#B340FA')),
+        act('find', m('Find the Letter', 'Cari Huruf'), '🔍', 'spaceFind', B.findLetter, pic('abc-find', '#010F4D')),
+        act('spell', m('Spell it Right', 'Eja dengan Betul'), '✏️', 'spelling', B.spellIt, pic('abc-spell', '#FB3137')),
+        act('trace', m('ABC Tracing', 'Surih ABC'), '✍️', 'tracing', B.abcTracing, pic('abc-trace', '#01CDCB')),
+        act('complete', m('Complete the ABC', 'Lengkapkan ABC'), '🧩', 'dragToSlot', B.completeAbc, pic('abc-complete', '#FDC002')),
+        act('sukukata', m('Bijak Suku Kata', 'Bijak Suku Kata'), '🅱️', 'dragToSlot', B.sukuKata, pic('abc-sukukata', '#EE047D')),
+        act('train', m('Choo-Choo ABC', 'Choo-Choo ABC'), '🚂', 'dragToSlot', B.chooChooAbc, pic('abc-train', '#0025EF')),
       ],
     },
     {
-      id: 'numbers', title: m('123', '123'), emoji: '🔢', color: '#8EECF5',
+      id: 'numbers', tint: '#FBB92F', image: 'images/kiddora/modules/numbers.webp', title: m('123', '123'), emoji: '🔢', color: '#8EECF5',
       activities: [
         act('learn', m('Learn 123', 'Belajar 123'), '📚', 'learnCards', B.learn123),
         act('trace', m('123 Tracing', 'Surih 123'), '✍️', 'tracing', B.tracing123),
@@ -47,7 +85,16 @@ export default {
       ],
     },
     {
-      id: 'colour', title: m('Colour', 'Warna'), emoji: '🌈', color: '#FFADAD',
+      id: 'animals', tint: '#6CBF3A', image: 'images/kiddora/modules/animals.webp', title: m('Animals', 'Haiwan'), emoji: '🐘', color: '#CAFFBF',
+      activities: [
+        act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnAnimals),
+        act('match', m('Match', 'Padankan'), '🔗', 'matchLines', B.matchAnimals),
+        act('find', m('Find', 'Cari'), '🔍', 'findIt', B.findAnimal),
+        act('complete', m('Complete the Animal', 'Lengkapkan Haiwan'), '🧩', 'dragToSlot', B.completeAnimal),
+      ],
+    },
+    {
+      id: 'colour', tint: '#4AA8F0', image: 'images/kiddora/modules/colour.webp', title: m('Colour', 'Warna'), emoji: '🌈', color: '#FFADAD',
       activities: [
         act('learn', m('Learn Colour', 'Belajar Warna'), '📚', 'learnCards', B.learnColour),
         act('balloon', m('Pop the Balloon', 'Pecahkan Belon'), '🎈', 'popBalloon', B.popBalloon),
@@ -59,7 +106,7 @@ export default {
       ],
     },
     {
-      id: 'body', title: m('Body Parts', 'Anggota Badan'), emoji: '🧒', color: '#FFC6FF',
+      id: 'body', tint: '#9B6BEA', image: 'images/kiddora/modules/body.webp', title: m('Body Parts', 'Anggota Badan'), emoji: '🧒', color: '#FFC6FF',
       activities: [
         act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnBody),
         act('choose', m('Choose', 'Pilih'), '👆', 'multipleChoice', B.chooseBody),
@@ -68,31 +115,7 @@ export default {
       ],
     },
     {
-      id: 'animals', title: m('Animals', 'Haiwan'), emoji: '🐘', color: '#CAFFBF',
-      activities: [
-        act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnAnimals),
-        act('match', m('Match', 'Padankan'), '🔗', 'matchLines', B.matchAnimals),
-        act('find', m('Find', 'Cari'), '🔍', 'findIt', B.findAnimal),
-        act('complete', m('Complete the Animal', 'Lengkapkan Haiwan'), '🧩', 'dragToSlot', B.completeAnimal),
-      ],
-    },
-    {
-      id: 'food', title: m('Food', 'Makanan'), emoji: '🍎', color: '#FDFFB6',
-      activities: [
-        act('fruit', m('Learn Fruit', 'Belajar Buah'), '📚', 'learnCards', B.learnFruit),
-        act('sort', m('Fruit or Vegetable', 'Buah atau Sayur'), '🧺', 'sortBuckets', B.fruitOrVeg),
-      ],
-    },
-    {
-      id: 'transport', title: m('Transport', 'Pengangkutan'), emoji: '🚗', color: '#A0C4FF',
-      activities: [
-        act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnTransport),
-        act('sort', m('Sort the Transport', 'Asingkan Kenderaan'), '🗂️', 'sortBuckets', B.sortTransport),
-        act('guess', m('Guess the Transport', 'Teka Kenderaan'), '❓', 'multipleChoice', B.guessTransport),
-      ],
-    },
-    {
-      id: 'shapes', title: m('Shapes', 'Bentuk'), emoji: '🔺', color: '#BDB2FF',
+      id: 'shapes', tint: '#F6B52C', image: 'images/kiddora/modules/shapes.webp', title: m('Shapes', 'Bentuk'), emoji: '🔺', color: '#BDB2FF',
       activities: [
         act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnShapes),
         act('match', m('Match', 'Padankan'), '🔗', 'matchLines', B.matchShapes),
@@ -101,14 +124,43 @@ export default {
       ],
     },
     {
-      id: 'jobs', title: m('Jobs & Profession', 'Pekerjaan'), emoji: '🧑‍🚒', color: '#FFD6A5',
-      activities: [act('learn', m('Jobs & Profession', 'Pekerjaan'), '📚', 'learnCards', B.jobs)],
+      id: 'transport', tint: '#3CC6E0', image: 'images/kiddora/modules/transport.webp', title: m('Transport', 'Pengangkutan'), emoji: '🚗', color: '#A0C4FF',
+      activities: [
+        act('learn', m('Learn', 'Belajar'), '📚', 'learnCards', B.learnTransport),
+        act('sort', m('Sort the Transport', 'Asingkan Kenderaan'), '🗂️', 'sortBuckets', B.sortTransport),
+        act('guess', m('Guess the Transport', 'Teka Kenderaan'), '❓', 'multipleChoice', B.guessTransport),
+      ],
+    },
+    {
+      id: 'food', tint: '#F06292', image: 'images/kiddora/modules/food.webp', title: m('Fruit & Vegetable', 'Buah & Sayur'), emoji: '🍎', color: '#FDFFB6',
+      activities: [
+        act('fruit', m('Learn Fruit', 'Belajar Buah'), '📚', 'learnCards', B.learnFruit),
+        act('sort', m('Fruit or Vegetable', 'Buah atau Sayur'), '🧺', 'sortBuckets', B.fruitOrVeg),
+      ],
+    },
+    {
+      id: 'jobs', tint: '#4A8FE6', image: 'images/kiddora/modules/jobs.webp', title: m('Jobs & Professions', 'Pekerjaan'), emoji: '🧑‍🚒', color: '#FFD6A5',
+      activities: [act('learn', m('Jobs & Professions', 'Pekerjaan'), '📚', 'learnCards', B.jobs)],
       direct: 'learn',
     },
     {
-      id: 'colouring', title: m('Colouring', 'Mewarna'), emoji: '🖍️', color: '#9BF6FF',
+      id: 'colouring', tint: '#2D9CF0', image: 'images/kiddora/modules/colouring.webp', title: m('Colouring', 'Mewarna'), emoji: '🖍️', color: '#9BF6FF',
       activities: [act('book', m('Colouring', 'Mewarna'), '🎨', 'colouring', B.colouring)],
       direct: 'book',
     },
+    // Coming soon (comingSoon: true): picture tile only, not playable yet.
+    { id: 'space', tint: '#7B5CE0', image: 'images/kiddora/modules/space.webp', title: m('Space Adventure', 'Pengembaraan Angkasa'), emoji: '🚀', color: '#9B8CFF', comingSoon: true, activities: [] },
+    { id: 'puzzle', tint: '#F7931E', image: 'images/kiddora/modules/puzzle.webp', title: m('Puzzle', 'Teka-teki'), emoji: '🧩', color: '#8CC8FF', comingSoon: true, activities: [] },
+    { id: 'emergency', tint: '#2BB3A3', image: 'images/kiddora/modules/emergency.webp', title: m('Emergency Hero', 'Wira Kecemasan'), emoji: '🚑', color: '#7ED6C4', comingSoon: true, activities: [] },
+    {
+      id: 'money', tint: '#F2705D', image: 'images/kiddora/modules/money.webp', title: m('Money', 'Duit'), emoji: '💰', color: '#FFE08A',
+      activities: [
+        act('know', m('Know Your Money', 'Kenali Duit'), '💵', 'shopScene', M.know),
+        act('more', m('Which Is More?', 'Mana Lebih Banyak?'), '⚖️', 'shopScene', M.more),
+        act('count', m('Count the Money', 'Kira Duit'), '🧮', 'shopScene', M.count),
+        act('pay', m('Pay the Shopkeeper', 'Bayar Penjual'), '🛒', 'shopScene', M.pay),
+      ],
+    },
+    { id: 'reads', tint: '#F2C46B', image: 'images/kiddora/modules/reads.webp', title: m('Kiddy Reads', 'Kiddy Membaca'), emoji: '📖', color: '#FFE9B5', comingSoon: true, activities: [] },
   ],
 };

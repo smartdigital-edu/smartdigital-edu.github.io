@@ -10,6 +10,30 @@ let ctx;
 const listeners = new Set();
 
 export const isSoundOn = () => enabled;
+
+/*
+ * One shared <audio> element for recorded clips. Browsers only allow sound after the
+ * person has tapped the page; Safari/iOS also remember that per element. So on the
+ * first tap we "unlock" this element with a silent clip, and every later clip reuses it.
+ */
+const SILENT = 'data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YRAAAAAAAAAAAAAAAAAAAAAAAAAA';
+let player = null;
+const getPlayer = () => (player ||= (typeof Audio === 'function' ? new Audio() : null));
+const GESTURES = ['pointerdown', 'touchend', 'keydown'];
+function unlockOnFirstTap() {
+  const p = getPlayer();
+  if (p && !currentAudio) { p.src = SILENT; p.play().catch(() => {}); }
+  if (ctx?.state === 'suspended') ctx.resume();
+  GESTURES.forEach((g) => window.removeEventListener(g, unlockOnFirstTap, true));
+}
+if (typeof window !== 'undefined') GESTURES.forEach((g) => window.addEventListener(g, unlockOnFirstTap, true));
+
+/** Run `fn` once, on the person's next tap or key press anywhere on the page. */
+export function onNextTap(fn) {
+  const run = () => { GESTURES.forEach((g) => window.removeEventListener(g, run, true)); fn(); };
+  GESTURES.forEach((g) => window.addEventListener(g, run, true));
+  return () => GESTURES.forEach((g) => window.removeEventListener(g, run, true));
+}
 export function setSound(on) {
   enabled = !!on;
   store.set('sound', enabled);
@@ -38,8 +62,35 @@ function pickVoice(lang) {
     || null;
 }
 
+/*
+ * Speech queue. Chrome (macOS especially) jams – reports speaking=true but
+ * stays silent – if cancel() hits an utterance that is still starting up, and
+ * often drops a speak() issued right after cancel(). So:
+ *  - never cancel an utterance before its 'start' event; a newer request waits
+ *    for that start (usually < 0.5 s) and then replaces it
+ *  - wait 150 ms after a cancel before speaking again
+ *  - speak synchronously when nothing is playing (iOS needs the tap's call stack)
+ *  - keep a reference to the utterance (Chrome can garbage-collect it mid-speech)
+ */
+let cur = null;      // { u, started, done, resolve, killOnStart }
+let queued = null;   // newest waiting request { text, lang, rate, resolve }
+let lastCancelAt = 0;
+let pumpTimer = null;
+
+function cancelCurrent() {
+  if (!cur) return;
+  const c = cur;
+  cur = null;
+  if (!c.done) { c.done = true; c.resolve(); }
+  // Record the time BEFORE cancel(): it can fire onerror synchronously, re-entering pump().
+  if (c.started) { lastCancelAt = Date.now(); window.speechSynthesis.cancel(); }
+  else c.killOnStart = true; // cancel the moment it starts, never before
+}
+
 export function stopSpeaking() {
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (queued) { queued.resolve(); queued = null; }
+  clearTimeout(pumpTimer);
+  if ('speechSynthesis' in window) cancelCurrent();
   if (currentAudio) { currentAudio.pause(); currentAudio = null; }
 }
 
@@ -48,38 +99,82 @@ let currentAudio = null;
 /**
  * Speak text aloud. If `audioSrc` is given (e.g. "audio/apple.mp3" in /public),
  * the MP3 is played instead and speech is used only if the file fails.
- * Resolves when finished (or immediately if sound is off).
+ * Resolves when finished, replaced, or immediately if sound is off; resolves
+ * 'blocked' when the browser refused to play the clip because nobody has tapped the page yet.
  */
-export function speak(text, { lang = getLang(), audioSrc, rate = 0.85 } = {}) {
+export function speak(text, { lang = getLang(), audioSrc, rate = 0.85, pitch = 1.05, onStart } = {}) {
   if (!enabled || !text) return Promise.resolve();
-  stopSpeaking();
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
   if (audioSrc) {
+    stopSpeaking();
     return new Promise((resolve) => {
-      const a = new Audio(audioSrc);
+      const a = getPlayer();
+      if (!a) { tts(text, lang, rate, pitch, onStart).then(resolve); return; }
       currentAudio = a;
-      a.onended = () => resolve();
-      a.onerror = () => { currentAudio = null; tts(text, lang, rate).then(resolve); };
-      a.play().catch(() => { tts(text, lang, rate).then(resolve); });
+      a.onended = () => { if (currentAudio === a) currentAudio = null; resolve(); };
+      a.onplaying = () => { a.onplaying = null; onStart?.('audio'); };
+      a.onerror = () => { a.onerror = null; currentAudio = null; tts(text, lang, rate, pitch, onStart).then(resolve); };
+      a.src = audioSrc;
+      a.play().catch((e) => {
+        if (currentAudio !== a) return resolve(); // replaced meanwhile
+        currentAudio = null;
+        a.onerror = null;
+        if (e?.name === 'NotAllowedError') resolve('blocked'); // device voice would be refused too
+        else tts(text, lang, rate, pitch, onStart).then(resolve);
+      });
     });
   }
-  return tts(text, lang, rate);
+  return tts(text, lang, rate, pitch, onStart);
 }
 
-function tts(text, lang, rate) {
+function tts(text, lang, rate, pitch, onStart) {
   return new Promise((resolve) => {
     if (!('speechSynthesis' in window)) return resolve();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = speechLang(lang);
-    const v = pickVoice(u.lang);
-    if (v) u.voice = v;
-    u.rate = rate;
-    u.pitch = 1.05;
-    u.onend = () => resolve();
-    u.onerror = () => resolve();
-    window.speechSynthesis.speak(u);
-    // Safety: some browsers never fire onend.
-    setTimeout(resolve, Math.min(8000, 900 + text.length * 90));
+    if (queued) queued.resolve(); // superseded before it even started
+    queued = { text, lang, rate, pitch, onStart, resolve };
+    pump();
   });
+}
+
+function pump() {
+  clearTimeout(pumpTimer);
+  if (!queued) return;
+  const s = window.speechSynthesis;
+  if (cur && !cur.done && !cur.started) return; // wait for its start (see above)
+  if (cur) cancelCurrent();
+  const wait = 150 - (Date.now() - lastCancelAt);
+  if (wait > 0) { pumpTimer = setTimeout(pump, wait); return; }
+
+  const { text, lang, rate, pitch, onStart, resolve } = queued;
+  queued = null;
+  if (!voices.length) loadVoices();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = speechLang(lang);
+  const v = pickVoice(u.lang);
+  if (v) u.voice = v;
+  u.rate = rate;
+  u.pitch = pitch ?? 1.05;
+  const c = { u, started: false, done: false, resolve, killOnStart: false };
+  cur = c;
+  const finish = () => {
+    if (!c.done) { c.done = true; resolve(); }
+    if (cur === c) cur = null;
+    pump();
+  };
+  u.onstart = () => {
+    c.started = true;
+    if (c.killOnStart) { lastCancelAt = Date.now(); s.cancel(); return; }
+    onStart?.('tts');
+    pump(); // a newer request may have been waiting for this start
+  };
+  u.onend = finish;
+  u.onerror = finish;
+  if (s.paused) s.resume();
+  s.speak(u);
+  // If it never starts, stop waiting on it (but don't cancel: that jams Chrome).
+  setTimeout(() => { if (!c.started) finish(); }, 2500);
+  // Safety: some browsers never fire onend.
+  setTimeout(finish, 2500 + Math.min(8000, 900 + text.length * 90));
 }
 
 /* ---------------- feedback sounds ---------------- */
@@ -91,6 +186,25 @@ function audioCtx() {
   }
   if (ctx.state === 'suspended') ctx.resume();
   return ctx;
+}
+
+/** A pitch glide (used for the mascot's little "mew" chirp). */
+function glide(from, to, start, dur, gain = 0.14) {
+  const c = audioCtx();
+  if (!c) return;
+  const o = c.createOscillator();
+  const g = c.createGain();
+  const t0 = c.currentTime + start;
+  o.type = 'sine';
+  o.frequency.setValueAtTime(from, t0);
+  o.frequency.exponentialRampToValueAtTime(to, t0 + dur * 0.6);
+  o.frequency.exponentialRampToValueAtTime(to * 0.85, t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(gain, t0 + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(c.destination);
+  o.start(t0);
+  o.stop(t0 + dur + 0.05);
 }
 
 function tone(freq, start, dur, type = 'sine', gain = 0.18) {
@@ -113,5 +227,6 @@ export const sfx = {
   wrong() { if (!enabled) return; tone(220, 0, 0.18, 'triangle', 0.2); tone(180, 0.16, 0.25, 'triangle', 0.2); },
   tap() { if (!enabled) return; tone(520, 0, 0.06, 'sine', 0.08); },
   pop() { if (!enabled) return; tone(900, 0, 0.05, 'square', 0.06); tone(400, 0.04, 0.08, 'sine', 0.1); },
+  hello() { if (!enabled) return; glide(620, 1250, 0, 0.22); glide(760, 1500, 0.24, 0.28); tone(1760, 0.5, 0.12, 'sine', 0.06); },
   win() { if (!enabled) return; [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.3)); },
 };

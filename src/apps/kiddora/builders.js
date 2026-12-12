@@ -79,8 +79,30 @@ export function sortRounds(items, buckets, { rounds = 5, per = 6, prompt }) {
   };
 }
 
+/**
+ * Illustrated train for Choo-Choo ABC / 123: Cici's engine and five wagons. `panels` are the wagons'
+ * white windows as [left, top, right, bottom] in % of the picture; the letters/numbers go there.
+ */
+const TRAIN_ART = {
+  src: 'images/kiddora/train.webp',
+  ratio: '1744 / 530',
+  panels: [[28.84, 35.28, 38.88, 62.83], [42.89, 34.91, 53.27, 64.34], [57.34, 35.28, 67.37, 64.53], [71.85, 35.28, 82.17, 64.34], [86.93, 35.47, 96.5, 64.53]],
+};
+
+/** Letter Space Rescue: astronaut Cici's moon scene; `windows` = the rocket's 3 windows as [cx, cy, w, h] in %. */
+const SPACE_SCENE = {
+  src: 'images/kiddora/space-scene.webp',
+  ratio: '1672 / 941',
+  windows: [[34.2, 52.3, 4.5, 7.9], [34.2, 60.6, 4.5, 7.9], [34.2, 69.1, 4.5, 7.9]],
+};
+/** Letters that look alike, used as tricky stars. */
+const LOOKALIKE = {
+  B: 'DPRE', C: 'GOQ', D: 'BOP', E: 'FB', F: 'EP', G: 'CQO', I: 'LJT', J: 'IL', K: 'XR', L: 'IT', M: 'NW', N: 'MZH',
+  O: 'QCD', P: 'RBF', Q: 'OGC', R: 'PBK', S: 'Z', T: 'IL', U: 'VW', V: 'UY', W: 'MV', X: 'KY', Y: 'VX', Z: 'SN', H: 'NA', A: 'H',
+};
+
 /** Consecutive sequence with gaps (Complete the ABC / Choo-Choo). */
-export function sequence(list, { n = 10, len = 5, gaps = 2, layout = 'row', prompt, distract = 2 }) {
+export function sequence(list, { n = 10, len = 5, gaps = 2, layout = 'row', prompt, distract = 2, art }) {
   return {
     questions: Array.from({ length: n }, () => {
       const start = rint(0, list.length - len);
@@ -91,6 +113,7 @@ export function sequence(list, { n = 10, len = 5, gaps = 2, layout = 'row', prom
       return {
         layout,
         prompt,
+        art,
         slots: seq.map((v, i) => ({ answer: v, fixed: !hide.has(i) })),
         tiles: [...missing, ...others],
       };
@@ -133,11 +156,22 @@ export const B = {
     const { letters } = await load('alphabet');
     const L = letters.map((l) => l.letter);
     return {
-      questions: sample(L, 15).map((c) => ({
-        prompt: both(`Find the letter ${c}`, `Cari huruf ${c}`),
-        answer: c,
-        items: shuffle([c, ...sample(L.filter((x) => x !== c), 5)]).map((x) => ({ id: x, text: x, label: x })),
-      })),
+      questions: sample(L, 15).map((c) => {
+        // 3 copies of the letter among 8 stars; up to 2 look-alike letters make it a real search.
+        const alike = [...(LOOKALIKE[c] || '')].filter((x) => x !== c);
+        const tricky = sample(alike, Math.min(2, alike.length));
+        const rest = sample(L.filter((x) => x !== c && !tricky.includes(x)), 5 - tricky.length);
+        return {
+          target: c,
+          items: [c, c, c, ...tricky, ...rest],
+          title: both('Letter Space Rescue', 'Misi Angkasa Huruf'),
+          prompt: both(`Find all the ${c}s`, `Cari semua huruf ${c}`),
+          say: both(`Find all the letter ${c}!`, `Cari semua huruf ${c}!`),
+          audio: both(`audio/kiddora/find/en-${c}.mp3`, `audio/kiddora/find/ms-${c}.mp3`), // Cici's voice (scripts/cici-voice.py)
+          foundText: both('{n} of {total} found', '{n} daripada {total} dijumpai'),
+          scene: SPACE_SCENE,
+        };
+      }),
     };
   },
   async spellIt({ lang }) {
@@ -157,7 +191,7 @@ export const B = {
   },
   async chooChooAbc() {
     const L = (await load('alphabet')).letters.map((l) => l.letter);
-    return sequence(L, { n: 10, len: 5, gaps: 3, layout: 'train', prompt: both('Fill the train with the missing letters', 'Isi kereta api dengan huruf yang hilang') });
+    return sequence(L, { n: 10, len: 5, gaps: 3, layout: 'train', art: TRAIN_ART, prompt: both('Fill the train with the missing letters', 'Isi kereta api dengan huruf yang hilang') });
   },
   async sukuKata() {
     const { words, families } = await load('syllables');
@@ -249,7 +283,7 @@ export const B = {
     };
   },
   async chooChoo123() {
-    return sequence(range(1, 20).map(String), { n: 10, len: 5, gaps: 2, layout: 'train', prompt: both('Put the missing numbers on the train', 'Letakkan nombor yang hilang di atas kereta api') });
+    return sequence(range(1, 20).map(String), { n: 10, len: 5, gaps: 2, layout: 'train', art: TRAIN_ART, prompt: both('Put the missing numbers on the train', 'Letakkan nombor yang hilang di atas kereta api') });
   },
   async findNumber() {
     const N = range(0, 20).map(String);
@@ -443,3 +477,14 @@ export const B = {
 };
 
 export { article };
+
+/* ---------- money (shop scene) ---------- */
+const age = (ctx) => Number(ctx?.profile?.level) || 4;
+const shop = (subtitle) => ({ title: both('Little Money Explorer', 'Penjelajah Duit Cilik'), subtitle });
+async function money() { return import('../../games/money.js'); }
+export const M = {
+  async know(ctx) { const g = await money(); return { scene: shop(both('Know Your Money', 'Kenali Duit')), questions: g.knowQuestions({ n: 10, age: age(ctx) }) }; },
+  async more(ctx) { const g = await money(); return { scene: shop(both('Which Is More?', 'Mana Lebih Banyak?')), questions: g.moreQuestions({ n: 10, age: age(ctx) }) }; },
+  async count(ctx) { const g = await money(); return { scene: shop(both('Count the Money', 'Kira Duit')), questions: g.countQuestions({ n: 8, age: age(ctx) }) }; },
+  async pay(ctx) { const g = await money(); return { scene: shop(both('Pay the Shopkeeper', 'Bayar Penjual')), questions: g.payQuestions({ n: 6, age: age(ctx) }) }; },
+};
