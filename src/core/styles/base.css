@@ -1146,3 +1146,6 @@ body:has(.kd-login) .app-main { padding-top: 0; }
 .kdl-help { color: #fff; font-weight: 700; font-size: .92rem; text-decoration: none; opacity: .92; }
 .kdl-help:hover { text-decoration: underline; }
 @media (max-width: 420px) { .kdl-body { padding: 0 22px 22px; } .kdl-logo { width: 112px; height: 112px; } }
+/* Kiddora login: the logo gently floats, like on the home screen */
+.kdl-logo { animation: logoFloat 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .kdl-logo { animation: none; } }
