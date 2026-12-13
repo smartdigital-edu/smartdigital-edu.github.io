@@ -54,7 +54,8 @@ export default {
       { src: 'images/kiddora/home/monster-right.webp', corner: 'bottom-right' },
     ],
   },
-  avatars: ['🦁', '🐼', '🐰', '🦊', '🐯', '🐨', '🐸', '🐵', '🦄', '🐙', '🐥', '🐶'],
+  /** Learner avatars: the six Kiddora monsters (public/images/kiddora/avatars/). */
+  avatars: ['monster-blue', 'monster-green', 'monster-pink', 'monster-purple', 'monster-yellow', 'monster-teal'],
   levels: [3, 4, 5, 6].map((n) => ({ value: n, label: m(`Age ${n}`, `Umur ${n}`) })),
   modules: [
     {

@@ -233,3 +233,14 @@ export function preloadImages(urls) {
     i.src = src;
   })));
 }
+
+/* ---------------- learner avatars ---------------- */
+// Kiddora's avatars are monster pictures ("monster-blue" …); older learners keep their emoji.
+const MONSTER_HEART = { blue: '💙', green: '💚', pink: '🩷', purple: '💜', yellow: '💛', teal: '🩵' };
+const isMonster = (a) => typeof a === 'string' && a.startsWith('monster-');
+/** The avatar as something to show: a picture for a monster, otherwise the emoji itself. */
+export const avatarNode = (a) => (isMonster(a)
+  ? el('img.avatar-img', { src: `images/kiddora/avatars/${a}.webp`, alt: '', draggable: 'false' })
+  : a);
+/** The avatar inside plain text (menus): a heart in the monster's colour. */
+export const avatarText = (a) => (isMonster(a) ? MONSTER_HEART[a.slice(8)] || '⭐' : a || '');

@@ -58,8 +58,33 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = loadVoices;
 }
 
+/*
+ * Kiddora's English voice: a bright girl voice, matching the recorded girl in
+ * Little Money Explorer (her voice sits around 295 Hz; the device girl voices
+ * sit near 180-210 Hz, so they are raised). Device voices are tried by name,
+ * best first; male voices are never picked when a female one exists.
+ */
+let girlEnglish = false;
+export const useGirlEnglishVoice = (on = true) => { girlEnglish = on; };
+const GIRL_EN = [
+  'Samantha', 'Google US English', 'Google UK English Female', 'Microsoft Aria', 'Microsoft Jenny',
+  'Microsoft Zira', 'Microsoft Libby', 'Microsoft Sonia', 'Microsoft Natasha', 'Microsoft Clara',
+  'Microsoft Emma', 'Microsoft Ava', 'Microsoft Michelle', 'Microsoft Hazel', 'Microsoft Susan',
+  'Karen', 'Tessa', 'Moira', 'Serena', 'Victoria', 'Allison', 'Ava', 'Susan', 'Zoe', 'Nicky', 'Fiona', 'Veena',
+];
+const MALE = /\b(male|daniel|alex|fred|arthur|aaron|gordon|rishi|david|mark|guy|ryan|george|james|oliver|tom|reed|eddy|rocko|grandpa|ralph|albert|junior|bruce|lee|evan|nathan|oskar|brian|christopher|eric|roger|steffan|william|thomas|liam|andrew)\b/i;
+function girlVoice() {
+  const en = voices.filter((v) => v.lang?.toLowerCase().startsWith('en'));
+  for (const name of GIRL_EN) {
+    const hit = en.find((v) => v.name.startsWith(name) && !MALE.test(v.name));
+    if (hit) return hit;
+  }
+  return en.find((v) => /female|woman|girl/i.test(v.name)) || en.find((v) => !MALE.test(v.name)) || null;
+}
+
 function pickVoice(lang) {
   const base = lang.slice(0, 2);
+  if (girlEnglish && base === 'en') { const g = girlVoice(); if (g) return g; }
   return voices.find((v) => v.lang === lang)
     || voices.find((v) => v.lang?.startsWith(base))
     // Indonesian voices pronounce Malay text reasonably when no ms voice exists.
@@ -166,6 +191,8 @@ function pump() {
   if (v) u.voice = v;
   u.rate = rate;
   u.pitch = pitch ?? 1.05;
+  // Girl voice: raise the pitch to the Money girl's bright tone (never lower a deliberately high pitch).
+  if (girlEnglish && u.lang.startsWith('en')) u.pitch = Math.max(u.pitch, 1.45);
   const c = { u, started: false, done: false, resolve, killOnStart: false };
   cur = c;
   const finish = () => {

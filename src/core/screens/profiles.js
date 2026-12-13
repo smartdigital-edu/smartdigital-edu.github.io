@@ -1,5 +1,5 @@
 /** "Who is Learning?" – select / add / edit / delete child profiles. */
-import { el, button, screen, confirmDialog, toast, dialog } from '../ui.js';
+import { el, button, screen, confirmDialog, toast, dialog, avatarNode } from '../ui.js';
 import { t, tx } from '../i18n/index.js';
 import { session, setActiveProfile, saveProfile, deleteProfile } from '../session.js';
 import { navigate } from '../router.js';
@@ -23,7 +23,7 @@ export function profilesScreen() {
         navigate('/home');
       },
     },
-    el('span.avatar', { 'aria-hidden': 'true' }, p.avatar),
+    el('span.avatar', { 'aria-hidden': 'true' }, avatarNode(p.avatar)),
     el('span.profile-name', p.name),
     el('span.profile-level', levelLabel(p.level))),
     managing ? el('div.profile-tools', {},
@@ -72,7 +72,7 @@ function kidProfilesScreen() {
         },
       },
       current ? el('span.pf-check', { 'aria-hidden': 'true' }, '✓') : null,
-      el('span.pf-avatar', { 'aria-hidden': 'true', style: { '--tile': TILE_COLOURS[i % TILE_COLOURS.length] } }, p.avatar),
+      el('span.pf-avatar', { 'aria-hidden': 'true', style: { '--tile': TILE_COLOURS[i % TILE_COLOURS.length] } }, avatarNode(p.avatar)),
       el('span.profile-name', p.name),
       el('span.profile-level', levelLabel(p.level))),
       managing ? el('div.profile-tools', {},
@@ -86,13 +86,13 @@ function kidProfilesScreen() {
           },
         })) : null);
   });
-  show(el('section.screen.profiles.kid-profiles', {},
-    el('div.pf-hero', {},
-      el('div.pf-text', {},
-        el('h1', { tabindex: '-1' }, t('profiles.heroTitle')),
-        el('p', t('profiles.heroSub'))),
-      el('span.pf-sparkle', { 'aria-hidden': 'true' }, '✦'),
-      el('img.pf-cici', { src: app.mascotFly, alt: '', draggable: 'false' })),
+  const h = app.home || {};
+  show(el('section.screen.profiles.kid-profiles.pf-designed', {},
+    (h.monsters || []).map((mo) => el(`img.home-monster.${mo.corner}`, { src: mo.src, alt: '', 'aria-hidden': 'true', draggable: 'false' })),
+    el('div.home-head', {},
+      h.logo ? el('img.home-logo', { src: h.logo, alt: app.name, width: 78, height: 78, draggable: 'false' }) : null,
+      el('h1.home-hi', { tabindex: '-1' }, t('profiles.heroTitle'), ' ', el('span.wave', { 'aria-hidden': 'true' }, '👋')),
+      el('p.home-pick', t('profiles.heroSub'))),
     session.profiles.length ? null : el('p.empty', t('profiles.empty')),
     el('ul.profile-grid.pf-grid', {}, cards,
       el('li', el('button.profile-card.pf-card.add', { onclick: () => editProfile(null) },
@@ -113,12 +113,12 @@ async function editProfile(p) {
   const level = el('select#pf-level', {}, app.levels.map((l) => el('option', { value: l.value, selected: String(l.value) === String(p?.level ?? app.levels[0].value) }, tx(l.label))));
   const avatars = el('div.avatar-pick', { role: 'radiogroup', 'aria-label': t('profiles.avatar') },
     app.avatars.map((a) => el('button.avatar-opt', {
-      type: 'button', role: 'radio', 'aria-checked': String(a === avatar), 'aria-label': a,
+      type: 'button', role: 'radio', 'aria-checked': String(a === avatar), 'aria-label': a.replace('monster-', '') + (a.startsWith('monster-') ? ' monster' : ''),
       onclick: (e) => {
         avatar = a;
         avatars.querySelectorAll('.avatar-opt').forEach((b) => b.setAttribute('aria-checked', String(b === e.currentTarget)));
       },
-    }, a)));
+    }, avatarNode(a))));
   const body = el('div.profile-form', {},
     el('label', { for: 'pf-name' }, t('profiles.name')), name,
     el('p.label', t('profiles.avatar')), avatars,

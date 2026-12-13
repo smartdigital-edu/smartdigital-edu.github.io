@@ -152,3 +152,26 @@ body.gh-classic .gh-install-fab {
 @media (max-width: 768px) { body.gh-classic .gh-login-card { padding: 22px 16px; } }
 @keyframes ghFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 body.gh-classic .app-main > .gh-login { background: none; border: none; box-shadow: none; padding: 0; max-width: 570px; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ---- Wide screens: close / open the side menu with the button beside it ---- */
+body.gh-classic .gh-collapse { display: none; }
+@media (min-width: 769px) {
+  body.gh-classic .app-menu { transition: left .3s ease; }
+  body.gh-classic .app-main, body.gh-classic .demo-banner, body.gh-classic .stage-banner, body.gh-classic .net-banner { transition: margin-left .3s ease; }
+  body.gh-classic .gh-collapse {
+    display: block; position: fixed; top: 15px; left: 262px; z-index: 102;
+    width: 42px; height: 42px; border: 0; border-radius: 10px; cursor: pointer;
+    background: var(--sidebar-bg); color: #fff; font-size: 1.1rem; line-height: 1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .25); transition: left .3s ease, transform .1s;
+  }
+  body.gh-classic .gh-collapse:hover { background: rgba(44, 62, 80, 1); }
+  body.gh-classic .gh-collapse:active { transform: scale(.94); }
+  body.gh-classic .gh-collapse:focus-visible { outline: 3px solid var(--primary-yellow); outline-offset: 2px; }
+  body.gh-classic.gh-collapsed .app-menu, body.gh-classic.gh-collapsed .app-menu[hidden] { left: -270px; box-shadow: none; }
+  body.gh-classic.gh-collapsed .app-main { margin-left: 0; }
+  body.gh-classic.gh-collapsed .demo-banner, body.gh-classic.gh-collapsed .stage-banner, body.gh-classic.gh-collapsed .net-banner { margin-left: 0; }
+  body.gh-classic.gh-collapsed .gh-collapse { left: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.gh-classic .app-menu, body.gh-classic .app-main, body.gh-classic .gh-collapse { transition: none; }
+}

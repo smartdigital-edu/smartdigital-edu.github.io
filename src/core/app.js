@@ -8,6 +8,7 @@ import { session, initBackend, establish } from './session.js';
 import { t } from './i18n/index.js';
 import { el, screen } from './ui.js';
 import { registerSW } from './install.js';
+import { useGirlEnglishVoice } from './audio.js';
 import { loginScreen, passwordScreen, adminScreen, setLoginMessage } from './screens/auth.js';
 import { profilesScreen } from './screens/profiles.js';
 import { homeScreen, moduleScreen, playScreen, resultsScreen, scoresScreen, installScreen, helpScreen } from './screens/main.js';
@@ -17,6 +18,8 @@ const PUBLIC = new Set(['/login', '/help', '/install']);
 export async function boot(appConfig) {
   session.app = appConfig;
   document.body.dataset.app = appConfig.id;
+  // Kiddora speaks English in the girl voice of Little Money Explorer.
+  useGirlEnglishVoice(appConfig.id === 'kiddora');
   mountShell(document.getElementById('app'));
   registerSW();
   await initBackend();
@@ -45,6 +48,13 @@ export async function boot(appConfig) {
     return true;
   });
 
+  // Until sign-in is known: the logo and "Loading…", never a blank page.
+  show(el('section.screen.boot-loading', { 'aria-busy': 'true' },
+    el('img.boot-logo', { src: appConfig.home?.logo || `./icons/${appConfig.id}-192.png`, alt: '' }),
+    el('p', t('app.loading'))));
+  // After a fast start the background check may find the active learner was removed elsewhere.
+  session.recheckDone = ({ lostProfile }) => { if (lostProfile && !appConfig.start) navigate('/profiles', { replace: true }); };
+
   let started = false;
   session.backend.onAuth(async (user) => {
     let status;
@@ -54,6 +64,7 @@ export async function boot(appConfig) {
       setLoginMessage(t('login.network'));
     }
     if (status === 'denied') setLoginMessage(t('login.notAllowed', { email: user.email }));
+    if (status === 'signed-out' && session.revoked) { setLoginMessage(t('login.notAllowed', { email: session.revoked })); session.revoked = null; }
     session.ready = true;
     renderHeader();
     if (!started) { started = true; startRouter(); return; }
