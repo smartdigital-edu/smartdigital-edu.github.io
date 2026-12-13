@@ -22,3 +22,11 @@
 .pz-pop .pz-stars { font-size: 3rem; }
 .pz-drag { position: fixed; pointer-events: none; z-index: 100005; filter: drop-shadow(0 7px 4px #27143A66); overflow: visible; }
 @media (max-width: 480px) { .pz-tray { gap: 7px; margin: 12px auto; } .kd-puzzle .kd-btn { font-size: .9rem; padding: 10px 16px; } }
+/* Wide screens: the picture on the left, the pieces on the right. */
+.pz-play { display: block; }
+@media (min-width: 760px) {
+  .pz-play { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; align-items: center; margin-top: 6px; }
+  .pz-play .pz-board { width: 100%; margin: 0; }
+  .pz-play .pz-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; margin: 0; }
+  .pz-play .pz-tray button { height: clamp(90px, 11vw, 150px); }
+}
