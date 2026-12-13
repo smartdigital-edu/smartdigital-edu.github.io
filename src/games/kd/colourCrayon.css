@@ -33,3 +33,5 @@
   .crayon-bank { height: 225px; }
 }
 @media (prefers-reduced-motion: reduce) { .crayon-slot.wrong, .crayon-slot .crayon-stick { animation: none; } }
+/* Tablets and computers: size the crayon box by the screen height so the page fits without scrolling. */
+@media (min-width: 700px) { .crayon-box { width: min(100%, 570px, calc(100dvh - 330px)); min-width: 300px; } .crayon-stage { padding-top: clamp(30px, 4vh, 60px); padding-bottom: clamp(20px, 3vh, 44px); } }

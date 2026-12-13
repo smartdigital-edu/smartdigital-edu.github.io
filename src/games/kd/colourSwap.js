@@ -178,7 +178,7 @@ export default function colourSwap(root, { mode }, api) {
 
   function popup(text) {
     const pop = el('div.paint-success-pop', { role: 'status' }, el('span', text));
-    game.append(pop);
+    document.body.append(pop); // on the page, so it covers the screen even when the game is scaled to fit
     return pop;
   }
 

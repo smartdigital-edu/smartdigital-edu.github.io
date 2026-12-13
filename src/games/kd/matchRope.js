@@ -17,18 +17,19 @@ function edgeX(item, visual, direction, inset) {
 }
 
 /** Draws one rope from `start` to `end` (wrapper coordinates). */
-function drawRope(ctx, start, end, startItem, endItem, vis, inset) {
+function drawRope(ctx, start, end, startItem, endItem, vis, inset, k = 1) {
+  // k converts on-screen pixels to the game's own pixels (they differ when the game is scaled to fit the screen).
   const a = { ...start }, b = { ...end };
   const direction = b.x >= a.x ? 1 : -1;
   if (startItem) {
     const item = startItem.getBoundingClientRect(), visual = vis(startItem).getBoundingClientRect();
-    a.x += (direction > 0 ? visual.right : visual.left) - item.left - item.width / 2 + direction;
-    a.y += visual.top + visual.height / 2 - item.top - item.height / 2;
+    a.x += ((direction > 0 ? visual.right : visual.left) - item.left - item.width / 2) * k + direction;
+    a.y += (visual.top + visual.height / 2 - item.top - item.height / 2) * k;
   }
   if (endItem) {
     const item = endItem.getBoundingClientRect(), visual = vis(endItem).getBoundingClientRect();
-    b.x += edgeX(endItem, visual, direction, inset) - item.left - item.width / 2;
-    b.y += visual.top + visual.height / 2 - item.top - item.height / 2;
+    b.x += (edgeX(endItem, visual, direction, inset) - item.left - item.width / 2) * k;
+    b.y += (visual.top + visual.height / 2 - item.top - item.height / 2) * k;
   }
   const distance = Math.hypot(b.x - a.x, b.y - a.y);
   if (distance < 2) return;
@@ -88,9 +89,11 @@ export function ropeMatch({ wrapper, canvas, selector = '.rope-item[data-side]',
   const lines = [];
   let active = null, dragX = 0, dragY = 0, eyeletSize = '';
 
+  // On-screen pixels -> the wrapper's own pixels (not 1 when the game is scaled down to fit the screen).
+  const k = () => wrapper.offsetWidth / (wrapper.getBoundingClientRect().width || 1);
   const centre = (el) => {
-    const w = wrapper.getBoundingClientRect(), r = el.getBoundingClientRect();
-    return { x: r.left + r.width / 2 - w.left, y: r.top + r.height / 2 - w.top };
+    const w = wrapper.getBoundingClientRect(), r = el.getBoundingClientRect(), s = k();
+    return { x: (r.left + r.width / 2 - w.left) * s, y: (r.top + r.height / 2 - w.top) * s };
   };
   function line(ctx, a, b, colour) {
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
@@ -110,9 +113,10 @@ export function ropeMatch({ wrapper, canvas, selector = '.rope-item[data-side]',
         item.appendChild(eyelet);
       }
       const v = vis(item).getBoundingClientRect(), box = item.getBoundingClientRect();
-      const x = item.dataset.side === 'left' ? v.right - box.left + 1 : edgeX(item, v, 1, inset) - box.left;
+      const s = k();
+      const x = (item.dataset.side === 'left' ? v.right - box.left : edgeX(item, v, 1, inset) - box.left) * s + (item.dataset.side === 'left' ? 1 : 0);
       eyelet.style.left = `${x - 10.5}px`;
-      eyelet.style.top = `${v.top - box.top + v.height / 2}px`;
+      eyelet.style.top = `${(v.top - box.top + v.height / 2) * s}px`;
     });
     eyeletSize = size;
   }
@@ -125,8 +129,9 @@ export function ropeMatch({ wrapper, canvas, selector = '.rope-item[data-side]',
       if (active) line(ctx, centre(active), { x: dragX, y: dragY }, '#FF66C4');
       return;
     }
-    lines.forEach(([from, to]) => drawRope(ctx, centre(from), centre(to), from, to, vis, inset));
-    if (active) drawRope(ctx, centre(active), { x: dragX, y: dragY }, active, null, vis, inset);
+    const s = k();
+    lines.forEach(([from, to]) => drawRope(ctx, centre(from), centre(to), from, to, vis, inset, s));
+    if (active) drawRope(ctx, centre(active), { x: dragX, y: dragY }, active, null, vis, inset, s);
   }
   function resize() {
     if (!wrapper.isConnected) { window.removeEventListener('resize', resize); return; }
@@ -152,7 +157,7 @@ export function ropeMatch({ wrapper, canvas, selector = '.rope-item[data-side]',
     });
     return nearest;
   }
-  const point = (e) => { const r = wrapper.getBoundingClientRect(); dragX = e.clientX - r.left; dragY = e.clientY - r.top; };
+  const point = (e) => { const r = wrapper.getBoundingClientRect(), s = k(); dragX = (e.clientX - r.left) * s; dragY = (e.clientY - r.top) * s; };
 
   wrapper.addEventListener('pointerdown', (e) => {
     if (e.target.closest('.match-audio')) return;

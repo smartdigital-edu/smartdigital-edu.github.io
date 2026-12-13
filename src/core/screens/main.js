@@ -245,6 +245,7 @@ export async function playScreen({ params, query }) {
     return;
   }
 
+  if (session.app.kids) fitToScreen(stage);
   const begin = (cfg) => {
     clear(stage);
     const startedAt = Date.now();
@@ -283,6 +284,39 @@ export async function playScreen({ params, query }) {
     return;
   }
   begin({ ...config, count: Number(query.n) || config.count });
+}
+
+/**
+ * Kiddora on tablets and computers: when a game is taller than the screen, scale it down so it
+ * fits without scrolling (never below 60%). Phones keep their normal scrolling layout.
+ * Games that convert screen positions into their own drawing positions allow for this scale.
+ */
+function fitToScreen(stage) {
+  let frame = 0;
+  const fit = () => {
+    frame = 0;
+    if (!stage.isConnected) { ro.disconnect(); window.removeEventListener('resize', schedule); return; }
+    stage.style.transform = ''; stage.style.marginBottom = '';
+    if (innerWidth < 700 || innerHeight < 420) return;
+    const h = stage.offsetHeight;
+    if (document.scrollingElement.scrollHeight <= innerHeight + 1) return; // already fits
+    const box = stage.getBoundingClientRect();
+    const top = box.top + scrollY;
+    // Space the page keeps below the game (padding, buttons, margins), measured rather than guessed.
+    const below = Math.max(0, document.scrollingElement.scrollHeight - (box.bottom + scrollY));
+    const room = innerHeight - top - below - 4;
+    if (h <= room || room <= 0) return;
+    const k = Math.max(0.6, room / h);
+    stage.style.transformOrigin = 'top center';
+    stage.style.transform = `scale(${k})`;
+    stage.style.marginBottom = `${-Math.ceil(h * (1 - k))}px`;
+    // Keep that negative margin inside the screen (otherwise it collapses through and the page stays tall).
+    if (getComputedStyle(stage.parentElement).display === 'block') stage.parentElement.style.display = 'flow-root';
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(fit); };
+  const ro = new ResizeObserver(schedule);
+  ro.observe(stage);
+  window.addEventListener('resize', schedule);
 }
 
 function collectImages(config) {

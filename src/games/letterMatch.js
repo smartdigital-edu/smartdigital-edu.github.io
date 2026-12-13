@@ -130,7 +130,8 @@ export default function letterMatch(root, config, api) {
         const r = node.getBoundingClientRect();
         // bees: the line leaves from the right side; flowers: arrives at the left of the yellow middle
         const x = node.classList.contains('lm-bee') ? r.right - r.width * 0.06 : r.left + r.width * 0.2;
-        return { x: x - a.left, y: r.top + r.height * 0.5 - a.top };
+        const k = area.offsetWidth / (a.width || 1); // screen px -> area px (differs when scaled to fit)
+        return { x: (x - a.left) * k, y: (r.top + r.height * 0.5 - a.top) * k };
       };
       const mkLine = (cls) => {
         const ln = document.createElementNS(NS, 'line');
@@ -188,7 +189,8 @@ export default function letterMatch(root, config, api) {
       area.onpointermove = (e) => {
         if (!from || !live) return;
         const a = area.getBoundingClientRect();
-        setLine(live, anchor(from), { x: e.clientX - a.left, y: e.clientY - a.top });
+        const k = area.offsetWidth / (a.width || 1);
+        setLine(live, anchor(from), { x: (e.clientX - a.left) * k, y: (e.clientY - a.top) * k });
         area.querySelectorAll('.hover').forEach((x) => x.classList.remove('hover'));
         const over = document.elementFromPoint(e.clientX, e.clientY)?.closest(`.${other(from)}:not(.done)`);
         over?.classList.add('hover');

@@ -79,3 +79,5 @@
 /* new app: the module sits inside the play screen */
 .kd-space{width:min(100%,1120px);margin:0 auto 20px}
 .kd-space.sa-solar-view{width:min(100%,1260px)}
+/* Tablets and computers: the solar system circle follows the screen height so the page fits without scrolling. */
+@media (min-width: 700px){.kd-space.sa-solar-view .sa-solar{width:min(100%,calc(100dvh - 330px));min-width:340px}}

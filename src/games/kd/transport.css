@@ -102,3 +102,13 @@
 .transport-sort-zones.food-zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .transport-sort-zone.food-zone { background: rgba(255, 255, 255, .88); min-height: 306px; }
 @media (max-width: 768px) { .transport-sort-zone.food-zone { min-height: 190px; } .food-zones .transport-zone-items { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Wide screens: the 4 guess cards sit in one row so the page fits without scrolling (also Jobs "Who Am I?"). */
+@media (min-width: 900px) and (orientation: landscape) {
+  .transport-guess-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .transport-guess-img { max-height: calc(100dvh - 420px); min-height: 140px; }
+}
+/* Upright tablets: keep the 2×2 cards but size the pictures by the screen height. */
+@media (min-width: 700px) and (orientation: portrait) {
+  .transport-guess-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .transport-guess-img { aspect-ratio: auto; height: calc((100dvh - 560px) / 2); min-height: 150px; }
+}
