@@ -37,3 +37,35 @@
   .lb-done-card { padding: 25px; }
   .kd-body .body-learn-name { font-size: 1.7rem; }
 }
+
+/* Label the Body Part – one screen, no scrolling.
+   Phones: progress, picture, then the answers (sticky) as before.
+   Tablet & computer (landscape): the picture fills the height on the left; answers, progress and buttons on the right. */
+.kd-body-label .lb-play { display: flex; flex-direction: column; }
+.kd-body-label .lb-side { display: contents; }
+.kd-body-label .lb-side > :first-child { order: -1; align-self: center; }
+@media (min-width: 760px) and (orientation: landscape) {
+  .kd-body-label { max-width: 1300px; }
+  .kd-body-label .kd-title { margin: 0; font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
+  .kd-body-label .lb-instruction { margin: 2px 0 10px; }
+  .kd-body-label .lb-play { flex-direction: row; align-items: stretch; justify-content: center; gap: clamp(16px, 2.5vw, 34px); }
+  .kd-body-label .lb-picture { margin: 0; flex: none; width: auto; height: calc(100dvh - 240px); min-height: 360px; max-height: 900px; }
+  .kd-body-label .lb-side { display: flex; flex-direction: column; justify-content: center; gap: 14px; flex: 0 1 460px; min-width: 300px; }
+  .kd-body-label .lb-side > :first-child { order: 0; }
+  .kd-body-label .lb-message { min-height: 0; text-align: center; }
+  .kd-body-label .lb-bank { position: static; margin: 0; max-height: none; overflow: visible; padding: 16px; gap: 10px; }
+  .kd-body-label .lb-choice { font-size: clamp(16px, 1.4vw, 19px); padding: 11px 16px; }
+}
+/* Upright tablets and phones: the picture shrinks to the screen height so the answers and buttons fit below it. */
+@media (orientation: portrait) {
+  .kd-body-label .kd-title { margin: 0; font-size: clamp(1.4rem, 5vw, 2.2rem); }
+  .kd-body-label .lb-instruction { margin: 2px 0 6px; font-size: clamp(13px, 3.4vw, 17px); }
+  .kd-body-label .body-progress { margin: 0 auto 6px; }
+  .kd-body-label .lb-picture { width: auto; max-width: 100%; height: calc(100dvh - var(--lb-room, 440px)); min-height: 280px; margin: 0 auto; }
+  .kd-body-label .lb-message { min-height: 0; margin: 4px 0; font-size: 14px; }
+  .kd-body-label .lb-bank { position: static; max-height: none; overflow: visible; margin: 4px auto 8px; padding: 8px; gap: 6px; }
+  .kd-body-label .lb-choice { padding: 7px 10px; font-size: 14px; }
+  .kd-body-label .lb-actions .kd-btn { padding: 8px 18px; font-size: 15px; }
+}
+@media (orientation: portrait) and (min-width: 700px) { .kd-body-label { --lb-room: 480px; } .kd-body-label .lb-choice { font-size: 17px; padding: 10px 14px; } }
+@media (orientation: portrait) and (max-width: 699px) { .kd-body-label .lb-bank { position: sticky; bottom: 0; z-index: 10; } }

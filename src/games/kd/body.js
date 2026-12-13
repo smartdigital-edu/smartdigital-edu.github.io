@@ -224,10 +224,12 @@ export default function bodyGame(root, config, api) {
     show(el('div.kd.kd-body.kd-body-label', {},
       el('h2.kd-title.purple', { 'aria-hidden': 'true' }, local('Label the Body Part 🏷️', 'Label Anggota Badan 🏷️')),
       el('p.lb-instruction', local('Drag each answer below into the correct body part box.', 'Seret jawapan dari bawah ke kotak anggota badan yang betul.')),
-      progress, board, message, bank,
-      el('div.lb-actions', {},
-        el('button.kd-btn.lb-reset', { type: 'button', onclick: () => { click(); label(); } }, local('Reset 🔄', 'Ulang 🔄')),
-        backBtn(api, () => { alive = false; cancel(); toMenu(); }, local('Back ↩️', 'Kembali ↩️')))));
+      // Picture on the left, answers on the right on wide screens (stacked on phones), so it fits one screen.
+      el('div.lb-play', {}, board,
+        el('div.lb-side', {}, progress, message, bank,
+          el('div.lb-actions', {},
+            el('button.kd-btn.lb-reset', { type: 'button', onclick: () => { click(); label(); } }, local('Reset 🔄', 'Ulang 🔄')),
+            backBtn(api, () => { alive = false; cancel(); toMenu(); }, local('Back ↩️', 'Kembali ↩️')))))));
 
     shuffle(labels).forEach((p) => {
       const b = el('button.lb-choice', { type: 'button', 'data-answer': p[0] }, word(p));
