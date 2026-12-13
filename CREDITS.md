@@ -4,7 +4,7 @@
 |---|---|---|
 | Emoji pictures (animals, food, transport, jobs, body parts…) | Rendered by the device's own system emoji font (Apple Color Emoji, Noto Color Emoji, Segoe UI Emoji). No emoji image files are bundled or hot-linked. | Shown as system text |
 | Fredoka font (Kiddora) | [Fontsource `@fontsource/fredoka`](https://fontsource.org/fonts/fredoka) – bundled locally at build time | SIL Open Font License 1.1 |
-| Nunito font (Grammar Hub) | [Fontsource `@fontsource/nunito`](https://fontsource.org/fonts/nunito) – bundled locally at build time | SIL Open Font License 1.1 |
+| Quicksand and Fredoka One fonts (Grammar Hub) | [Fontsource `@fontsource/quicksand`](https://fontsource.org/fonts/quicksand), [`@fontsource/fredoka-one`](https://fontsource.org/fonts/fredoka-one) – bundled locally at build time | SIL Open Font License 1.1 |
 | Colouring outlines, shapes, body figure, paint tubes, socks, crayons, balloons | Original SVG paths written for this project (`src/content/kiddora/*.json`, `src/games/art.js`) | Same licence as this project |
 | Find the Letter apple tree and apple (`public/images/kiddora/find/`) | From the original Kiddora site (bijakdigital21-lang.github.io/KIDDORA), supplied by the app owner | Owner's own assets |
 | Original Kiddora games: train, meadow and wooden-plank art (`public/images/kiddora/kd/`), recorded Malay voice (`public/audio/kiddora-voice/`) | From the original Kiddora site (bijakdigital21-lang.github.io/KIDDORA), supplied by the app owner | Owner's own assets |
@@ -30,6 +30,8 @@
 | App icons | Original SVG (`scripts/icons/*.svg`), rendered to PNG with `npm run icons` | Same licence as this project |
 | Feedback sounds | Generated in the browser with the Web Audio API (`src/core/audio.js`) – no sound files | Same licence as this project |
 | Speech | The browser's Web Speech API voices; optional MP3s you add to `public/audio/` | Your own recordings |
-| Grammar lessons and question banks | Written for this project, aligned to KSSR primary English (Year 1–6) | Same licence as this project |
+| Grammar Hub lessons, 547 questions, spelling words and 50 sentences (`src/games/gh/data.json`) | The original Grammar Hub site (owner's content) | Owned by the app owner |
+| Grammar Hub logo and background photo (`public/images/grammarhub/logo.webp`, `background.webp`) | The original Grammar Hub site (owner's Imgur) | Owned by the app owner |
+| Grammar Hub spelling pictures (`public/images/grammarhub/spelling/`, 67 files) | Copied from the original Grammar Hub site, which loaded them from Unsplash, Pixabay, Vecteezy, Freepik/Magnific, Bing and Google thumbnails | Other people's photos, copied at the owner's request (2026-12-13) |
 
 If you add your own images or recordings, list them here with their source and licence.

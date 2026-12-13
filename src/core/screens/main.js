@@ -18,6 +18,7 @@ export function homeScreen() {
   const p = session.profile;
   const app = session.app;
   if (app.home) return designedHome(app, p);
+  if (app.classic) return classicHome(app, p);
   show(el('section.screen.home', {},
     el('div.home-hello', {},
       el('span.avatar.big', { 'aria-hidden': 'true' }, p.avatar),
@@ -39,6 +40,19 @@ function designedHome(app, p) {
       el('h1.home-hi', { tabindex: '-1' }, tx(h.hello).replace('{name}', p.name), ' ', el('span.wave', { 'aria-hidden': 'true' }, '👋')),
       el('p.home-pick', tx(h.pick))),
     el('ul.module-grid', {}, app.modules.map((m) => el('li', {}, moduleTile(m, app))))));
+}
+
+/** The original Grammar Hub home: logo, greeting, profile badge with Switch, colourful topic buttons. */
+function classicHome(app, p) {
+  show(el('section.screen.home.gh-home', {},
+    el('div.home-header', {},
+      el('img.home-app-logo', { src: app.classic.logo, alt: `${app.name} Logo` }),
+      el('h1.home-intro-title', { tabindex: '-1' }, `Hi ${p.name}! 👋`),
+      el('div.active-profile-badge', {},
+        el('span', {}, 'Profile: ', el('strong', { style: { color: '#5E17EB' } }, p.name)),
+        el('a.switch-profile-btn', { href: '#/profiles' }, 'Switch 🔄')),
+      el('p.home-intro-subtitle', 'Pick a topic below to start learning.')),
+    el('div.topic-grid', {}, app.modules.map((m) => el('a.topic-btn', { href: `#/play/${m.id}/${m.direct}` }, tx(m.title))))));
 }
 
 let greetedProfile = null;
@@ -240,7 +254,8 @@ export async function playScreen({ params, query }) {
       back: back.replace(/^#/, ''),
       kids: !!session.app.kids,
       navigate,
-      finish: async ({ correct, total, items, save = true }) => {
+      // showResults: false = save the score but stay on the game's own results screen (Grammar Hub).
+      finish: async ({ correct, total, items, save = true, showResults = true }) => {
         const attempt = buildAttempt({
           profileId: session.profile.id, app: session.app.id, module: m.id, activity: a.id,
           title: m.direct ? tx(a.title, 'en') : `${tx(m.title, 'en')} – ${tx(a.title, 'en')}`, correct, total, startedAt,
@@ -249,6 +264,7 @@ export async function playScreen({ params, query }) {
         if (save) {
           try { await session.backend.addAttempt(session.user.uid, session.profile.id, attempt); } catch (e) { console.warn(e); }
         }
+        if (!showResults) return;
         lastResult = { ...attempt, displayTitle: title, retry: location.hash, back };
         navigate('/results');
       },

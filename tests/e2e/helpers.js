@@ -32,12 +32,13 @@ export async function answerAndNext(page) {
 export async function playArticlesQuiz(page, base = '') {
   await page.goto(`${base}#/home`);
   await page.getByRole('link', { name: /Articles/ }).click();
-  await page.getByRole('button', { name: 'Start Quiz' }).click();
-  await page.getByRole('button', { name: '5', exact: true }).click();
+  await page.getByRole('button', { name: /Choose Questions/ }).click();
+  await page.getByRole('button', { name: '5 Questions', exact: true }).click();
   for (let i = 0; i < 5; i += 1) {
-    await expect(page.getByText(`Question ${i + 1} of 5`)).toBeVisible();
-    await answerAndNext(page);
+    await expect(page.locator('.quiz-header')).toContainText(`Question: ${i + 1}/5`);
+    await page.locator('.option-btn').first().click();
+    await page.getByRole('button', { name: /Next Question/ }).click();
   }
-  await expect(page.locator('.results-pct')).toHaveText(/\d+%/);
-  return (await page.locator('.results-pct').textContent()).trim();
+  await expect(page.locator('.result-score')).toHaveText(/\d+%/);
+  return (await page.locator('.result-score').textContent()).trim();
 }

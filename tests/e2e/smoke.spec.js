@@ -21,9 +21,9 @@ test('login → pick profile → finish a quiz → score appears', async ({ page
   await page.getByLabel('Level').selectOption('2');
   await page.getByRole('button', { name: 'Save' }).click();
   await page.getByRole('button', { name: /Playwright, Year 2/ }).click();
-  await expect(page.getByRole('heading', { name: 'Hi, Playwright!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Hi,? Playwright!/ })).toBeVisible();
 
-  // Open a topic: lesson -> start quiz -> 5 questions (any type) -> results
+  // Open a topic: Lesson Time -> Choose Questions -> 5 Questions -> results
   const pct = await playArticlesQuiz(page);
 
   // Score appears in the Scores table

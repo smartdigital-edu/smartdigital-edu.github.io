@@ -1,0 +1,5885 @@
+{
+"lessons": {
+"nouns": {
+"title": "Nouns",
+"desc": "<strong>Nouns</strong> are words used to name people, places, animals, or things. Pay attention to Singular (one) and Plural (more than one).",
+"examples": "<ul><li>Singular: <i>car, dog, child, tooth</i></li><li>Plural: <i>cars, dogs, children, teeth</i></li></ul>"
+},
+"pronouns": {
+"title": "Pronouns",
+"desc": "<strong>Pronouns</strong> are words that take the place of nouns so we don't have to repeat the same noun.",
+"examples": "<ul><li>Girl/Woman: <b>She, Her</b></li><li>Boy/Man: <b>He, Him</b></li><li>Animal/Object: <b>It, Its</b></li><li>Group: <b>They, We</b></li></ul>"
+},
+"verbs": {
+"title": "Verbs",
+"desc": "<strong>Verbs</strong> are action words. They show what someone or something is doing. Remember to check the tenses (present or past)!",
+"examples": "<ul><li>Present Tense: <i>walks, sings, flying</i></li><li>Past Tense: <i>walked, sang, caught</i></li></ul>"
+},
+"adjectives": {
+"title": "Adjectives",
+"desc": "<strong>Adjectives</strong> describe or give more information about a noun (size, color, shape, feeling).",
+"examples": "<ul><li>Size: <i>huge, small, long</i></li><li>Taste/Feel: <i>sweet, sour, cold, heavy</i></li><li>Comparison: <i>fast ➔ faster ➔ fastest</i></li></ul>"
+},
+"prepositions": {
+"title": "Prepositions",
+"desc": "<strong>Prepositions</strong> tell us the position or location of something, or when something happens.",
+"examples": "<ul><li>Position: <i>under, on, inside, between, behind</i></li><li>Time: <i>at 7.00 a.m., in July, on Sunday</i></li></ul>"
+},
+"conjunctions": {
+"title": "Conjunctions",
+"desc": "<strong>Conjunctions</strong> are joining words that connect words, phrases, or sentences together.",
+"examples": "<ul><li><b>And:</b> joins similar ideas.</li><li><b>But:</b> joins opposite ideas.</li><li><b>Because:</b> shows a reason.</li><li><b>So:</b> shows a result.</li></ul>"
+},
+"articles": {
+"title": "Articles (A, An, The)",
+"desc": "<strong>Articles</strong> are words that define a noun as specific or unspecific. Use 'a' before consonant sounds, 'an' before vowel sounds (a, e, i, o, u), and 'the' for specific things.",
+"examples": "<ul><li><b>A:</b> <i>a cat, a book, a university</i></li><li><b>An:</b> <i>an apple, an umbrella, an hour</i></li><li><b>The:</b> <i>the sun, the tallest boy</i></li></ul>"
+},
+"presentTense": {
+"title": "Simple Present Tense",
+"desc": "<strong>Simple Present Tense</strong> is used to talk about habits, general truths, or things that happen regularly.",
+"examples": "<ul><li>Singular subject (He/She/It/Ali): Add <b>-s</b> or <b>-es</b> (e.g., <i>eats, goes</i>).</li><li>Plural subject (I/You/We/They): Use base verb (e.g., <i>eat, go</i>).</li></ul>"
+},
+"pastTense": {
+"title": "Simple Past Tense",
+"desc": "<strong>Simple Past Tense</strong> is used for actions that happened and finished in the past.",
+"examples": "<ul><li>Regular verbs: Add <b>-ed</b> (e.g., <i>walk ➔ walked</i>).</li><li>Irregular verbs: Change form completely (e.g., <i>go ➔ went, eat ➔ ate</i>).</li></ul>"
+},
+"singularPlural": {
+"title": "Singular and Plural",
+"desc": "<strong>Singular</strong> means only one person, place, or thing. <strong>Plural</strong> means more than one.",
+"examples": "<ul><li>Regular: add <b>-s</b> (<i>cat ➔ cats</i>) or <b>-es</b> (<i>box ➔ boxes</i>).</li><li>Irregular: <i>man ➔ men, child ➔ children, foot ➔ feet</i>.</li></ul>"
+},
+"demonstratives": {
+"title": "This, That, These, Those",
+"desc": "<strong>Demonstrative pronouns</strong> point to specific things near or far away.",
+"examples": "<ul><li>Near (Singular): <b>This</b> (<i>This is my pencil</i>)</li><li>Far (Singular): <b>That</b> (<i>That is a star</i>)</li><li>Near (Plural): <b>These</b> (<i>These are my shoes</i>)</li><li>Far (Plural): <b>Those</b> (<i>Those are birds</i>)</li></ul>"
+},
+"spelling": {
+"title": "Spelling Challenge",
+"desc": "<strong>Spelling</strong> helps you write words correctly! Look at the picture, listen to the audio pronunciation, and drag or tap the letters into the correct boxes to spell the word.",
+"examples": "<ul><li>Example: Picture of a cat ➔ Listen to 'CAT' ➔ Arrange letters <b>C - A - T</b>.</li></ul>"
+},
+"buildSentence": {
+"title": "Build the Sentence",
+"desc": "<strong>Build the Sentence</strong> teaches you how to construct correct English sentences. Drag or tap the scrambled words to arrange them into a meaningful sentence.",
+"examples": "<ul><li>Scrambled: <i>cat / The / sleeping / is</i></li><li>Correct: <b>The cat is sleeping.</b></li></ul>"
+}
+},
+"questions": {
+"nouns": [
+{
+"q": "My father drives a new ________ to work.",
+"options": [
+"caring",
+"car",
+"cared",
+"cars"
+],
+"answer": 1
+},
+{
+"q": "There are three ________ in the cage.",
+"options": [
+"bird",
+"birds",
+"birding",
+"birded"
+],
+"answer": 1
+},
+{
+"q": "Encik Ahmad is a hardworking ________.",
+"options": [
+"teaching",
+"teacher",
+"taught",
+"teachers"
+],
+"answer": 1
+},
+{
+"q": "I need to brush my ________ every night.",
+"options": [
+"tooths",
+"teethes",
+"tooth",
+"teeth"
+],
+"answer": 3
+},
+{
+"q": "The ________ is barking loudly at the cat.",
+"options": [
+"dog",
+"dogging",
+"dogs",
+"dogged"
+],
+"answer": 0
+},
+{
+"q": "She bought two ________ of bread from the bakery.",
+"options": [
+"loafs",
+"loaves",
+"loaf",
+"loafes"
+],
+"answer": 1
+},
+{
+"q": "Kuala Lumpur is a big ________.",
+"options": [
+"cities",
+"citys",
+"citing",
+"city"
+],
+"answer": 3
+},
+{
+"q": "All the ________ are playing in the field.",
+"options": [
+"children",
+"child",
+"childs",
+"childrens"
+],
+"answer": 0
+},
+{
+"q": "Put the books on the ________, please.",
+"options": [
+"tabling",
+"table",
+"tabled",
+"tables"
+],
+"answer": 1
+},
+{
+"q": "Five ________ are swimming in the pond.",
+"options": [
+"gooses",
+"geese",
+"geeses",
+"goose"
+],
+"answer": 1
+},
+{
+"q": "The farmer has a large ________ on his farm.",
+"options": [
+"cowing",
+"cowed",
+"cow",
+"cows"
+],
+"answer": 2
+},
+{
+"q": "Please wash your ________ before eating.",
+"options": [
+"hands",
+"handing",
+"hand",
+"handed"
+],
+"answer": 0
+},
+{
+"q": "My mother is cooking in the ________.",
+"options": [
+"kitchening",
+"kitchen",
+"kitchened",
+"kitchens"
+],
+"answer": 1
+},
+{
+"q": "There are many ________ in the library.",
+"options": [
+"booking",
+"booked",
+"books",
+"book"
+],
+"answer": 2
+},
+{
+"q": "The sharp ________ is on the kitchen counter.",
+"options": [
+"knives",
+"knife",
+"knifing",
+"knifes"
+],
+"answer": 1
+},
+{
+"q": "Several ________ are flying south for the winter.",
+"options": [
+"goose",
+"duck",
+"geese",
+"ducks"
+],
+"answer": 2
+},
+{
+"q": "A clever ________ caught a big piece of cheese.",
+"options": [
+"micing",
+"mouses",
+"mouse",
+"mice"
+],
+"answer": 2
+},
+{
+"q": "The doctor examined the sick ________ in the ward.",
+"options": [
+"men's",
+"man",
+"men",
+"mans"
+],
+"answer": 1
+},
+{
+"q": "We need a clean ________ to dry the dishes.",
+"options": [
+"towel",
+"toweled",
+"towels",
+"toweling"
+],
+"answer": 0
+},
+{
+"q": "The gardener cuts the grass with a lawn ________.",
+"options": [
+"mowing",
+"mower",
+"mowed",
+"mowers"
+],
+"answer": 1
+},
+{
+"q": "Please give me a glass of ________.",
+"options": [
+"waters",
+"water",
+"watered",
+"watering"
+],
+"answer": 1
+},
+{
+"q": "She wears a lovely ________ to the party.",
+"options": [
+"dresses",
+"dress",
+"dressing",
+"dressed"
+],
+"answer": 1
+},
+{
+"q": "The small ________ is sleeping under the tree.",
+"options": [
+"catty",
+"cat",
+"catting",
+"cats"
+],
+"answer": 1
+},
+{
+"q": "Ten ________ are grazing in the green meadow.",
+"options": [
+"sheepping",
+"shept",
+"sheep",
+"sheeps"
+],
+"answer": 2
+},
+{
+"q": "The brave ________ chased the thief away.",
+"options": [
+"policeman",
+"police",
+"policewoman",
+"policemen"
+],
+"answer": 0
+},
+{
+"q": "He keeps his important documents in a ________.",
+"options": [
+"boxes",
+"box",
+"boxing",
+"boxed"
+],
+"answer": 1
+},
+{
+"q": "The bright ________ shines brightly in the sky.",
+"options": [
+"sun",
+"sunning",
+"suns",
+"sunned"
+],
+"answer": 0
+},
+{
+"q": "A young ________ is learning how to jump.",
+"options": [
+"frogging",
+"frog",
+"froged",
+"frogs"
+],
+"answer": 1
+},
+{
+"q": "She put on her ________ before going out in the rain.",
+"options": [
+"booting",
+"boot",
+"boots",
+"booted"
+],
+"answer": 2
+},
+{
+"q": "The little ________ lost his way in the shopping mall.",
+"options": [
+"boy",
+"boys",
+"boyed",
+"boying"
+],
+"answer": 0
+},
+{
+"q": "The baby is sleeping peacefully in her ________.",
+"options": [
+"cot",
+"cotted",
+"cots",
+"cotting"
+],
+"answer": 0
+},
+{
+"q": "We saw a colorful ________ flying in the garden.",
+"options": [
+"butterflys",
+"butterfying",
+"butterfly",
+"butterflies"
+],
+"answer": 2
+},
+{
+"q": "He wrote his name on a piece of ________.",
+"options": [
+"papers",
+"papering",
+"paper",
+"papered"
+],
+"answer": 2
+},
+{
+"q": "The old ________ fell down during the storm.",
+"options": [
+"tree",
+"treing",
+"trees",
+"treed"
+],
+"answer": 0
+},
+{
+"q": "Please turn on the ________ to get some cool air.",
+"options": [
+"fans",
+"fanning",
+"fan",
+"fanned"
+],
+"answer": 2
+},
+{
+"q": "The hungry ________ ate a banana.",
+"options": [
+"monkeys",
+"monkeying",
+"monkeyed",
+"monkey"
+],
+"answer": 3
+},
+{
+"q": "An intelligent ________ solved the difficult puzzle.",
+"options": [
+"students",
+"student",
+"studying",
+"studied"
+],
+"answer": 1
+},
+{
+"q": "The postman delivered a ________ this morning.",
+"options": [
+"letters",
+"lettering",
+"letter",
+"lettered"
+],
+"answer": 2
+},
+{
+"q": "We need three ________ to complete this project.",
+"options": [
+"men",
+"man",
+"mans",
+"mens"
+],
+"answer": 0
+},
+{
+"q": "The heavy ________ fell from the dark clouds.",
+"options": [
+"rains",
+"raining",
+"rain",
+"rained"
+],
+"answer": 2
+},
+{
+"q": "She loves to eat fresh ________ after dinner.",
+"options": [
+"fruits",
+"fruit",
+"fruiting",
+"fruited"
+],
+"answer": 1
+},
+{
+"q": "The carpenter uses a ________ to drive nails.",
+"options": [
+"hammers",
+"hammering",
+"hammer",
+"hammered"
+],
+"answer": 2
+},
+{
+"q": "A friendly ________ welcomed us at the hotel.",
+"options": [
+"waiters",
+"waiting",
+"waiter",
+"waited"
+],
+"answer": 2
+},
+{
+"q": "He caught a big ________ in the river.",
+"options": [
+"fishing",
+"fishes",
+"fished",
+"fish"
+],
+"answer": 3
+},
+{
+"q": "The tall ________ has many skyscrapers.",
+"options": [
+"towns",
+"towning",
+"city",
+"towned"
+],
+"answer": 2
+},
+{
+"q": "She wears a gold ________ on her finger.",
+"options": [
+"rings",
+"ring",
+"ringing",
+"ringed"
+],
+"answer": 1
+},
+{
+"q": "The teacher wrote the sentence on the ________.",
+"options": [
+"boards",
+"boarding",
+"board",
+"boarded"
+],
+"answer": 2
+},
+{
+"q": "A busy ________ is making sweet honey.",
+"options": [
+"bees",
+"beeing",
+"beed",
+"bee"
+],
+"answer": 3
+},
+{
+"q": "He opened the ________ to let the fresh air in.",
+"options": [
+"window",
+"windows",
+"windowing",
+"windowed"
+],
+"answer": 0
+},
+{
+"q": "The sweet ________ smells wonderful in the garden.",
+"options": [
+"flowering",
+"flower",
+"flowered",
+"flowers"
+],
+"answer": 1
+}
+],
+"pronouns": [
+{
+"q": "Aina is hungry. ________ wants to eat a burger.",
+"options": [
+"He",
+"She",
+"It",
+"They"
+],
+"answer": 1
+},
+{
+"q": "Ali and Adam are brothers. ________ like to play football.",
+"options": [
+"We",
+"They",
+"He",
+"You"
+],
+"answer": 1
+},
+{
+"q": "My name is Danial. ________ am eight years old.",
+"options": [
+"I",
+"You",
+"We",
+"He"
+],
+"answer": 0
+},
+{
+"q": "The cat is sleeping because ________ is tired.",
+"options": [
+"she",
+"he",
+"it",
+"they"
+],
+"answer": 2
+},
+{
+"q": "My mother made a cake for ________ because it is my birthday.",
+"options": [
+"me",
+"I",
+"my",
+"mine"
+],
+"answer": 0
+},
+{
+"q": "This is Mei Ling's bag. It belongs to ________.",
+"options": [
+"him",
+"her",
+"she",
+"his"
+],
+"answer": 1
+},
+{
+"q": "Are ________ coming to my house tomorrow?",
+"options": [
+"you",
+"he",
+"she",
+"it"
+],
+"answer": 0
+},
+{
+"q": "We are classmates. Miss Lee teaches ________ English.",
+"options": [
+"them",
+"us",
+"we",
+"our"
+],
+"answer": 1
+},
+{
+"q": "The boys finished ________ homework early.",
+"options": [
+"their",
+"his",
+"her",
+"its"
+],
+"answer": 0
+},
+{
+"q": "The dog wagged ________ tail happily.",
+"options": [
+"it",
+"it's",
+"its",
+"their"
+],
+"answer": 2
+},
+{
+"q": "Farah and I are going to the library. ________ need to study for the exam.",
+"options": [
+"They",
+"We",
+"You",
+"He"
+],
+"answer": 1
+},
+{
+"q": "Please give the book back to ________ when you are done.",
+"options": [
+"I",
+"he",
+"me",
+"they"
+],
+"answer": 2
+},
+{
+"q": "My father washed ________ car this morning.",
+"options": [
+"his",
+"their",
+"her",
+"our"
+],
+"answer": 0
+},
+{
+"q": "Is this pen ________? I found it on the floor.",
+"options": [
+"yours",
+"your",
+"you",
+"them"
+],
+"answer": 0
+},
+{
+"q": "The children are playing in the garden. Look at ________!",
+"options": [
+"they",
+"them",
+"their",
+"theirs"
+],
+"answer": 1
+},
+{
+"q": "Susan cooked dinner by ________ because her parents were away.",
+"options": [
+"himself",
+"herself",
+"myself",
+"itself"
+],
+"answer": 1
+},
+{
+"q": "The boys completed ________ project on time.",
+"options": [
+"his",
+"their",
+"them",
+"our"
+],
+"answer": 1
+},
+{
+"q": "Can ________ help me carry these heavy boxes, please?",
+"options": [
+"yours",
+"thou",
+"you",
+"them"
+],
+"answer": 2
+},
+{
+"q": "This classroom is much bigger than ________.",
+"options": [
+"our",
+"ours",
+"we",
+"us"
+],
+"answer": 1
+},
+{
+"q": "Haikal hurt ________ while playing football yesterday.",
+"options": [
+"himself",
+"herself",
+"yourself",
+"myself"
+],
+"answer": 0
+},
+{
+"q": "The teacher asked the students to submit ________ assignments.",
+"options": [
+"his",
+"her",
+"their",
+"its"
+],
+"answer": 2
+},
+{
+"q": "Nobody knows the answer except ________.",
+"options": [
+"she",
+"her",
+"hers",
+"they"
+],
+"answer": 1
+},
+{
+"q": "That beautiful house on the hill belongs to them. It is ________.",
+"options": [
+"theirs",
+"their",
+"them",
+"they"
+],
+"answer": 0
+},
+{
+"q": "Ahmad loves reading books. ________ has a large collection of novels.",
+"options": [
+"She",
+"It",
+"They",
+"He"
+],
+"answer": 3
+},
+{
+"q": "Mother made this delicious cake all by ________.",
+"options": [
+"himself",
+"myself",
+"herself",
+"itself"
+],
+"answer": 2
+},
+{
+"q": "Excuse ________, is this seat taken?",
+"options": [
+"me",
+"I",
+"my",
+"mine"
+],
+"answer": 0
+},
+{
+"q": "Those shoes are too small for ________.",
+"options": [
+"I",
+"my",
+"me",
+"mine"
+],
+"answer": 2
+},
+{
+"q": "Sarah must bring ________ own stationery to the test.",
+"options": [
+"their",
+"her",
+"our",
+"my"
+],
+"answer": 1
+},
+{
+"q": "We enjoyed ________ very much at the amusement park.",
+"options": [
+"ourselves",
+"themselves",
+"myself",
+"yourselves"
+],
+"answer": 0
+},
+{
+"q": "Zainab and Siti are best friends. ________ always share their secrets.",
+"options": [
+"They",
+"We",
+"She",
+"He"
+],
+"answer": 0
+},
+{
+"q": "Look at that bird! ________ is building a nest in the tree.",
+"options": [
+"He",
+"She",
+"It",
+"They"
+],
+"answer": 2
+},
+{
+"q": "The principal congratulated ________ on winning the competition.",
+"options": [
+"we",
+"us",
+"our",
+"ours"
+],
+"answer": 1
+},
+{
+"q": "Are these keys ________ or mine?",
+"options": [
+"your",
+"yours",
+"you",
+"their"
+],
+"answer": 1
+},
+{
+"q": "I can't find my phone anywhere. Have you seen ________?",
+"options": [
+"them",
+"him",
+"her",
+"it"
+],
+"answer": 3
+},
+{
+"q": "My sister and I baked cookies. ________ taste very good.",
+"options": [
+"They",
+"We",
+"You",
+"It"
+],
+"answer": 0
+},
+{
+"q": "John cut ________ with a sharp knife while slicing vegetables.",
+"options": [
+"itself",
+"herself",
+"himself",
+"yourself"
+],
+"answer": 2
+},
+{
+"q": "This is my laptop, and that one over there is ________.",
+"options": [
+"mine",
+"yours",
+"his",
+"hers"
+],
+"answer": 1
+},
+{
+"q": "The little puppy chased ________ tail in circles.",
+"options": [
+"his",
+"its",
+"her",
+"their"
+],
+"answer": 1
+},
+{
+"q": "All the students brought ________ own lunch to the picnic.",
+"options": [
+"their",
+"his",
+"our",
+"my"
+],
+"answer": 0
+},
+{
+"q": "Can you pass the salt to ________, please?",
+"options": [
+"I",
+"my",
+"mine",
+"me"
+],
+"answer": 3
+},
+{
+"q": "Salma forgot to bring ________ umbrella, so she got wet in the rain.",
+"options": [
+"his",
+"her",
+"their",
+"its"
+],
+"answer": 1
+},
+{
+"q": "My brother and ________ went to the cinema last night.",
+"options": [
+"me",
+"mine",
+"I",
+"my"
+],
+"answer": 2
+},
+{
+"q": "The teacher gave ________ a reward for good behavior.",
+"options": [
+"they",
+"them",
+"their",
+"theirs"
+],
+"answer": 1
+},
+{
+"q": "Is ________ ready to leave for the trip now?",
+"options": [
+"everyone",
+"they",
+"we",
+"you"
+],
+"answer": 0
+},
+{
+"q": "Please remind ________ to call her mother later.",
+"options": [
+"she",
+"her",
+"hers",
+"herself"
+],
+"answer": 1
+},
+{
+"q": "The famous artist is very talented. ________ has won many awards.",
+"options": [
+"He",
+"She",
+"It",
+"They"
+],
+"answer": 3
+},
+{
+"q": "The guests have arrived. Have you offered ________ some drinks?",
+"options": [
+"they",
+"their",
+"them",
+"theirs"
+],
+"answer": 2
+},
+{
+"q": "I bought a new book and started reading ________ immediately.",
+"options": [
+"him",
+"her",
+"them",
+"it"
+],
+"answer": 3
+},
+{
+"q": "Sarah left ________ jacket on the sofa.",
+"options": [
+"this",
+"that",
+"these",
+"her"
+],
+"answer": 3
+},
+{
+"q": "We should look after ________ health by eating nutritious food.",
+"options": [
+"our",
+"ours",
+"us",
+"we"
+],
+"answer": 0
+}
+],
+"verbs": [
+{
+"q": "The pupils ________ to school every morning.",
+"options": [
+"walk",
+"walks",
+"walking",
+"walked"
+],
+"answer": 0
+},
+{
+"q": "Siti ________ a song gracefully yesterday.",
+"options": [
+"sing",
+"sings",
+"sang",
+"singing"
+],
+"answer": 2
+},
+{
+"q": "Listen! The baby is ________ in the bedroom.",
+"options": [
+"crying",
+"cried",
+"cries",
+"cry"
+],
+"answer": 0
+},
+{
+"q": "My uncle ________ a big fish last weekend.",
+"options": [
+"catch",
+"catches",
+"caught",
+"catching"
+],
+"answer": 2
+},
+{
+"q": "He ________ his teeth twice a day.",
+"options": [
+"brush",
+"brushes",
+"brushed",
+"brushing"
+],
+"answer": 1
+},
+{
+"q": "Birds ________ in the sky.",
+"options": [
+"fly",
+"flies",
+"flying",
+"flew"
+],
+"answer": 0
+},
+{
+"q": "Mother ________ delicious fried rice this morning.",
+"options": [
+"cook",
+"cooks",
+"cooked",
+"cooking"
+],
+"answer": 2
+},
+{
+"q": "They ________ swimming in the pool right now.",
+"options": [
+"is",
+"are",
+"was",
+"were"
+],
+"answer": 1
+},
+{
+"q": "Raju ________ a funny story to his friends.",
+"options": [
+"told",
+"tell",
+"tells",
+"telling"
+],
+"answer": 0
+},
+{
+"q": "Please ________ your shoes before entering.",
+"options": [
+"remove",
+"removes",
+"removed",
+"removing"
+],
+"answer": 0
+},
+{
+"q": "The sun ________ brightly in the afternoon sky.",
+"options": [
+"shine",
+"shining",
+"shines",
+"shone"
+],
+"answer": 2
+},
+{
+"q": "Ali ________ his bicycle to the playground just now.",
+"options": [
+"ride",
+"rode",
+"ridden",
+"riding"
+],
+"answer": 1
+},
+{
+"q": "Look! The cat ________ up the tall tree.",
+"options": [
+"climbed",
+"is climbing",
+"climbs",
+"climb"
+],
+"answer": 1
+},
+{
+"q": "We ________ a very interesting movie last night.",
+"options": [
+"watch",
+"watched",
+"watching",
+"watches"
+],
+"answer": 1
+},
+{
+"q": "She usually ________ milk before going to bed.",
+"options": [
+"drink",
+"drinking",
+"drank",
+"drinks"
+],
+"answer": 3
+},
+{
+"q": "The students ________ listening attentively to the teacher.",
+"options": [
+"are",
+"is",
+"am",
+"was"
+],
+"answer": 0
+},
+{
+"q": "Father ________ the grass in the garden every weekend.",
+"options": [
+"cut",
+"cuts",
+"cutting",
+"cutted"
+],
+"answer": 1
+},
+{
+"q": "Ahmad ________ his homework before he watched television yesterday.",
+"options": [
+"finish",
+"finishes",
+"finished",
+"finishing"
+],
+"answer": 2
+},
+{
+"q": "Do you ________ how to swim?",
+"options": [
+"know",
+"knows",
+"knew",
+"knowing"
+],
+"answer": 0
+},
+{
+"q": "The wind ________ strongly during the thunderstorm last night.",
+"options": [
+"blow",
+"blows",
+"blew",
+"blown"
+],
+"answer": 2
+},
+{
+"q": "Shanti ________ a letter to her grandmother yesterday.",
+"options": [
+"write",
+"writes",
+"wrote",
+"written"
+],
+"answer": 2
+},
+{
+"q": "Be quiet! The baby ________ sleeping.",
+"options": [
+"is",
+"are",
+"am",
+"was"
+],
+"answer": 0
+},
+{
+"q": "My brother ________ a new computer game last week.",
+"options": [
+"buy",
+"buys",
+"bought",
+"buying"
+],
+"answer": 2
+},
+{
+"q": "Horses can ________ very fast.",
+"options": [
+"run",
+"runs",
+"ran",
+"running"
+],
+"answer": 0
+},
+{
+"q": "The boys ________ football in the field right now.",
+"options": [
+"play",
+"plays",
+"are playing",
+"played"
+],
+"answer": 2
+},
+{
+"q": "Grandmother ________ a delicious cake for my birthday last year.",
+"options": [
+"bake",
+"bakes",
+"baked",
+"baking"
+],
+"answer": 2
+},
+{
+"q": "Please ________ the door when you leave the room.",
+"options": [
+"close",
+"closes",
+"closed",
+"closing"
+],
+"answer": 0
+},
+{
+"q": "I ________ a strange noise outside my window last midnight.",
+"options": [
+"hear",
+"hears",
+"heard",
+"hearing"
+],
+"answer": 2
+},
+{
+"q": "The stars ________ in the night sky.",
+"options": [
+"twinkle",
+"twinkles",
+"twinkled",
+"twinkling"
+],
+"answer": 0
+},
+{
+"q": "Zainab ________ her hands before eating lunch.",
+"options": [
+"wash",
+"washes",
+"washed",
+"washing"
+],
+"answer": 1
+},
+{
+"q": "They ________ to the museum last Saturday.",
+"options": [
+"go",
+"goes",
+"went",
+"gone"
+],
+"answer": 2
+},
+{
+"q": "He ________ English very well when he lived in London.",
+"options": [
+"speak",
+"speaks",
+"spoke",
+"spoken"
+],
+"answer": 2
+},
+{
+"q": "Listen! Someone ________ at the front door.",
+"options": [
+"knock",
+"knocks",
+"is knocking",
+"knocked"
+],
+"answer": 2
+},
+{
+"q": "The baby ________ when he is hungry.",
+"options": [
+"cry",
+"cries",
+"cried",
+"crying"
+],
+"answer": 1
+},
+{
+"q": "We ________ our grandparents during the last school holidays.",
+"options": [
+"visit",
+"visits",
+"visited",
+"visiting"
+],
+"answer": 2
+},
+{
+"q": "Fish ________ in water.",
+"options": [
+"swim",
+"swims",
+"swam",
+"swimming"
+],
+"answer": 0
+},
+{
+"q": "She ________ her keys on the kitchen table yesterday.",
+"options": [
+"leave",
+"leaves",
+"left",
+"leaving"
+],
+"answer": 2
+},
+{
+"q": "The gardener ________ the plants every evening.",
+"options": [
+"water",
+"waters",
+"watered",
+"watering"
+],
+"answer": 1
+},
+{
+"q": "Why are you ________ so loudly?",
+"options": [
+"laugh",
+"laughs",
+"laughed",
+"laughing"
+],
+"answer": 3
+},
+{
+"q": "My mother ________ a beautiful dress at the wedding last Saturday.",
+"options": [
+"wear",
+"wears",
+"wore",
+"worn"
+],
+"answer": 2
+},
+{
+"q": "The dog ________ at the stranger.",
+"options": [
+"bark",
+"barks",
+"barked",
+"barking"
+],
+"answer": 1
+},
+{
+"q": "I ________ my pencil case in the classroom yesterday.",
+"options": [
+"lose",
+"loses",
+"lost",
+"losing"
+],
+"answer": 2
+},
+{
+"q": "They ________ ready for the exam next week.",
+"options": [
+"is",
+"are",
+"was",
+"were"
+],
+"answer": 1
+},
+{
+"q": "He ________ his lunch box on the bus this morning.",
+"options": [
+"forget",
+"forgets",
+"forgot",
+"forgotten"
+],
+"answer": 2
+},
+{
+"q": "Can you ________ this heavy box for me?",
+"options": [
+"lift",
+"lifts",
+"lifted",
+"lifting"
+],
+"answer": 0
+},
+{
+"q": "The birds ________ flying south for the winter.",
+"options": [
+"is",
+"are",
+"was",
+"were"
+],
+"answer": 1
+},
+{
+"q": "She ________ her room before her friends arrived.",
+"options": [
+"clean",
+"cleans",
+"cleaned",
+"cleaning"
+],
+"answer": 2
+},
+{
+"q": "We ________ to music on the radio every evening.",
+"options": [
+"listen",
+"listens",
+"listened",
+"listening"
+],
+"answer": 0
+},
+{
+"q": "The teacher ________ the difficult math problem on the whiteboard.",
+"options": [
+"explain",
+"explains",
+"explained",
+"explaining"
+],
+"answer": 1
+},
+{
+"q": "He ________ a cup of hot tea just now.",
+"options": [
+"drink",
+"drinks",
+"drank",
+"drinking"
+],
+"answer": 2
+}
+],
+"adjectives": [
+{
+"q": "An elephant is a ________ animal.",
+"options": [
+"huge",
+"small",
+"tiny",
+"short"
+],
+"answer": 0
+},
+{
+"q": "Ice cream is ________ and sweet.",
+"options": [
+"hot",
+"cold",
+"spicy",
+"warm"
+],
+"answer": 1
+},
+{
+"q": "A cheetah is the ________ land animal.",
+"options": [
+"fast",
+"faster",
+"fastest",
+"more fast"
+],
+"answer": 2
+},
+{
+"q": "This knife is very ________. Be careful!",
+"options": [
+"sharp",
+"blunt",
+"soft",
+"smooth"
+],
+"answer": 0
+},
+{
+"q": "My grandfather is ________, but he is still strong.",
+"options": [
+"young",
+"old",
+"new",
+"fresh"
+],
+"answer": 1
+},
+{
+"q": "She wore a ________ dress to the party.",
+"options": [
+"beautiful",
+"beauty",
+"beautify",
+"more beautiful"
+],
+"answer": 0
+},
+{
+"q": "The box is too ________ for me to carry.",
+"options": [
+"light",
+"heavy",
+"soft",
+"thin"
+],
+"answer": 1
+},
+{
+"q": "A giraffe has a ________ neck.",
+"options": [
+"short",
+"long",
+"small",
+"broad"
+],
+"answer": 1
+},
+{
+"q": "Lemon juice tastes ________.",
+"options": [
+"sour",
+"sweet",
+"salty",
+"bitter"
+],
+"answer": 0
+},
+{
+"q": "This riddle is ________ than the first one.",
+"options": [
+"easy",
+"easier",
+"easiest",
+"more easy"
+],
+"answer": 1
+},
+{
+"q": "The weather today is very ________; the sun is shining brightly.",
+"options": [
+"cold",
+"hot",
+"freezing",
+"chilly"
+],
+"answer": 1
+},
+{
+"q": "Mount Everest is the ________ mountain in the world.",
+"options": [
+"high",
+"higher",
+"highest",
+"more high"
+],
+"answer": 2
+},
+{
+"q": "This pillow is very ________ and comfortable to sleep on.",
+"options": [
+"hard",
+"rough",
+"soft",
+"stiff"
+],
+"answer": 2
+},
+{
+"q": "My little brother is afraid of the ________ room at night.",
+"options": [
+"bright",
+"dark",
+"light",
+"sunny"
+],
+"answer": 1
+},
+{
+"q": "The water in the river is so ________ that we can see the fish swimming.",
+"options": [
+"dirty",
+"muddy",
+"clear",
+"dark"
+],
+"answer": 2
+},
+{
+"q": "An ant is a very ________ insect.",
+"options": [
+"huge",
+"giant",
+"large",
+"tiny"
+],
+"answer": 3
+},
+{
+"q": "We need a ________ jacket because it is snowing outside.",
+"options": [
+"thin",
+"warm",
+"light",
+"cool"
+],
+"answer": 1
+},
+{
+"q": "The mathematics test was quite ________, so most students passed.",
+"options": [
+"difficult",
+"hard",
+"easy",
+"complex"
+],
+"answer": 2
+},
+{
+"q": "My grandmother's soup tastes a bit too ________ because she added too much salt.",
+"options": [
+"sweet",
+"salty",
+"sour",
+"bitter"
+],
+"answer": 1
+},
+{
+"q": "That comedian told a very ________ joke that made everyone laugh.",
+"options": [
+"sad",
+"boring",
+"funny",
+"serious"
+],
+"answer": 2
+},
+{
+"q": "The floor is wet and ________, so please walk carefully.",
+"options": [
+"dry",
+"slippery",
+"rough",
+"hard"
+],
+"answer": 1
+},
+{
+"q": "Gold is more ________ than silver.",
+"options": [
+"cheap",
+"valuable",
+"common",
+"low"
+],
+"answer": 1
+},
+{
+"q": "This room is very ________; we need to open the windows for fresh air.",
+"options": [
+"clean",
+"spacious",
+"stuffy",
+"airy"
+],
+"answer": 2
+},
+{
+"q": "A turtle moves at a very ________ speed.",
+"options": [
+"fast",
+"quick",
+"rapid",
+"slow"
+],
+"answer": 3
+},
+{
+"q": "The rich man lives in a ________ mansion.",
+"options": [
+"small",
+"tiny",
+"huge",
+"little"
+],
+"answer": 2
+},
+{
+"q": "Medicine usually tastes ________.",
+"options": [
+"sweet",
+"bitter",
+"delicious",
+"tasty"
+],
+"answer": 1
+},
+{
+"q": "Ali is the ________ boy in his class. He is 1.8 metres tall.",
+"options": [
+"tall",
+"short",
+"shorter",
+"tallest"
+],
+"answer": 3
+},
+{
+"q": "The road to the old village is very ________ and bumpy.",
+"options": [
+"smooth",
+"flat",
+"rough",
+"straight"
+],
+"answer": 2
+},
+{
+"q": "I feel so ________ after running a marathon.",
+"options": [
+"energetic",
+"tired",
+"active",
+"fresh"
+],
+"answer": 1
+},
+{
+"q": "This dress is too ________ for me; I need a larger size.",
+"options": [
+"loose",
+"tight",
+"wide",
+"big"
+],
+"answer": 1
+},
+{
+"q": "The library is a very ________ place for studying.",
+"options": [
+"noisy",
+"loud",
+"quiet",
+"busy"
+],
+"answer": 2
+},
+{
+"q": "My sister has ________ hair that falls down to her shoulders.",
+"options": [
+"short",
+"long",
+"bald",
+"brief"
+],
+"answer": 1
+},
+{
+"q": "The newborn baby has ________ skin.",
+"options": [
+"rough",
+"smooth",
+"tough",
+"hard"
+],
+"answer": 1
+},
+{
+"q": "This soup is too ________; let it cool down before drinking.",
+"options": [
+"cold",
+"hot",
+"freezing",
+"chilly"
+],
+"answer": 1
+},
+{
+"q": "A diamond is a very ________ stone.",
+"options": [
+"soft",
+"weak",
+"hard",
+"fragile"
+],
+"answer": 2
+},
+{
+"q": "We had a ________ time at the theme park yesterday.",
+"options": [
+"boring",
+"wonderful",
+"dull",
+"terrible"
+],
+"answer": 1
+},
+{
+"q": "The naughty boy was ________ for breaking the window.",
+"options": [
+"happy",
+"glad",
+"guilty",
+"proud"
+],
+"answer": 2
+},
+{
+"q": "Her bedroom is always neat and ________.",
+"options": [
+"messy",
+"untidy",
+"clean",
+"dirty"
+],
+"answer": 2
+},
+{
+"q": "The old man walked with a ________ step.",
+"options": [
+"fast",
+"quick",
+"slow",
+"rapid"
+],
+"answer": 2
+},
+{
+"q": "This new smartphone has a very ________ screen.",
+"options": [
+"small",
+"large",
+"narrow",
+"tiny"
+],
+"answer": 1
+},
+{
+"q": "The hungry stray cat looked very ________ and thin.",
+"options": [
+"fat",
+"weak",
+"strong",
+"healthy"
+],
+"answer": 1
+},
+{
+"q": "That is a ________ idea! Let's do it.",
+"options": [
+"bad",
+"foolish",
+"brilliant",
+"stupid"
+],
+"answer": 2
+},
+{
+"q": "The metal gate felt very ________ in the morning frost.",
+"options": [
+"hot",
+"warm",
+"cold",
+"boiling"
+],
+"answer": 2
+},
+{
+"q": "Please be ________ with the glass vase; it breaks easily.",
+"options": [
+"careless",
+"careful",
+"rough",
+"heavy"
+],
+"answer": 1
+},
+{
+"q": "My teacher was ________ with us for completing our homework early.",
+"options": [
+"angry",
+"pleased",
+"upset",
+"mad"
+],
+"answer": 1
+},
+{
+"q": "The fierce tiger has ________ teeth.",
+"options": [
+"blunt",
+"sharp",
+"flat",
+"dull"
+],
+"answer": 1
+},
+{
+"q": "It was a ________ night, and we could see millions of stars clearly.",
+"options": [
+"cloudy",
+"clear",
+"foggy",
+"stormy"
+],
+"answer": 1
+},
+{
+"q": "The green apples are quite ________; the red apples are much sweeter.",
+"options": [
+"sweet",
+"sour",
+"ripe",
+"juicy"
+],
+"answer": 1
+},
+{
+"q": "He wore a ________ shirt to the formal dinner event.",
+"options": [
+"dirty",
+"colorful",
+"neat",
+"messy"
+],
+"answer": 2
+},
+{
+"q": "The deep well contains ________ water that is safe to drink.",
+"options": [
+"shallow",
+"deep",
+"fresh",
+"stale"
+],
+"answer": 2
+}
+],
+"prepositions": [
+{
+"q": "The cat is sleeping ________ the table.",
+"options": [
+"under",
+"in",
+"above",
+"between"
+],
+"answer": 0
+},
+{
+"q": "We go to school ________ 7.00 a.m.",
+"options": [
+"on",
+"at",
+"in",
+"by"
+],
+"answer": 1
+},
+{
+"q": "Put the apples ________ the basket.",
+"options": [
+"inside",
+"on",
+"over",
+"between"
+],
+"answer": 0
+},
+{
+"q": "The sun shines ________ our heads at noon.",
+"options": [
+"under",
+"above",
+"in",
+"behind"
+],
+"answer": 1
+},
+{
+"q": "My birthday is ________ July.",
+"options": [
+"at",
+"on",
+"in",
+"to"
+],
+"answer": 2
+},
+{
+"q": "She hangs the clock ________ the wall.",
+"options": [
+"on",
+"in",
+"under",
+"at"
+],
+"answer": 0
+},
+{
+"q": "The boy is standing ________ his mother and father.",
+"options": [
+"among",
+"between",
+"under",
+"in"
+],
+"answer": 1
+},
+{
+"q": "They walk ________ the bridge to cross the river.",
+"options": [
+"across",
+"under",
+"into",
+"at"
+],
+"answer": 0
+},
+{
+"q": "The train arrived ________ Sunday morning.",
+"options": [
+"in",
+"at",
+"on",
+"from"
+],
+"answer": 2
+},
+{
+"q": "He hid ________ the door during hide and seek.",
+"options": [
+"behind",
+"on",
+"in",
+"over"
+],
+"answer": 0
+},
+{
+"q": "The airplane is flying high ________ the clouds.",
+"options": [
+"under",
+"above",
+"in",
+"between"
+],
+"answer": 1
+},
+{
+"q": "Ali parked his bicycle ________ the front of the house.",
+"options": [
+"in",
+"at",
+"on",
+"by"
+],
+"answer": 0
+},
+{
+"q": "The bookstore is located ________ the post office and the bank.",
+"options": [
+"among",
+"between",
+"next to",
+"behind"
+],
+"answer": 1
+},
+{
+"q": "She keeps her diary locked ________ her drawer.",
+"options": [
+"on",
+"under",
+"inside",
+"over"
+],
+"answer": 2
+},
+{
+"q": "We usually visit our grandparents ________ Hari Raya.",
+"options": [
+"in",
+"on",
+"at",
+"during"
+],
+"answer": 3
+},
+{
+"q": "The thief jumped ________ the fence to escape from the police.",
+"options": [
+"over",
+"under",
+"in",
+"through"
+],
+"answer": 0
+},
+{
+"q": "I left my keys ________ the kitchen counter.",
+"options": [
+"in",
+"on",
+"at",
+"under"
+],
+"answer": 1
+},
+{
+"q": "The fish swim deep ________ the water.",
+"options": [
+"on",
+"over",
+"under",
+"in"
+],
+"answer": 3
+},
+{
+"q": "Please sign your name ________ the dotted line at the bottom.",
+"options": [
+"on",
+"in",
+"at",
+"over"
+],
+"answer": 0
+},
+{
+"q": "The ball rolled ________ the sofa and got stuck.",
+"options": [
+"under",
+"above",
+"on",
+"between"
+],
+"answer": 0
+},
+{
+"q": "They arrived ________ Kuala Lumpur International Airport late last night.",
+"options": [
+"on",
+"in",
+"at",
+"to"
+],
+"answer": 2
+},
+{
+"q": "The cat jumped ________ the table to catch the mouse.",
+"options": [
+"onto",
+"into",
+"over",
+"under"
+],
+"answer": 0
+},
+{
+"q": "My father goes to work ________ car every morning.",
+"options": [
+"on",
+"in",
+"by",
+"with"
+],
+"answer": 2
+},
+{
+"q": "The teacher wrote the answers ________ the whiteboard.",
+"options": [
+"in",
+"on",
+"at",
+"over"
+],
+"answer": 1
+},
+{
+"q": "We have been living in this city ________ five years.",
+"options": [
+"since",
+"for",
+"during",
+"at"
+],
+"answer": 1
+},
+{
+"q": "The children are playing ________ the rain.",
+"options": [
+"in",
+"on",
+"at",
+"under"
+],
+"answer": 0
+},
+{
+"q": "He looked ________ the telescope to see the stars closely.",
+"options": [
+"by",
+"through",
+"with",
+"in"
+],
+"answer": 1
+},
+{
+"q": "The shop is situated just ________ the corner of the street.",
+"options": [
+"in",
+"on",
+"at",
+"by"
+],
+"answer": 2
+},
+{
+"q": "She has been working in this company ________ 2020.",
+"options": [
+"for",
+"since",
+"from",
+"until"
+],
+"answer": 1
+},
+{
+"q": "The old man walked slowly ________ the dark tunnel.",
+"options": [
+"across",
+"through",
+"over",
+"on"
+],
+"answer": 1
+},
+{
+"q": "Birds migrate to warmer places ________ winter.",
+"options": [
+"in",
+"on",
+"at",
+"by"
+],
+"answer": 0
+},
+{
+"q": "The cat is hiding ________ the curtains.",
+"options": [
+"behind",
+"under",
+"above",
+"on"
+],
+"answer": 0
+},
+{
+"q": "Please hand your assignments ________ the teacher before Friday.",
+"options": [
+"to",
+"at",
+"in",
+"on"
+],
+"answer": 0
+},
+{
+"q": "We walked ________ the beach and collected beautiful seashells.",
+"options": [
+"across",
+"along",
+"through",
+"over"
+],
+"answer": 1
+},
+{
+"q": "The picture hangs neatly ________ the fireplace.",
+"options": [
+"above",
+"under",
+"in",
+"between"
+],
+"answer": 0
+},
+{
+"q": "He poured the warm milk ________ the glass mug.",
+"options": [
+"in",
+"into",
+"on",
+"onto"
+],
+"answer": 1
+},
+{
+"q": "The temperature drops below zero ________ night.",
+"options": [
+"in",
+"on",
+"at",
+"by"
+],
+"answer": 2
+},
+{
+"q": "She sat quietly ________ her mother during the ceremony.",
+"options": [
+"beside",
+"over",
+"between",
+"under"
+],
+"answer": 0
+},
+{
+"q": "The swimmer dived gracefully ________ the swimming pool.",
+"options": [
+"in",
+"into",
+"onto",
+"on"
+],
+"answer": 1
+},
+{
+"q": "I am looking ________ my lost pen everywhere.",
+"options": [
+"at",
+"for",
+"after",
+"into"
+],
+"answer": 1
+},
+{
+"q": "The train passed safely ________ the long dark tunnel.",
+"options": [
+"across",
+"through",
+"over",
+"under"
+],
+"answer": 1
+},
+{
+"q": "We stayed at a cozy hotel ________ our vacation in Penang.",
+"options": [
+"in",
+"on",
+"at",
+"during"
+],
+"answer": 3
+},
+{
+"q": "The spider crawled slowly ________ the bedroom wall.",
+"options": [
+"across",
+"over",
+"on",
+"through"
+],
+"answer": 2
+},
+{
+"q": "My house is just ________ the street from the local school.",
+"options": [
+"across",
+"over",
+"through",
+"along"
+],
+"answer": 0
+},
+{
+"q": "The cat fell asleep ________ the warm blanket.",
+"options": [
+"under",
+"above",
+"between",
+"behind"
+],
+"answer": 0
+},
+{
+"q": "He prefers to study ________ the library because it is quiet.",
+"options": [
+"on",
+"at",
+"in",
+"by"
+],
+"answer": 2
+},
+{
+"q": "The airplane flew directly ________ our town.",
+"options": [
+"over",
+"under",
+"across",
+"through"
+],
+"answer": 0
+},
+{
+"q": "Please leave your muddy shoes ________ the front door.",
+"options": [
+"at",
+"in",
+"on",
+"over"
+],
+"answer": 0
+},
+{
+"q": "The secret message was written ________ invisible ink.",
+"options": [
+"by",
+"with",
+"in",
+"on"
+],
+"answer": 2
+},
+{
+"q": "She divided the chocolate cake equally ________ her three friends.",
+"options": [
+"between",
+"among",
+"in",
+"with"
+],
+"answer": 1
+}
+],
+"conjunctions": [
+{
+"q": "I like apples ________ oranges.",
+"options": [
+"and",
+"but",
+"or",
+"so"
+],
+"answer": 0
+},
+{
+"q": "He is rich ________ he is not happy.",
+"options": [
+"and",
+"but",
+"so",
+"or"
+],
+"answer": 1
+},
+{
+"q": "Do you want tea ________ coffee?",
+"options": [
+"and",
+"but",
+"or",
+"so"
+],
+"answer": 2
+},
+{
+"q": "She stayed home ________ she was feeling sick.",
+"options": [
+"because",
+"but",
+"or",
+"and"
+],
+"answer": 0
+},
+{
+"q": "It started to rain, ________ we took out our umbrellas.",
+"options": [
+"because",
+"so",
+"but",
+"or"
+],
+"answer": 1
+},
+{
+"q": "Abu is tall ________ his brother is short.",
+"options": [
+"and",
+"or",
+"but",
+"because"
+],
+"answer": 2
+},
+{
+"q": "You can play video games ________ you finish your homework.",
+"options": [
+"after",
+"but",
+"or",
+"so"
+],
+"answer": 0
+},
+{
+"q": "Wash your hands ________ you eat your meal.",
+"options": [
+"before",
+"but",
+"so",
+"or"
+],
+"answer": 0
+},
+{
+"q": "He ran fast, ________ he missed the bus.",
+"options": [
+"and",
+"but",
+"so",
+"because"
+],
+"answer": 1
+},
+{
+"q": "Is the answer true ________ false?",
+"options": [
+"and",
+"but",
+"or",
+"so"
+],
+"answer": 2
+},
+{
+"q": "We wanted to go to the beach, ________ it started raining heavily.",
+"options": [
+"so",
+"but",
+"and",
+"or"
+],
+"answer": 1
+},
+{
+"q": "She loves reading books ________ writing short stories.",
+"options": [
+"or",
+"but",
+"and",
+"so"
+],
+"answer": 2
+},
+{
+"q": "You must hurry up, ________ you will miss the train.",
+"options": [
+"or",
+"and",
+"but",
+"because"
+],
+"answer": 0
+},
+{
+"q": "He was very tired, ________ he went to sleep early.",
+"options": [
+"because",
+"so",
+"but",
+"or"
+],
+"answer": 1
+},
+{
+"q": "I will call you ________ I reach home safely.",
+"options": [
+"when",
+"but",
+"so",
+"or"
+],
+"answer": 0
+},
+{
+"q": "Ali could not attend the party ________ he was sick.",
+"options": [
+"so",
+"because",
+"but",
+"and"
+],
+"answer": 1
+},
+{
+"q": "Would you prefer an ice cream ________ a piece of cake?",
+"options": [
+"and",
+"but",
+"or",
+"so"
+],
+"answer": 2
+},
+{
+"q": "The test was difficult, ________ most students passed it.",
+"options": [
+"although",
+"because",
+"so",
+"and"
+],
+"answer": 0
+},
+{
+"q": "Keep quiet ________ the teacher is explaining the lesson.",
+"options": [
+"while",
+"but",
+"so",
+"or"
+],
+"answer": 0
+},
+{
+"q": "She practiced every day, ________ she won the singing competition.",
+"options": [
+"because",
+"so",
+"but",
+"or"
+],
+"answer": 1
+},
+{
+"q": "Father bought a new car ________ it was on sale.",
+"options": [
+"because",
+"but",
+"so",
+"and"
+],
+"answer": 0
+},
+{
+"q": "We can watch a movie ________ we finish our chores.",
+"options": [
+"after",
+"but",
+"so",
+"or"
+],
+"answer": 0
+},
+{
+"q": "He is small in size, ________ he is very strong.",
+"options": [
+"and",
+"or",
+"but",
+"because"
+],
+"answer": 2
+},
+{
+"q": "Take an umbrella with you ________ it rains later.",
+"options": [
+"in case",
+"so",
+"but",
+"and"
+],
+"answer": 0
+},
+{
+"q": "She brushed her teeth ________ she went to bed.",
+"options": [
+"before",
+"after",
+"while",
+"so"
+],
+"answer": 0
+},
+{
+"q": "Neither John ________ his brother came to the meeting.",
+"options": [
+"or",
+"nor",
+"and",
+"but"
+],
+"answer": 1
+},
+{
+"q": "The weather was cold ________ windy yesterday.",
+"options": [
+"and",
+"but",
+"or",
+"so"
+],
+"answer": 0
+},
+{
+"q": "I didn't buy the shoes ________ they were too expensive.",
+"options": [
+"because",
+"so",
+"but",
+"and"
+],
+"answer": 0
+},
+{
+"q": "You can have either the red shirt ________ the blue one.",
+"options": [
+"and",
+"nor",
+"or",
+"but"
+],
+"answer": 2
+},
+{
+"q": "He studied hard for the exam, ________ he got an A.",
+"options": [
+"because",
+"so",
+"but",
+"or"
+],
+"answer": 1
+},
+{
+"q": "Mother cooked dinner ________ we set the dining table.",
+"options": [
+"while",
+"because",
+"but",
+"so"
+],
+"answer": 0
+},
+{
+"q": "She smiled ________ she was feeling sad inside.",
+"options": [
+"although",
+"because",
+"so",
+"and"
+],
+"answer": 0
+},
+{
+"q": "Turn off the lights ________ you leave the room.",
+"options": [
+"before",
+"after",
+"so",
+"because"
+],
+"answer": 0
+},
+{
+"q": "The boy fell off his bicycle, ________ he did not cry.",
+"options": [
+"and",
+"but",
+"so",
+"or"
+],
+"answer": 1
+},
+{
+"q": "We stayed indoors ________ the heavy thunderstorm.",
+"options": [
+"because of",
+"because",
+"so",
+"but"
+],
+"answer": 0
+},
+{
+"q": "Both Ali ________ Ahmad are talented football players.",
+"options": [
+"and",
+"or",
+"nor",
+"but"
+],
+"answer": 0
+},
+{
+"q": "He missed the school bus ________ he woke up late.",
+"options": [
+"so",
+"because",
+"but",
+"and"
+],
+"answer": 1
+},
+{
+"q": "I waited for my friend ________ he arrived.",
+"options": [
+"until",
+"because",
+"so",
+"but"
+],
+"answer": 0
+},
+{
+"q": "The water was freezing, ________ we still went swimming.",
+"options": [
+"so",
+"yet",
+"because",
+"or"
+],
+"answer": 1
+},
+{
+"q": "Please check your answers ________ you submit the test paper.",
+"options": [
+"before",
+"after",
+"while",
+"so"
+],
+"answer": 0
+},
+{
+"q": "She sings ________ she plays the piano wonderfully.",
+"options": [
+"and",
+"but",
+"or",
+"so"
+],
+"answer": 0
+},
+{
+"q": "The little girl was crying ________ she lost her favorite toy.",
+"options": [
+"because",
+"so",
+"but",
+"and"
+],
+"answer": 0
+},
+{
+"q": "We must hurry, ________ we will be late for school.",
+"options": [
+"or",
+"and",
+"but",
+"because"
+],
+"answer": 0
+},
+{
+"q": "He wore a thick jacket ________ it was snowing outside.",
+"options": [
+"because",
+"so",
+"but",
+"or"
+],
+"answer": 0
+},
+{
+"q": "Finish your homework ________ you can play later.",
+"options": [
+"so",
+"and",
+"but",
+"or"
+],
+"answer": 0
+},
+{
+"q": "The old man walked slowly ________ steadily.",
+"options": [
+"but",
+"and",
+"or",
+"so"
+],
+"answer": 1
+},
+{
+"q": "I like him ________ he is always kind and helpful.",
+"options": [
+"because",
+"so",
+"but",
+"or"
+],
+"answer": 0
+},
+{
+"q": "She washed the dishes ________ her brother dried them.",
+"options": [
+"while",
+"because",
+"so",
+"but"
+],
+"answer": 0
+},
+{
+"q": "The test was long, ________ it was quite easy.",
+"options": [
+"and",
+"but",
+"or",
+"so"
+],
+"answer": 1
+},
+{
+"q": "He dropped the glass cup, ________ it broke into pieces.",
+"options": [
+"because",
+"so",
+"but",
+"or"
+],
+"answer": 1
+}
+],
+"articles": [
+{
+"q": "She wants to eat ________ apple.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 1
+},
+{
+"q": "I saw ________ cat in our backyard.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+},
+{
+"q": "________ sun rises in the east.",
+"options": [
+"A",
+"An",
+"The",
+"-"
+],
+"answer": 2
+},
+{
+"q": "He bought ________ umbrella yesterday.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 1
+},
+{
+"q": "My brother is ________ honest boy.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 1
+},
+{
+"q": "Please give me ________ book on the desk.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "There is ________ elephant at the zoo.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 1
+},
+{
+"q": "Ali has ________ pet dog.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+},
+{
+"q": "She is ________ best student in class.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "He waits for ________ hour.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 1
+},
+{
+"q": "We went to ________ French restaurant last night.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+},
+{
+"q": "Paris is ________ capital of France.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "She loves reading ________ books in her free time.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 3
+},
+{
+"q": "Can you close ________ door, please?",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "My father is ________ engineer.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 1
+},
+{
+"q": "Mount Everest is ________ highest mountain in the world.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "They live in ________ old house near the river.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 1
+},
+{
+"q": "I need to buy ________ new laptop for university.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+},
+{
+"q": "He is playing ________ piano in the living room.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "________ water boils at 100 degrees Celsius.",
+"options": [
+"A",
+"An",
+"The",
+"-"
+],
+"answer": 3
+},
+{
+"q": "Do you have ________ umbrella I can borrow?",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 1
+},
+{
+"q": "She wants to become ________ doctor when she grows up.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+},
+{
+"q": "I found ________ useful website for our project.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+},
+{
+"q": "He speaks ________ English fluently.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 3
+},
+{
+"q": "The Pacific Ocean is ________ largest ocean on Earth.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "They usually eat ________ dinner at 8 PM.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 3
+},
+{
+"q": "She ate ________ orange for breakfast this morning.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 1
+},
+{
+"q": "Look at ________ moon tonight! It looks so bright.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "My mother gave me ________ piece of advice.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+},
+{
+"q": "We visited ________ Louvre Museum when we were in Paris.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "He is ________ university student.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+},
+{
+"q": "________ cats are independent animals.",
+"options": [
+"A",
+"An",
+"The",
+"-"
+],
+"answer": 3
+},
+{
+"q": "I saw ________ eagle flying high in the sky.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 1
+},
+{
+"q": "Could you pass me ________ salt, please?",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "She has ________ headache today.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+},
+{
+"q": "They arrived in London on ________ Monday.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 3
+},
+{
+"q": "This is ________ best movie I have ever watched.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "He ate ________ sandwich for lunch.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+},
+{
+"q": "Honesty is ________ best policy.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "Do you like playing ________ football?",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 3
+},
+{
+"q": "I need ________ information about the flight schedule.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 3
+},
+{
+"q": "She wore ________ beautiful dress to the party.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+},
+{
+"q": "Madrid is ________ capital of Spain.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "He works as ________ artist in the city center.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 1
+},
+{
+"q": "We had ________ wonderful time on our vacation.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+},
+{
+"q": "________ Nile is the longest river in Africa.",
+"options": [
+"A",
+"An",
+"The",
+"-"
+],
+"answer": 2
+},
+{
+"q": "She bought ________ pair of shoes yesterday.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+},
+{
+"q": "My sister loves listening to ________ music.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 3
+},
+{
+"q": "He is ________ tallest boy in our class.",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 2
+},
+{
+"q": "There is ________ fly in my soup!",
+"options": [
+"a",
+"an",
+"the",
+"-"
+],
+"answer": 0
+}
+],
+"presentTense": [
+{
+"q": "Cats ________ milk.",
+"options": [
+"drink",
+"drinks",
+"drinking",
+"drank"
+],
+"answer": 0
+},
+{
+"q": "He ________ to school every day.",
+"options": [
+"cycle",
+"cycles",
+"cycling",
+"cycled"
+],
+"answer": 1
+},
+{
+"q": "I ________ English grammar.",
+"options": [
+"love",
+"loves",
+"loving",
+"loved"
+],
+"answer": 0
+},
+{
+"q": "My mother ________ delicious food.",
+"options": [
+"cook",
+"cooks",
+"cooking",
+"cooked"
+],
+"answer": 1
+},
+{
+"q": "Birds ________ in the sky.",
+"options": [
+"fly",
+"flies",
+"flying",
+"flew"
+],
+"answer": 0
+},
+{
+"q": "The sun ________ in the east.",
+"options": [
+"set",
+"sets",
+"setting",
+"rises"
+],
+"answer": 3
+},
+{
+"q": "We ________ football every evening.",
+"options": [
+"play",
+"plays",
+"playing",
+"played"
+],
+"answer": 0
+},
+{
+"q": "She ________ her teeth twice a day.",
+"options": [
+"brush",
+"brushes",
+"brushed",
+"brushing"
+],
+"answer": 1
+},
+{
+"q": "They ________ hard for their exams.",
+"options": [
+"study",
+"studies",
+"studying",
+"studied"
+],
+"answer": 0
+},
+{
+"q": "A dog ________ a tail.",
+"options": [
+"have",
+"has",
+"having",
+"had"
+],
+"answer": 1
+},
+{
+"q": "Water ________ at 100 degrees Celsius.",
+"options": [
+"boil",
+"boils",
+"boiling",
+"boiled"
+],
+"answer": 1
+},
+{
+"q": "They ________ in a big house near the city.",
+"options": [
+"lives",
+"living",
+"live",
+"lived"
+],
+"answer": 2
+},
+{
+"q": "She always ________ breakfast before going to work.",
+"options": [
+"eat",
+"eating",
+"eats",
+"ate"
+],
+"answer": 2
+},
+{
+"q": "Children ________ playing video games.",
+"options": [
+"likes",
+"like",
+"liking",
+"liked"
+],
+"answer": 1
+},
+{
+"q": "My father ________ a blue car.",
+"options": [
+"drive",
+"driving",
+"drives",
+"drove"
+],
+"answer": 2
+},
+{
+"q": "He ________ how to play the guitar very well.",
+"options": [
+"knowing",
+"knew",
+"know",
+"knows"
+],
+"answer": 3
+},
+{
+"q": "We ________ our grandparents every weekend.",
+"options": [
+"visit",
+"visits",
+"visiting",
+"visited"
+],
+"answer": 0
+},
+{
+"q": "The Earth ________ around the sun.",
+"options": [
+"revolve",
+"revolving",
+"revolves",
+"revolved"
+],
+"answer": 2
+},
+{
+"q": "Ali and Ahmad ________ good friends.",
+"options": [
+"is",
+"am",
+"are",
+"be"
+],
+"answer": 2
+},
+{
+"q": "An honest person never ________.",
+"options": [
+"lie",
+"lies",
+"lying",
+"lied"
+],
+"answer": 1
+},
+{
+"q": "She ________ French and Spanish fluently.",
+"options": [
+"speak",
+"speaking",
+"speaks",
+"spoke"
+],
+"answer": 2
+},
+{
+"q": "Good students ________ to their teachers carefully.",
+"options": [
+"listen",
+"listens",
+"listening",
+"listened"
+],
+"answer": 0
+},
+{
+"q": "My sister ________ a book before going to sleep.",
+"options": [
+"read",
+"reading",
+"reads",
+"readed"
+],
+"answer": 2
+},
+{
+"q": "Babies ________ when they are hungry.",
+"options": [
+"cries",
+"crying",
+"cry",
+"cried"
+],
+"answer": 2
+},
+{
+"q": "He ________ to music while working.",
+"options": [
+"listen",
+"listening",
+"listens",
+"listened"
+],
+"answer": 2
+},
+{
+"q": "Farmers ________ crops in the fields.",
+"options": [
+"grow",
+"grows",
+"growing",
+"grew"
+],
+"answer": 0
+},
+{
+"q": "The train ________ at 8:00 AM every morning.",
+"options": [
+"leave",
+"leaving",
+"leaves",
+"left"
+],
+"answer": 2
+},
+{
+"q": "I ________ what you mean.",
+"options": [
+"understand",
+"understands",
+"understanding",
+"understood"
+],
+"answer": 0
+},
+{
+"q": "Fire ________ hot.",
+"options": [
+"are",
+"is",
+"am",
+"be"
+],
+"answer": 1
+},
+{
+"q": "Flowers ________ in spring.",
+"options": [
+"bloom",
+"blooms",
+"blooming",
+"bloomed"
+],
+"answer": 0
+},
+{
+"q": "She ________ her room every Saturday.",
+"options": [
+"clean",
+"cleaning",
+"cleans",
+"cleaned"
+],
+"answer": 2
+},
+{
+"q": "Dogs ________ when they see strangers.",
+"options": [
+"bark",
+"barks",
+"barking",
+"barked"
+],
+"answer": 0
+},
+{
+"q": "He ________ very hard for his family.",
+"options": [
+"work",
+"working",
+"works",
+"worked"
+],
+"answer": 2
+},
+{
+"q": "We ________ breakfast at 7 AM daily.",
+"options": [
+"have",
+"has",
+"having",
+"had"
+],
+"answer": 0
+},
+{
+"q": "The sun ________ us warmth and light.",
+"options": [
+"give",
+"giving",
+"gives",
+"gave"
+],
+"answer": 2
+},
+{
+"q": "Birds ________ nests in tall trees.",
+"options": [
+"build",
+"builds",
+"building",
+"built"
+],
+"answer": 0
+},
+{
+"q": "She ________ coffee every morning.",
+"options": [
+"drink",
+"drinking",
+"drinks",
+"drank"
+],
+"answer": 2
+},
+{
+"q": "I ________ my homework after dinner.",
+"options": [
+"do",
+"does",
+"doing",
+"did"
+],
+"answer": 0
+},
+{
+"q": "He ________ tired after a long day at work.",
+"options": [
+"feel",
+"feeling",
+"feels",
+"felt"
+],
+"answer": 2
+},
+{
+"q": "Cats ________ well in the dark.",
+"options": [
+"see",
+"sees",
+"seeing",
+"saw"
+],
+"answer": 0
+},
+{
+"q": "The library ________ at 9 PM on weekdays.",
+"options": [
+"close",
+"closing",
+"closes",
+"closed"
+],
+"answer": 2
+},
+{
+"q": "You ________ very smart.",
+"options": [
+"is",
+"am",
+"are",
+"be"
+],
+"answer": 2
+},
+{
+"q": "She ________ her mother in the kitchen.",
+"options": [
+"help",
+"helping",
+"helps",
+"helped"
+],
+"answer": 2
+},
+{
+"q": "They ________ television in the evening.",
+"options": [
+"watch",
+"watches",
+"watching",
+"watched"
+],
+"answer": 0
+},
+{
+"q": "A chef ________ food in a restaurant.",
+"options": [
+"cook",
+"cooking",
+"cooks",
+"cooked"
+],
+"answer": 2
+},
+{
+"q": "Stars ________ brightly at night.",
+"options": [
+"shine",
+"shines",
+"shining",
+"shone"
+],
+"answer": 0
+},
+{
+"q": "He ________ a shower every morning.",
+"options": [
+"take",
+"taking",
+"takes",
+"took"
+],
+"answer": 2
+},
+{
+"q": "We ________ in Malaysia.",
+"options": [
+"live",
+"lives",
+"living",
+"lived"
+],
+"answer": 0
+},
+{
+"q": "The shop ________ fresh bread daily.",
+"options": [
+"sell",
+"selling",
+"sells",
+"sold"
+],
+"answer": 2
+},
+{
+"q": "She always ________ the truth.",
+"options": [
+"tell",
+"telling",
+"tells",
+"told"
+],
+"answer": 2
+}
+],
+"pastTense": [
+{
+"q": "Yesterday, I ________ to the library.",
+"options": [
+"go",
+"goes",
+"went",
+"going"
+],
+"answer": 2
+},
+{
+"q": "She ________ a letter last night.",
+"options": [
+"write",
+"writes",
+"wrote",
+"writing"
+],
+"answer": 2
+},
+{
+"q": "They ________ football last weekend.",
+"options": [
+"play",
+"plays",
+"played",
+"playing"
+],
+"answer": 2
+},
+{
+"q": "My father ________ a new car last month.",
+"options": [
+"buy",
+"buys",
+"bought",
+"buying"
+],
+"answer": 2
+},
+{
+"q": "The baby ________ all night long.",
+"options": [
+"cry",
+"cries",
+"cried",
+"crying"
+],
+"answer": 2
+},
+{
+"q": "We ________ a movie yesterday.",
+"options": [
+"watch",
+"watches",
+"watched",
+"watching"
+],
+"answer": 2
+},
+{
+"q": "He ________ an apple just now.",
+"options": [
+"eat",
+"eats",
+"ate",
+"eating"
+],
+"answer": 2
+},
+{
+"q": "It ________ heavily last evening.",
+"options": [
+"rain",
+"rains",
+"rained",
+"raining"
+],
+"answer": 2
+},
+{
+"q": "Ali ________ his homework an hour ago.",
+"options": [
+"finish",
+"finishes",
+"finished",
+"finishing"
+],
+"answer": 2
+},
+{
+"q": "The bird ________ away quickly.",
+"options": [
+"fly",
+"flies",
+"flew",
+"flying"
+],
+"answer": 2
+},
+{
+"q": "She ________ her keys on the table five minutes ago.",
+"options": [
+"leave",
+"leaves",
+"left",
+"leaving"
+],
+"answer": 2
+},
+{
+"q": "They ________ to Japan for their holiday last year.",
+"options": [
+"travel",
+"travels",
+"traveled",
+"travelling"
+],
+"answer": 2
+},
+{
+"q": "I ________ a strange noise outside my room last night.",
+"options": [
+"hear",
+"hears",
+"heard",
+"hearing"
+],
+"answer": 2
+},
+{
+"q": "He ________ his bike to school this morning.",
+"options": [
+"rode",
+"ride",
+"rides",
+"riding"
+],
+"answer": 0
+},
+{
+"q": "The teacher ________ a difficult question on the board.",
+"options": [
+"write",
+"wrote",
+"written",
+"writing"
+],
+"answer": 1
+},
+{
+"q": "We ________ dinner at an Italian restaurant yesterday.",
+"options": [
+"eat",
+"ate",
+"eaten",
+"eating"
+],
+"answer": 1
+},
+{
+"q": "She ________ her hand to answer the question.",
+"options": [
+"raise",
+"raises",
+"raised",
+"raising"
+],
+"answer": 2
+},
+{
+"q": "My mother ________ a delicious cake for my birthday.",
+"options": [
+"bake",
+"baked",
+"bakes",
+"baking"
+],
+"answer": 1
+},
+{
+"q": "The thief ________ through the open window.",
+"options": [
+"escape",
+"escapes",
+"escaped",
+"escaping"
+],
+"answer": 2
+},
+{
+"q": "I ________ my best friend at the shopping mall last Sunday.",
+"options": [
+"meet",
+"met",
+"meets",
+"meeting"
+],
+"answer": 1
+},
+{
+"q": "He ________ a glass of water because he was thirsty.",
+"options": [
+"drink",
+"drank",
+"drunk",
+"drinking"
+],
+"answer": 1
+},
+{
+"q": "The sun ________ brightly yesterday.",
+"options": [
+"shine",
+"shines",
+"shone",
+"shining"
+],
+"answer": 2
+},
+{
+"q": "They ________ the house before the guests arrived.",
+"options": [
+"clean",
+"cleaned",
+"cleans",
+"cleaning"
+],
+"answer": 1
+},
+{
+"q": "She ________ her grandmother on the phone last night.",
+"options": [
+"call",
+"called",
+"calls",
+"calling"
+],
+"answer": 1
+},
+{
+"q": "The cat ________ up the tree to catch a bird.",
+"options": [
+"climb",
+"climbs",
+"climbed",
+"climbing"
+],
+"answer": 2
+},
+{
+"q": "I ________ a ghost story before going to sleep.",
+"options": [
+"read",
+"reads",
+"reading",
+"readed"
+],
+"answer": 0
+},
+{
+"q": "He ________ his wallet in the park yesterday.",
+"options": [
+"lose",
+"lost",
+"loses",
+"losing"
+],
+"answer": 1
+},
+{
+"q": "We ________ the test results last Monday.",
+"options": [
+"receive",
+"received",
+"receives",
+"receiving"
+],
+"answer": 1
+},
+{
+"q": "She ________ a beautiful song at the talent show.",
+"options": [
+"sing",
+"sang",
+"sung",
+"singing"
+],
+"answer": 1
+},
+{
+"q": "The baby ________ asleep within minutes.",
+"options": [
+"fall",
+"fell",
+"fallen",
+"falling"
+],
+"answer": 1
+},
+{
+"q": "They ________ a new computer last week.",
+"options": [
+"buy",
+"bought",
+"buys",
+"buying"
+],
+"answer": 1
+},
+{
+"q": "I ________ my umbrella at home, so I got wet.",
+"options": [
+"forget",
+"forgot",
+"forgotten",
+"forgetting"
+],
+"answer": 1
+},
+{
+"q": "He ________ very tired after running a marathon.",
+"options": [
+"was",
+"were",
+"is",
+"are"
+],
+"answer": 0
+},
+{
+"q": "The students ________ quietly during the examination.",
+"options": [
+"sit",
+"sat",
+"sitting",
+"sits"
+],
+"answer": 1
+},
+{
+"q": "She ________ her hair short last month.",
+"options": [
+"cut",
+"cuts",
+"cutting",
+"cuted"
+],
+"answer": 0
+},
+{
+"q": "We ________ a lot of interesting places during our trip.",
+"options": [
+"see",
+"saw",
+"seen",
+"seeing"
+],
+"answer": 1
+},
+{
+"q": "The wind ________ strongly last night.",
+"options": [
+"blow",
+"blew",
+"blown",
+"blowing"
+],
+"answer": 1
+},
+{
+"q": "He ________ to the radio while driving.",
+"options": [
+"listen",
+"listened",
+"listens",
+"listening"
+],
+"answer": 1
+},
+{
+"q": "They ________ soccer in the rain yesterday.",
+"options": [
+"play",
+"played",
+"plays",
+"playing"
+],
+"answer": 1
+},
+{
+"q": "I ________ a picture of the sunset.",
+"options": [
+"take",
+"took",
+"taken",
+"taking"
+],
+"answer": 1
+},
+{
+"q": "She ________ her room before going out.",
+"options": [
+"tidy",
+"tidied",
+"tidies",
+"tidying"
+],
+"answer": 1
+},
+{
+"q": "The phone ________ while I was having a shower.",
+"options": [
+"ring",
+"rang",
+"rung",
+"ringing"
+],
+"answer": 1
+},
+{
+"q": "We ________ a great time at the party.",
+"options": [
+"have",
+"had",
+"has",
+"having"
+],
+"answer": 1
+},
+{
+"q": "He ________ his name at the bottom of the form.",
+"options": [
+"sign",
+"signed",
+"signs",
+"signing"
+],
+"answer": 1
+},
+{
+"q": "The dog ________ loudly at the postman.",
+"options": [
+"bark",
+"barked",
+"barks",
+"barking"
+],
+"answer": 1
+},
+{
+"q": "She ________ the door because it was noisy outside.",
+"options": [
+"shut",
+"shuts",
+"shutting",
+"shuted"
+],
+"answer": 0
+},
+{
+"q": "I ________ my keys in my pocket all day.",
+"options": [
+"keep",
+"kept",
+"keeps",
+"keeping"
+],
+"answer": 1
+},
+{
+"q": "They ________ up early in the morning.",
+"options": [
+"wake",
+"woke",
+"woken",
+"waking"
+],
+"answer": 1
+},
+{
+"q": "He ________ the window to let some fresh air in.",
+"options": [
+"open",
+"opened",
+"opens",
+"opening"
+],
+"answer": 1
+},
+{
+"q": "We ________ English grammar last semester.",
+"options": [
+"learn",
+"learned",
+"learns",
+"learning"
+],
+"answer": 1
+}
+],
+"singularPlural": [
+{
+"q": "Plural form of 'child' is ________.",
+"options": [
+"childs",
+"children",
+"childes",
+"child"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'box' is ________.",
+"options": [
+"boxs",
+"boxes",
+"boxen",
+"box"
+],
+"answer": 1
+},
+{
+"q": "Singular form of 'teeth' is ________.",
+"options": [
+"tooth",
+"teeths",
+"toot",
+"teeth"
+],
+"answer": 0
+},
+{
+"q": "Plural form of 'baby' is ________.",
+"options": [
+"babys",
+"babies",
+"baby",
+"babes"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'fish' is usually ________.",
+"options": [
+"fishes",
+"fish",
+"fishs",
+"fishen"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'man' is ________.",
+"options": [
+"mans",
+"men",
+"menn",
+"man"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'tomato' is ________.",
+"options": [
+"tomatos",
+"tomatoes",
+"tomato",
+"tomatoe"
+],
+"answer": 1
+},
+{
+"q": "Singular form of 'mice' is ________.",
+"options": [
+"mouse",
+"mices",
+"mous",
+"mice"
+],
+"answer": 0
+},
+{
+"q": "Plural form of 'bus' is ________.",
+"options": [
+"buss",
+"buses",
+"busies",
+"busi"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'foot' is ________.",
+"options": [
+"foots",
+"feets",
+"feet",
+"foot"
+],
+"answer": 2
+},
+{
+"q": "Plural form of 'city' is ________.",
+"options": [
+"cities",
+"citys",
+"cites",
+"city"
+],
+"answer": 0
+},
+{
+"q": "Singular form of 'geese' is ________.",
+"options": [
+"goose",
+"geese",
+"gouse",
+"gees"
+],
+"answer": 0
+},
+{
+"q": "Plural form of 'leaf' is ________.",
+"options": [
+"leafs",
+"leaves",
+"leafes",
+"leave"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'person' is ________.",
+"options": [
+"persons",
+"people",
+"peoples",
+"person"
+],
+"answer": 1
+},
+{
+"q": "Singular form of 'women' is ________.",
+"options": [
+"womans",
+"woman",
+"womens",
+"womyn"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'knife' is ________.",
+"options": [
+"knifes",
+"knives",
+"knifees",
+"knife"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'potato' is ________.",
+"options": [
+"potatos",
+"potatoes",
+"potatoe",
+"potati"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'sheep' is ________.",
+"options": [
+"sheeps",
+"sheep",
+"sheepen",
+"sheepes"
+],
+"answer": 1
+},
+{
+"q": "Singular form of 'oxen' is ________.",
+"options": [
+"ox",
+"oxes",
+"oxen",
+"oxs"
+],
+"answer": 0
+},
+{
+"q": "Plural form of 'mouse' is ________.",
+"options": [
+"mouses",
+"mice",
+"mices",
+"mouse"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'country' is ________.",
+"options": [
+"countrys",
+"countries",
+"countrie",
+"countris"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'story' is ________.",
+"options": [
+"stories",
+"storys",
+"storeis",
+"store"
+],
+"answer": 0
+},
+{
+"q": "Plural form of 'hero' is ________.",
+"options": [
+"heros",
+"heroes",
+"heroies",
+"hero"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'party' is ________.",
+"options": [
+"partys",
+"parties",
+"partes",
+"parti"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'wolf' is ________.",
+"options": [
+"wolfs",
+"wolves",
+"wolfes",
+"wolvs"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'half' is ________.",
+"options": [
+"halfs",
+"halves",
+"halve",
+"halfes"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'family' is ________.",
+"options": [
+"familys",
+"families",
+"familie",
+"famil"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'cherry' is ________.",
+"options": [
+"cherrys",
+"cherries",
+"cherryes",
+"cherri"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'watch' is ________.",
+"options": [
+"watchs",
+"watches",
+"watchies",
+"watch"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'brush' is ________.",
+"options": [
+"brushs",
+"brushes",
+"brushies",
+"brush"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'dish' is ________.",
+"options": [
+"dishs",
+"dishes",
+"dishies",
+"dish"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'mango' is ________.",
+"options": [
+"mangos",
+"mangoes",
+"mango",
+"mangoe"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'church' is ________.",
+"options": [
+"churchs",
+"churches",
+"churchies",
+"church"
+],
+"answer": 1
+},
+{
+"q": "Singular form of 'feet' is ________.",
+"options": [
+"foot",
+"feets",
+"fot",
+"foots"
+],
+"answer": 0
+},
+{
+"q": "Plural form of 'glass' is ________.",
+"options": [
+"glasss",
+"glasses",
+"glassies",
+"glass"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'thief' is ________.",
+"options": [
+"thiefs",
+"thieves",
+"thiefes",
+"thivs"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'lady' is ________.",
+"options": [
+"ladys",
+"ladies",
+"ladyes",
+"ladeis"
+],
+"answer": 1
+},
+{
+"q": "Singular form of 'teeth' is ________.",
+"options": [
+"tooth",
+"teeth",
+"toot",
+"teet"
+],
+"answer": 0
+},
+{
+"q": "Plural form of 'monkey' is ________.",
+"options": [
+"monkies",
+"monkeys",
+"monkei",
+"monkees"
+],
+"answer": 1
+},
+{
+"q": "Plural form of 'key' is ________.",
+"options": [
+"keys",
+"kies",
+"keye",
+"keies"
+],
+"answer": 0
+},
+{
+"q": "Plural form of 'day' is ________.",
+"options": [
+"days",
+"daies",
+"dayes",
+"dais"
+],
+"answer": 0
+},
+{
+"q": "Plural form of 'boy' is ________.",
+"options": [
+"boys",
+"boies",
+"boyes",
+"boisi"
+],
+"answer": 0
+},
+{
+"q": "Plural form of 'zoo' is ________.",
+"options": [
+"zoos",
+"zooes",
+"zoi",
+"zous"
+],
+"answer": 0
+},
+{
+"q": "Plural form of 'radio' is ________.",
+"options": [
+"radios",
+"radioes",
+"radis",
+"radii"
+],
+"answer": 0
+},
+{
+"q": "Plural form of 'piano' is ________.",
+"options": [
+"pianos",
+"pianoes",
+"pianis",
+"pianii"
+],
+"answer": 0
+},
+{
+"q": "Singular form of 'men' is ________.",
+"options": [
+"man",
+"mens",
+"mann",
+"min"
+],
+"answer": 0
+},
+{
+"q": "Plural form of 'deer' is ________.",
+"options": [
+"deers",
+"deer",
+"deeren",
+"deeres"
+],
+"answer": 1
+}
+],
+"demonstratives": [
+{
+"q": "________ is my apple here in my hand.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 0
+},
+{
+"q": "Look at ________ stars high up in the sky.",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 3
+},
+{
+"q": "________ books on this desk belong to me.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 2
+},
+{
+"q": "Is ________ bird far away an eagle?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 1
+},
+{
+"q": "________ are my new shoes.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 2
+},
+{
+"q": "Can you see ________ airplanes flying far away?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 3
+},
+{
+"q": "________ is a wonderful day.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 0
+},
+{
+"q": "Who left ________ dirty dishes over there?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 3
+},
+{
+"q": "Take ________ pencil and write your name.",
+"options": [
+"this",
+"these",
+"those",
+"they"
+],
+"answer": 0
+},
+{
+"q": "________ mountains in the distance are huge.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 3
+},
+{
+"q": "________ cat beside me is very friendly.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 0
+},
+{
+"q": "Who owns ________ car parked across the street?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 1
+},
+{
+"q": "________ flowers in my garden smell lovely.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 2
+},
+{
+"q": "Can you hand me ________ pen right here?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 0
+},
+{
+"q": "________ clouds over there look dark.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 3
+},
+{
+"q": "I love ________ cookies that I am eating.",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 2
+},
+{
+"q": "Do you remember ________ trip we took last year?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 1
+},
+{
+"q": "________ shoes that you are wearing look nice.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 3
+},
+{
+"q": "Is ________ your jacket hanging on the hook?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 1
+},
+{
+"q": "________ students in the front row are paying attention.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 2
+},
+{
+"q": "Put ________ boxes over there in the corner.",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 3
+},
+{
+"q": "________ is my favorite song.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 0
+},
+{
+"q": "Listen to ________ instructions carefully.",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 2
+},
+{
+"q": "________ house on the hill is very old.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 1
+},
+{
+"q": "Hold ________ end of the rope for me.",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 0
+},
+{
+"q": "________ are the best moments of my life.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 2
+},
+{
+"q": "Do you see ________ bird in that tree?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 1
+},
+{
+"q": "________ questions on this page are difficult.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 2
+},
+{
+"q": "Who wrote ________ amazing book I am reading?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 0
+},
+{
+"q": "________ are my keys here in my pocket.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 2
+},
+{
+"q": "Could you pass me ________ papers on your desk?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 2
+},
+{
+"q": "________ was a terrible mistake we made yesterday.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 1
+},
+{
+"q": "Are ________ your books across the room?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 3
+},
+{
+"q": "________ coffee in my mug is still hot.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 0
+},
+{
+"q": "Look at ________ puppies playing in the yard.",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 3
+},
+{
+"q": "________ cake here tastes delicious.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 0
+},
+{
+"q": "I will never forget ________ day we first met.",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 1
+},
+{
+"q": "________ are my friends standing next to me.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 2
+},
+{
+"q": "Take ________ apples and wash them.",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 2
+},
+{
+"q": "________ man standing over there is a famous actor.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 1
+},
+{
+"q": "________ tests we took last week were difficult.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 3
+},
+{
+"q": "Is ________ your phone on the table?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 0
+},
+{
+"q": "________ are my favorite shoes.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 2
+},
+{
+"q": "Did you hear ________ loud noise outside?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 1
+},
+{
+"q": "________ trees near our house give us shade.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 2
+},
+{
+"q": "Who put ________ dirty cups over there?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 3
+},
+{
+"q": "________ soup I am tasting needs more salt.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 0
+},
+{
+"q": "Look at ________ painting on the far wall.",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 1
+},
+{
+"q": "________ tasks for today are quite simple.",
+"options": [
+"This",
+"That",
+"These",
+"Those"
+],
+"answer": 2
+},
+{
+"q": "Can you explain ________ rule to me again?",
+"options": [
+"this",
+"that",
+"these",
+"those"
+],
+"answer": 0
+}
+]
+},
+"spelling": [
+{
+"word": "CAT",
+"img": "images/grammarhub/spelling/cat.webp"
+},
+{
+"word": "DOG",
+"img": "images/grammarhub/spelling/dog.webp"
+},
+{
+"word": "BOOK",
+"img": "images/grammarhub/spelling/book.webp"
+},
+{
+"word": "APPLE",
+"img": "images/grammarhub/spelling/apple.webp"
+},
+{
+"word": "FISH",
+"img": "images/grammarhub/spelling/fish.webp"
+},
+{
+"word": "TREE",
+"img": "images/grammarhub/spelling/tree.webp"
+},
+{
+"word": "STAR",
+"img": "images/grammarhub/spelling/star.webp"
+},
+{
+"word": "BALL",
+"img": "images/grammarhub/spelling/ball.webp"
+},
+{
+"word": "DUCK",
+"img": "images/grammarhub/spelling/duck.webp"
+},
+{
+"word": "MILK",
+"img": "images/grammarhub/spelling/milk.webp"
+},
+{
+"word": "BIRD",
+"img": "images/grammarhub/spelling/bird.webp"
+},
+{
+"word": "LION",
+"img": "images/grammarhub/spelling/lion.webp"
+},
+{
+"word": "FROG",
+"img": "images/grammarhub/spelling/frog.webp"
+},
+{
+"word": "BEAR",
+"img": "images/grammarhub/spelling/bear.webp"
+},
+{
+"word": "ELEPHANT",
+"img": "images/grammarhub/spelling/elephant.webp"
+},
+{
+"word": "HORSE",
+"img": "images/grammarhub/spelling/horse.webp"
+},
+{
+"word": "MONKEY",
+"img": "images/grammarhub/spelling/monkey.webp"
+},
+{
+"word": "SNAKE",
+"img": "images/grammarhub/spelling/snake.webp"
+},
+{
+"word": "TIGER",
+"img": "images/grammarhub/spelling/tiger.webp"
+},
+{
+"word": "BREAD",
+"img": "images/grammarhub/spelling/bread.webp"
+},
+{
+"word": "CAKE",
+"img": "images/grammarhub/spelling/cake.webp"
+},
+{
+"word": "BANANA",
+"img": "images/grammarhub/spelling/banana.webp"
+},
+{
+"word": "EGG",
+"img": "images/grammarhub/spelling/egg.webp"
+},
+{
+"word": "PIZZA",
+"img": "images/grammarhub/spelling/pizza.webp"
+},
+{
+"word": "CHEESE",
+"img": "images/grammarhub/spelling/cheese.webp"
+},
+{
+"word": "ORANGE",
+"img": "images/grammarhub/spelling/orange.webp"
+},
+{
+"word": "ICE",
+"img": "images/grammarhub/spelling/ice.webp"
+},
+{
+"word": "CHAIR",
+"img": "images/grammarhub/spelling/chair.webp"
+},
+{
+"word": "TABLE",
+"img": "images/grammarhub/spelling/table.webp"
+},
+{
+"word": "CLOCK",
+"img": "images/grammarhub/spelling/clock.webp"
+},
+{
+"word": "LAMP",
+"img": "images/grammarhub/spelling/lamp.webp"
+},
+{
+"word": "DOOR",
+"img": "images/grammarhub/spelling/door.webp"
+},
+{
+"word": "PHONE",
+"img": "images/grammarhub/spelling/phone.webp"
+},
+{
+"word": "PEN",
+"img": "images/grammarhub/spelling/pen.webp"
+},
+{
+"word": "CUP",
+"img": "images/grammarhub/spelling/cup.webp"
+},
+{
+"word": "SUN",
+"img": "images/grammarhub/spelling/sun.webp"
+},
+{
+"word": "MOON",
+"img": "images/grammarhub/spelling/moon.webp"
+},
+{
+"word": "RAIN",
+"img": "images/grammarhub/spelling/rain.webp"
+},
+{
+"word": "FLOWER",
+"img": "images/grammarhub/spelling/flower.webp"
+},
+{
+"word": "MOUNTAIN",
+"img": "images/grammarhub/spelling/mountain.webp"
+},
+{
+"word": "SEA",
+"img": "images/grammarhub/spelling/sea.webp"
+},
+{
+"word": "CAR",
+"img": "images/grammarhub/spelling/car.webp"
+},
+{
+"word": "BUS",
+"img": "images/grammarhub/spelling/bus.webp"
+},
+{
+"word": "TRAIN",
+"img": "images/grammarhub/spelling/train.webp"
+},
+{
+"word": "BOAT",
+"img": "images/grammarhub/spelling/boat.webp"
+},
+{
+"word": "PLANE",
+"img": "images/grammarhub/spelling/plane.webp"
+},
+{
+"word": "HAT",
+"img": "images/grammarhub/spelling/hat.webp"
+},
+{
+"word": "SHOE",
+"img": "images/grammarhub/spelling/shoe.webp"
+},
+{
+"word": "HAND",
+"img": "images/grammarhub/spelling/hand.webp"
+},
+{
+"word": "GOAT",
+"img": "images/grammarhub/spelling/goat.webp"
+},
+{
+"word": "KITE",
+"img": "images/grammarhub/spelling/kite.webp"
+},
+{
+"word": "NOSE",
+"img": "images/grammarhub/spelling/nose.webp"
+},
+{
+"word": "UMBRELLA",
+"img": "images/grammarhub/spelling/umbrella.webp"
+},
+{
+"word": "CLASSROOM",
+"img": "images/grammarhub/spelling/classroom.webp"
+},
+{
+"word": "TEACHER",
+"img": "images/grammarhub/spelling/teacher.webp"
+},
+{
+"word": "FAMILY",
+"img": "images/grammarhub/spelling/family.webp"
+},
+{
+"word": "MOTHER",
+"img": "images/grammarhub/spelling/mother.webp"
+},
+{
+"word": "FATHER",
+"img": "images/grammarhub/spelling/father.webp"
+},
+{
+"word": "RABBIT",
+"img": "images/grammarhub/spelling/rabbit.webp"
+},
+{
+"word": "CHICKEN",
+"img": "images/grammarhub/spelling/chicken.webp"
+},
+{
+"word": "BEDROOM",
+"img": "images/grammarhub/spelling/bedroom.webp"
+},
+{
+"word": "PLAYGROUND",
+"img": "images/grammarhub/spelling/playground.webp"
+},
+{
+"word": "BUTTERFLY",
+"img": "images/grammarhub/spelling/butterfly.webp"
+},
+{
+"word": "CROCODILE",
+"img": "images/grammarhub/spelling/crocodile.webp"
+},
+{
+"word": "VEGETABLE",
+"img": "images/grammarhub/spelling/vegetable.webp"
+},
+{
+"word": "CHOCOLATE",
+"img": "images/grammarhub/spelling/chocolate.webp"
+},
+{
+"word": "LIBRARY",
+"img": "images/grammarhub/spelling/library.webp"
+}
+],
+"sentences": [
+"The cat is sleeping on the mat.",
+"She likes to eat fresh apples.",
+"They are playing football in the park.",
+"My father drives a blue car.",
+"The sun rises in the east.",
+"We go to school every morning.",
+"Ahmad is reading an interesting book.",
+"Birds are flying high in the sky.",
+"Mother cooked delicious food for dinner.",
+"Please wash your hands before eating.",
+"The little dog barked at the stranger.",
+"I brush my teeth twice a day.",
+"There are many books in the library.",
+"She wears a beautiful dress today.",
+"The children are swimming in the pool.",
+"He bought a new laptop yesterday.",
+"Water boils at one hundred degrees.",
+"An elephant is a very huge animal.",
+"They will visit their grandparents this weekend.",
+"The teacher wrote on the whiteboard.",
+"It started to rain heavily last night.",
+"My sister loves to draw pictures.",
+"We should drink plenty of water.",
+"The boy fell off his bicycle.",
+"Cats like to drink warm milk.",
+"She opened the window for fresh air.",
+"They won the first prize in the contest.",
+"A giraffe has a very long neck.",
+"He is listening to his favorite music.",
+"My mother baked a chocolate cake.",
+"The train arrived at the station on time.",
+"We enjoyed our trip to Penang.",
+"Always be polite to your teachers.",
+"The monkeys are eating sweet bananas.",
+"She finished her homework before dinner.",
+"He lost his wallet in the market.",
+"The clock hangs on the living room wall.",
+"I saw a colorful butterfly in the garden.",
+"They walked across the old bridge.",
+"The doctor examined the sick patient.",
+"She sings a sweet song gracefully.",
+"He drinks a glass of milk every morning.",
+"The stars twinkle in the night sky.",
+"We must keep our classroom clean.",
+"The farmer is planting rice in the field.",
+"She found a shiny coin on the ground.",
+"My brother is learning how to swim.",
+"The firemen put out the big fire.",
+"We have a picnic at the beach.",
+"Always turn off the lights when you leave."
+]
+}

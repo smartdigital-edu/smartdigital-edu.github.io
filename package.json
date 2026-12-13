@@ -15,7 +15,6 @@
     "preview:grammarhub": "cross-env APP=grammarhub vite preview --port 4174",
     "test": "vitest run",
     "e2e": "playwright test",
-    "content:grammar": "node scripts/build-grammar.mjs",
     "icons": "node scripts/make-icons.mjs",
     "check:staging": "node scripts/check-staging.mjs"
   },
