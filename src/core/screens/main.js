@@ -1,5 +1,5 @@
 /** Home, module menu, play, results, scores, install and help screens. */
-import { el, button, screen, loader, stars, confetti, confirmDialog, toast, clear, preloadImages, animate } from '../ui.js';
+import { el, button, screen, loader, stars, confetti, confirmDialog, toast, clear, preloadImages, animate, avatarNode, avatarText } from '../ui.js';
 import { t, tx, getLang } from '../i18n/index.js';
 import { speak, sfx, isSoundOn } from '../audio.js';
 import { session, setActiveProfile } from '../session.js';
@@ -21,7 +21,7 @@ export function homeScreen() {
   if (app.classic) return classicHome(app, p);
   show(el('section.screen.home', {},
     el('div.home-hello', {},
-      el('span.avatar.big', { 'aria-hidden': 'true' }, p.avatar),
+      el('span.avatar.big', { 'aria-hidden': 'true' }, avatarNode(p.avatar)),
       el('div', {},
         el('h1', { tabindex: '-1' }, t('home.hello', { name: p.name })),
         el('p.muted', t('home.pick'))),
@@ -355,7 +355,7 @@ export async function scoresScreen({ query }) {
   const profile = session.profiles.find((p) => p.id === pid);
   const select = el('select#score-profile', {
     onchange: (e) => navigate(`/scores?p=${e.target.value}`, { replace: true }),
-  }, session.profiles.map((p) => el('option', { value: p.id, selected: p.id === pid }, `${p.avatar} ${p.name}`)));
+  }, session.profiles.map((p) => el('option', { value: p.id, selected: p.id === pid }, `${avatarText(p.avatar)} ${p.name}`)));
   const body = el('div.card.scores-card', {}, loader(t('app.loading')));
   const clearBtn = button(t('scores.clear'), {
     variant: 'danger small', icon: '🗑️',

@@ -3,7 +3,7 @@
  * newest first, with a comparison against the learner's previous try of the same activity.
  * #/scores?p=<profileId>
  */
-import { el, clear, loader, confirmDialog, toast } from '../ui.js';
+import { el, clear, loader, confirmDialog, toast, avatarText } from '../ui.js';
 import { tx, getLang } from '../i18n/index.js';
 import { session } from '../session.js';
 import { navigate } from '../router.js';
@@ -74,7 +74,7 @@ export async function historyScreen({ query }) {
   const learner = session.profiles.length > 1
     ? el('label.qh-filter', {}, el('span', L.learner),
       el('select', { onchange: (e) => go({ p: e.target.value, a: '' }) },
-        session.profiles.map((p) => el('option', { value: p.id, selected: p.id === pid }, `${p.avatar} ${p.name}`))))
+        session.profiles.map((p) => el('option', { value: p.id, selected: p.id === pid }, `${avatarText(p.avatar)} ${p.name}`))))
     : null;
   const activitySel = el('select', { onchange: (e) => go({ a: e.target.value }) }, el('option', { value: '' }, L.all));
   const filters = el('div.qh-filters', {}, learner, el('label.qh-filter', {}, el('span', L.activity), activitySel));

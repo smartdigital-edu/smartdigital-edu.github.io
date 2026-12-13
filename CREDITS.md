@@ -36,3 +36,4 @@
 | Grammar Hub spelling pictures (`public/images/grammarhub/spelling/`, 67 files) | Copied from the original Grammar Hub site, which loaded them from Unsplash, Pixabay, Vecteezy, Freepik/Magnific, Bing and Google thumbnails | Other people's photos, copied at the owner's request (2026-12-13) |
 
 If you add your own images or recordings, list them here with their source and licence.
+| Kiddora learner avatars (6 monsters) | `public/images/kiddora/avatars/` | Owner-supplied picture (Dec 2026) |
