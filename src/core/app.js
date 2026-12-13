@@ -8,6 +8,7 @@ import { session, initBackend, establish } from './session.js';
 import { t } from './i18n/index.js';
 import { el, screen } from './ui.js';
 import { registerSW } from './install.js';
+import { useGirlEnglishVoice } from './audio.js';
 import { loginScreen, passwordScreen, adminScreen, setLoginMessage } from './screens/auth.js';
 import { profilesScreen } from './screens/profiles.js';
 import { homeScreen, moduleScreen, playScreen, resultsScreen, scoresScreen, installScreen, helpScreen } from './screens/main.js';
@@ -17,6 +18,8 @@ const PUBLIC = new Set(['/login', '/help', '/install']);
 export async function boot(appConfig) {
   session.app = appConfig;
   document.body.dataset.app = appConfig.id;
+  // Kiddora speaks English in the girl voice of Little Money Explorer.
+  useGirlEnglishVoice(appConfig.id === 'kiddora');
   mountShell(document.getElementById('app'));
   registerSW();
   await initBackend();
