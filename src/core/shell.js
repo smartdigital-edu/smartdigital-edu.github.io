@@ -36,7 +36,23 @@ export function mountShell(root) {
     document.body.classList.add('gh-classic');
     document.body.style.setProperty('--gh-bg', cssUrl(session.app.classic.background));
   }
-  root.append(...[header, banner, stage, DEMO_MODE ? el('div.demo-banner', { role: 'note' }, t('app.demoBanner')) : null, menu, outlet].filter(Boolean));
+  // Grammar Hub on wide screens: a button beside the side menu closes and opens it (remembered).
+  let collapseBtn = null;
+  if (session.app.classic) {
+    const KEY = `${session.app.id}:menuCollapsed`;
+    const setCollapsed = (on) => {
+      document.body.classList.toggle('gh-collapsed', on);
+      collapseBtn.setAttribute('aria-expanded', String(!on));
+      collapseBtn.setAttribute('aria-label', on ? 'Open menu' : 'Close menu');
+      collapseBtn.textContent = on ? '☰' : '◀';
+      try { localStorage.setItem(KEY, on ? '1' : '0'); } catch { /* private mode */ }
+    };
+    collapseBtn = el('button.gh-collapse', { type: 'button', 'aria-controls': 'app-menu',
+      onclick: () => setCollapsed(!document.body.classList.contains('gh-collapsed')) });
+    let saved = false; try { saved = localStorage.getItem(KEY) === '1'; } catch { /* private mode */ }
+    setCollapsed(saved);
+  }
+  root.append(...[header, banner, stage, DEMO_MODE ? el('div.demo-banner', { role: 'note' }, t('app.demoBanner')) : null, menu, collapseBtn, outlet].filter(Boolean));
   renderHeader();
   onLangChange(() => { renderHeader(); resolve(); });
   onSoundChange(renderHeader);
