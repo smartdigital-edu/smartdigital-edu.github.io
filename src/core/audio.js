@@ -7,7 +7,8 @@ import { speechLang, getLang } from './i18n/index.js';
 import { loadMalayVoice, clipsFor } from './malayVoice.js';
 
 // Kiddora's recorded Malay voice from the original site (only Kiddora ships the files).
-if (typeof fetch === 'function' && typeof document !== 'undefined') loadMalayVoice();
+// Only Kiddora ships the recorded Malay voice (the other apps would just get a 404).
+if (typeof fetch === 'function' && typeof document !== 'undefined' && (typeof __APP__ === 'undefined' || __APP__ === 'kiddora')) loadMalayVoice();
 
 let enabled = store.get('sound', true);
 let ctx;
