@@ -31,8 +31,7 @@ const ENGINES = {
   kdPuzzle: () => import('./kd/puzzle.js'),
   kdEmergency: () => import('./kd/emergency.js'),
   kdMoney: () => import('./kd/money.js'),
-  kdReads: () => import('./kd/reads.js'),
-  // Same storybooks for the Kiddy Reads app (a name without 'kd' keeps Kiddora's navy game look off).
+  // Kiddy Reads app's storybooks (a name without 'kd' keeps Kiddora's navy game look off).
   storybooks: () => import('./kd/reads.js'),
   ghTopic: () => import('./gh/topic.js'),
   kdSpellItRight: () => import('./kd/spellItRight.js'),
