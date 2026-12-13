@@ -266,3 +266,8 @@
   border-radius: 12px; font-weight: 600; font-size: 1.05rem; line-height: 1.45; margin: 0 0 15px; text-align: left;
 }
 .gh-classic-game .explain-box strong { font-weight: 800; }
+/* Dragging: the yellow tile follows the finger/mouse (holder sits on <body>). */
+.gh-drag-holder { position: fixed; inset: 0; pointer-events: none; z-index: 1000; animation: none; }
+.gh-drag-holder > * { pointer-events: none; cursor: grabbing; transform: scale(1.12) rotate(-4deg); box-shadow: 0 10px 18px rgba(0,0,0,.25); }
+.gh-classic-game .drag-source { opacity: 0.3; }
+.gh-classic-game .letter-slot.drag-over, .gh-classic-game .sentence-drop-area.drag-over { background: #E9D7FF; border-color: #8E44AD; transform: scale(1.06); }

@@ -301,25 +301,42 @@ function dragTo(node, zone, targetSel, onDrop) {
   node.addEventListener('pointerdown', (e) => {
     if (e.button > 0) return;
     const sx = e.clientX; const sy = e.clientY;
-    let ghost = null;
+    let ghost = null; let holder = null; let over = null;
+    const highlight = (ev) => {
+      const under = document.elementFromPoint(ev.clientX, ev.clientY);
+      const t = targetSel ? under?.closest(targetSel) : under?.closest('.sentence-drop-area');
+      const next = t && zone.contains(t) ? t : null;
+      if (next !== over) { over?.classList.remove('drag-over'); next?.classList.add('drag-over'); over = next; }
+    };
     const move = (ev) => {
       if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 8) return;
       if (!ghost) {
         const r = node.getBoundingClientRect();
+        // The tile itself travels with the finger: a styled copy (inside a
+        // .gh-classic-game holder so it keeps its yellow look), while the
+        // original fades in place.
+        holder = document.createElement('div');
+        holder.className = 'gh-classic-game gh-drag-holder';
         ghost = node.cloneNode(true);
-        Object.assign(ghost.style, { position: 'fixed', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, margin: 0, pointerEvents: 'none', zIndex: 1000, opacity: 0.9 });
+        ghost.classList.add('dragging');
+        Object.assign(ghost.style, { position: 'fixed', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, margin: 0 });
         ghost.dataset.dx = sx - r.left; ghost.dataset.dy = sy - r.top;
-        document.body.append(ghost);
+        holder.append(ghost);
+        document.body.append(holder);
+        node.classList.add('drag-source');
       }
       ghost.style.left = `${ev.clientX - ghost.dataset.dx}px`;
       ghost.style.top = `${ev.clientY - ghost.dataset.dy}px`;
+      highlight(ev);
     };
     const up = (ev) => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
       window.removeEventListener('pointercancel', up);
       if (!ghost) return; // a plain tap: the click handler runs
-      ghost.remove();
+      holder.remove();
+      node.classList.remove('drag-source');
+      over?.classList.remove('drag-over');
       const under = document.elementFromPoint(ev.clientX, ev.clientY);
       const target = targetSel ? under?.closest(targetSel) : under?.closest('.sentence-drop-area');
       if (target && zone.contains(target)) onDrop(target);
