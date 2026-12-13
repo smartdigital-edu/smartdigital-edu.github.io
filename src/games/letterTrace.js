@@ -27,14 +27,14 @@ const svg = (tag, attrs = {}) => {
 
 const TEXT = {
   en: {
-    number: 'Number', writeNum: (n) => `Write number ${n}`,
+    number: 'Number', writeNum: (n) => `Write number ${n}`, shape: 'Shape', traceShape: (n) => `Trace the ${n}`,
     letter: 'Letter', upper: 'ABC • Uppercase', lower: 'abc • Lowercase', show: 'Show me', back: 'Back', next: 'Next', redo: 'Redo',
     write: (c, l) => `Write ${c === 'upper' ? 'uppercase' : 'lowercase'} ${l}`,
     help: 'Put your finger on the green dot and follow the arrows.', start: 'Start at the green dot!', stay: 'Stay on the yellow path!',
     great: (l) => `Great job! ${l}!`, exit: 'Back to activities', listen: 'Listen', help1: 'Help', sound: 'Sound',
   },
   ms: {
-    number: 'Nombor', writeNum: (n) => `Tulis nombor ${n}`,
+    number: 'Nombor', writeNum: (n) => `Tulis nombor ${n}`, shape: 'Bentuk', traceShape: (n) => `Surih ${n}`,
     letter: 'Huruf', upper: 'ABC • Huruf Besar', lower: 'abc • Huruf Kecil', show: 'Tunjuk', back: 'Undur', next: 'Seterusnya', redo: 'Ulang',
     write: (c, l) => `Tulis huruf ${c === 'upper' ? 'besar' : 'kecil'} ${l}`,
     help: 'Letak jari pada titik hijau dan ikut anak panah.', start: 'Mula di titik hijau!', stay: 'Ikut laluan kuning!',
@@ -58,7 +58,10 @@ function sample(path) {
 export default function letterTrace(root, config, api) {
   const T = TEXT[api.lang] || TEXT.en;
   const UP = config.letters;
-  const isNum = config.mode === 'num'; // 123 Tracing: numbers 1–10, no case tabs
+  const isShape = config.mode === 'shape'; // Draw the Shape: config.shapes = [{ key, label, strokes, icon() }]
+  const isNum = config.mode === 'num' || isShape; // 123 Tracing: numbers 1–10, no case tabs
+  const shapeOf = (k) => (config.shapes || []).find((x) => x.key === k);
+  const nameOf = (k) => (isShape ? shapeOf(k).label : k);
   const sets = isNum ? { upper: UP, lower: UP } : { upper: UP, lower: UP.map((l) => l.toLowerCase()) };
   let kase = 'upper';
   let index = 0;
@@ -85,7 +88,7 @@ export default function letterTrace(root, config, api) {
   const hint = el('p.lt-hint', { role: 'status', 'aria-live': 'polite' });
   const tabUpper = el('button.lt-tab', { type: 'button', onclick: () => setCase('upper') }, T.upper);
   const tabLower = el('button.lt-tab', { type: 'button', onclick: () => setCase('lower') }, T.lower);
-  const paper = svg('svg', { viewBox: `${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`, class: 'lt-svg', role: 'img' });
+  const paper = svg('svg', { viewBox: isShape ? '-50 -30 100 160' : `${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`, class: 'lt-svg', role: 'img' });
   const nextBtn = el('button.lt-btn.next', { type: 'button', onclick: () => go(1) }, `${T.next} ➡`);
 
   const speakPrompt = () => api.speak(say.textContent);
@@ -93,7 +96,7 @@ export default function letterTrace(root, config, api) {
     el('div.lt-top', {},
       el('button.lt-icon', { type: 'button', 'aria-label': T.exit, onclick: () => { stop(); api.navigate(api.back || '/home'); } }, '‹'),
       el('div.lt-progress', { role: 'progressbar', 'aria-valuemin': 1, 'aria-valuemax': UP.length },
-        el('span.lt-label', isNum ? T.number : T.letter), count, el('span.lt-bar', {}, fill)),
+        el('span.lt-label', isShape ? T.shape : isNum ? T.number : T.letter), count, el('span.lt-bar', {}, fill)),
       el('button.lt-icon', { type: 'button', 'aria-label': T.help1, onclick: () => { hint.textContent = T.help; api.speak(T.help); } }, '?'),
       soundBtn),
     el('div.lt-head', {},
@@ -141,7 +144,7 @@ export default function letterTrace(root, config, api) {
     stop();
     offSound();
     const list = sets[kase];
-    const items = list.map((l) => ({ label: l, result: done[kase].has(l) ? (retried.has(`${kase}:${l}`) ? 'retry' : 'first') : 'wrong' }));
+    const items = list.map((l) => ({ label: nameOf(l), result: done[kase].has(l) ? (retried.has(`${kase}:${l}`) ? 'retry' : 'first') : 'wrong' }));
     api.finish({ correct: done[kase].size, total: list.length, items });
   }
 
@@ -155,7 +158,7 @@ export default function letterTrace(root, config, api) {
   function draw() {
     stop();
     const letter = sets[kase][index];
-    const width = isNum ? (letter === '10' ? 15 : 20) : kase === 'upper' ? 20 : 17;
+    const width = isShape ? 15 : isNum ? (letter === '10' ? 15 : 20) : kase === 'upper' ? 20 : 17;
     tabUpper.classList.toggle('on', kase === 'upper');
     tabLower.classList.toggle('on', kase === 'lower');
     tabUpper.setAttribute('aria-selected', String(kase === 'upper'));
@@ -163,15 +166,15 @@ export default function letterTrace(root, config, api) {
     count.textContent = `${index + 1}/${sets[kase].length}`;
     fill.style.width = `${((index + 1) / sets[kase].length) * 100}%`;
     count.parentElement.setAttribute('aria-valuenow', index + 1);
-    letterCard.textContent = letter;
-    say.textContent = isNum ? T.writeNum(letter) : T.write(kase, letter);
+    if (isShape) letterCard.replaceChildren(shapeOf(letter).icon()); else letterCard.textContent = letter;
+    say.textContent = isShape ? T.traceShape(nameOf(letter)) : isNum ? T.writeNum(letter) : T.write(kase, letter);
     hint.textContent = '';
     paper.setAttribute('aria-label', say.textContent);
 
-    paper.replaceChildren(lines());
+    paper.replaceChildren(...(isShape ? [] : [lines()])); // shapes: no writing lines
     layer = svg('g', { class: 'lt-letter' });
     paper.append(layer);
-    strokes = (strokesFor(letter) || []).map((d) => {
+    strokes = ((isShape ? shapeOf(letter).strokes : strokesFor(letter)) || []).map((d) => {
       const base = svg('path', { d, class: 'lt-stroke', 'stroke-width': width });
       layer.append(base);
       const { len, pts } = sample(base);
@@ -255,8 +258,8 @@ export default function letterTrace(root, config, api) {
     api.sfx.win();
     starShower();
     layer.classList.add('lt-cheer');
-    hint.textContent = `⭐ ${T.great(letter)}`;
-    api.speak(T.great(letter));
+    hint.textContent = `⭐ ${T.great(nameOf(letter))}`;
+    api.speak(T.great(nameOf(letter)));
     nextBtn.classList.add('pulse');
     advanceTimer = setTimeout(() => { nextBtn.classList.remove('pulse'); go(1); }, 2200);
   }

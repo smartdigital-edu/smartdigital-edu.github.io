@@ -128,7 +128,7 @@ export default {
       activities: [
         act('learn', m('Learn the Shape', 'Belajar Bentuk'), '📚', 'kdShapes', () => ({ mode: 'learn' }), pic('shapes-learn', '#F6B52C')),
         act('match', m('Match the Shape', 'Suaikan Bentuk'), '🔗', 'kdShapes', () => ({ mode: 'match' }), pic('shapes-match', '#F6B52C')),
-        act('draw', m('Draw the Shape', 'Lukis Bentuk'), '✍️', 'kdShapes', () => ({ mode: 'draw' }), pic('shapes-draw', '#F6B52C')),
+        act('draw', m('Draw the Shape', 'Lukis Bentuk'), '✍️', 'letterTrace', async (ctx) => (await import('../../games/kd/shapes.js')).traceConfig(ctx.lang), pic('shapes-draw', '#F6B52C')),
         act('matchme', m('Match Me', 'Suaikan Saya'), '🎯', 'kdShapes', () => ({ mode: 'matchme' }), pic('shapes-matchme', '#F6B52C')),
       ],
     },

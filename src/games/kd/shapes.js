@@ -256,3 +256,34 @@ export default function shapesGame(root, config, api) {
   else learn();
   return () => { alive = false; };
 }
+
+/**
+ * Draw the Shape uses the ABC tracer (green start dot, arrows, yellow path, ink, star shower).
+ * Each shape becomes one tracing stroke in the tracer's coordinates: the 100 x 100 box is
+ * centred on x = 0 and scaled to 90% (x −45…45, y 5…95).
+ */
+const tx = (x) => +((x - 50) * 0.9).toFixed(2);
+const ty = (y) => +((y - 50) * 0.9 + 50).toFixed(2);
+function traceStroke(id) {
+  if (id === 'circle') return 'M0 15.8 A34.2 34.2 0 0 0 0 84.2 A34.2 34.2 0 0 0 0 15.8'; // r 38 → 34.2, anticlockwise from the top
+  if (id === 'oval') return 'M0 23.9 A38.7 26.1 0 0 0 0 76.1 A38.7 26.1 0 0 0 0 23.9';
+  if (id === 'heart') {
+    // the heart path (M/C/Z, absolute pairs), moved into tracer coordinates; starts at the bottom tip
+    let i = 0;
+    return HEART.replace(/-?\d+(\.\d+)?/g, (n) => String((i++ % 2 === 0 ? tx : ty)(+n))).replace(' Z', '');
+  }
+  const pts = POINTS[id];
+  return `M${pts.map(([x, y]) => `${tx(x)} ${ty(y)}`).join(' L')} L${tx(pts[0][0])} ${ty(pts[0][1])}`;
+}
+export function traceConfig(lang) {
+  return {
+    mode: 'shape',
+    letters: shapes.map((s) => s.id),
+    shapes: shapes.map((s) => ({
+      key: s.id,
+      label: lang === 'ms' ? s.ms : s.en,
+      strokes: [traceStroke(s.id)],
+      icon: () => shapeSvg(s, false, false),
+    })),
+  };
+}
