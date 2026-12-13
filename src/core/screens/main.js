@@ -9,7 +9,7 @@ import { percent, starsFor, buildAttempt, formatDuration } from '../scoring.js';
 import { loadEngine } from '../../games/index.js';
 import { canPrompt, promptInstall, isIOS, isStandalone, onInstallAvailable } from '../install.js';
 import { whatsappLink } from '../config.js';
-import { progressScreen } from './progress.js';
+import { historyScreen } from './history.js';
 
 const findModule = (id) => session.app.modules.find((m) => m.id === id);
 
@@ -350,7 +350,7 @@ export function resultsScreen() {
 
 /* ---------------- scores ---------------- */
 export async function scoresScreen({ query }) {
-  if (session.app.kids) return progressScreen({ query }); // Kiddora: Learning Progress dashboard
+  if (session.app.kids) return historyScreen({ query }); // Kiddora: Quiz Attempt History with comparison
   const pid = query.p || session.profile?.id || session.profiles[0]?.id;
   const profile = session.profiles.find((p) => p.id === pid);
   const select = el('select#score-profile', {

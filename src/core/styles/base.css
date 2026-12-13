@@ -1164,3 +1164,48 @@ body:has(.boot-loading) .app-header { visibility: hidden; }
 .pf-designed .pf-grid { max-width: 640px; margin-inline: auto; justify-content: center; }
 .pf-designed .pf-actions { max-width: 640px; margin-inline: auto; }
 .pg-screen .pg-cici { display: none; }
+
+/* ---- Kiddora scores: Quiz Attempt History (simple table + comparison) ---- */
+.qh-screen { position: relative; }
+.qh-screen > :not(.home-monster) { position: relative; z-index: 1; }
+.screen.qh-screen > .home-monster { position: fixed; z-index: 0; width: auto; pointer-events: none; user-select: none; animation: monsterIn .8s cubic-bezier(.2, 1.4, .4, 1) both; }
+.qh-wrap { max-width: 720px; margin: 28px auto 40px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.qh-title { margin: 0; font-size: 1.55rem; color: #ffd84d; outline: none; text-shadow: -1px -1px 0 #4a3a10, 1px -1px 0 #4a3a10, -1px 1px 0 #4a3a10, 1px 1px 0 #4a3a10, 0 3px 6px rgba(0,0,0,.35); }
+.qh-sub { margin: 4px 0 14px; color: #fff3c2; font-weight: 700; font-size: .92rem; text-shadow: -1px -1px 0 #3a3a3a, 1px -1px 0 #3a3a3a, -1px 1px 0 #3a3a3a, 1px 1px 0 #3a3a3a; }
+.qh-learner { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #fff; font-weight: 700; }
+.qh-learner select { border-radius: 12px; padding: 6px 10px; font: inherit; color: #2a3550; }
+.qh-summary { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-bottom: 12px; }
+.qh-sum-title { color: #fff; font-weight: 700; font-size: .9rem; width: 100%; }
+.qh-pill { padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: .88rem; background: #fff; }
+.qh-pill.up { color: #157a3b; } .qh-pill.same { color: #5a6275; } .qh-pill.down { color: #b4461b; }
+.qh-body { width: 100%; }
+.qh-table-wrap { width: 100%; overflow-x: auto; border-radius: 14px; border: 3px solid #ffd84d; background: #f8f4e3; box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+.qh-table { width: 100%; border-collapse: collapse; color: #2f3340; font-size: .92rem; }
+.qh-table th { background: #ffde59; padding: 12px 10px; font-weight: 700; white-space: nowrap; }
+.qh-table td { padding: 11px 10px; border-top: 1px solid #ece3c2; }
+.qh-table .qh-name { text-align: left; font-weight: 700; }
+.qh-table .qh-date { white-space: nowrap; font-size: .85rem; color: #5a6070; }
+.qh-table .qh-empty { padding: 20px 14px; font-weight: 600; }
+.qh-score { display: inline-block; min-width: 52px; padding: 3px 10px; border-radius: 999px; font-weight: 800; color: #fff; }
+.qh-score.hi { background: #1f9d55; } .qh-score.mid { background: #e0a100; } .qh-score.lo { background: #d9534f; }
+.qh-cmp { display: inline-block; padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: .85rem; white-space: nowrap; }
+.qh-cmp.up { background: #dff5e6; color: #157a3b; }
+.qh-cmp.down { background: #fde6dc; color: #b4461b; }
+.qh-cmp.same { background: #eceef3; color: #5a6275; }
+.qh-cmp.first { background: #fff3c4; color: #8a6400; }
+.qh-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.qh-btn { display: inline-flex; align-items: center; gap: 4px; padding: 11px 22px; border: 0; border-radius: 14px; color: #fff; font: 700 1rem 'Quicksand', sans-serif; text-decoration: none; cursor: pointer; transition: transform .1s; }
+.qh-btn.blue { background: #3a9be8; box-shadow: 0 5px 0 #1f6fb3; }
+.qh-btn.red { background: #ea4b3c; box-shadow: 0 5px 0 #b02f22; }
+.qh-btn:active { transform: translateY(3px); }
+.qh-btn:disabled { opacity: .6; cursor: default; }
+body[data-app='kiddora'] .app-main a.qh-btn { color: #fff; }
+@media (max-width: 560px) {
+  .qh-wrap { margin-top: 14px; }
+  .qh-table { font-size: .8rem; }
+  .qh-table th, .qh-table td { padding: 8px 5px; }
+  .qh-table th { white-space: normal; }
+  .qh-table .qh-date { white-space: normal; min-width: 64px; font-size: .74rem; }
+  .qh-cmp { padding: 3px 6px; font-size: .74rem; white-space: normal; }
+  .qh-score { min-width: 0; padding: 3px 7px; }
+}
