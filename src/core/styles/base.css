@@ -1078,3 +1078,21 @@ body[data-app] .md-back { color: #fff; }
 @media (min-width: 700px) and (orientation: portrait) {
   .home-designed .module-grid:has(.module-card.pic) { max-width: min(680px, calc((100dvh - 300px) / 4 * 4 + 42px)); }
 }
+
+/* ---- Readable text on the dark blue game pages (Kiddora) ----
+   The original games were made for a light page, so their titles were purple/dark grey and the
+   instructions grey. On the dark blue page those were hard to read: titles are now bright yellow
+   and instructions white. Text inside white cards keeps its own dark colour (see the :not() below). */
+:is(.screen[class*='engine-kd'], .engine-letterMatch, .engine-appleFind, .engine-beePath, .engine-letterTrace)
+  :is(.kd-title, .kd-title.purple, .kd-title.plain, .kd-head, .kd-head.purple, .lm-title, .count123-equation) {
+  color: #FFE45C;
+  text-shadow: 0 3px 0 #3b1a8f, 0 0 12px rgba(0, 0, 0, .45);
+}
+:is(.screen[class*='engine-kd'], .engine-letterMatch, .engine-appleFind, .engine-beePath, .engine-letterTrace)
+  :is(.kd-sub, .kd-lead, .kd-pick-lead, .kd-n123-tip, .kd-n123-ins, .count123-status, .animal-match-ins, .complete-animal-ins,
+      .complete-animal-count, .crayon-instruction, .colour-match-ins, .column-instruction, .column-hint, .af-ask-text, .bp-count,
+      .colour-paint > p, .colour-arrange-feedback) {
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .55);
+}
+.count123-status { color: #FFF3B0 !important; }
