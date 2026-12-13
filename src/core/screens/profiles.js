@@ -86,13 +86,13 @@ function kidProfilesScreen() {
           },
         })) : null);
   });
-  show(el('section.screen.profiles.kid-profiles', {},
-    el('div.pf-hero', {},
-      el('div.pf-text', {},
-        el('h1', { tabindex: '-1' }, t('profiles.heroTitle')),
-        el('p', t('profiles.heroSub'))),
-      el('span.pf-sparkle', { 'aria-hidden': 'true' }, '✦'),
-      el('img.pf-cici', { src: app.mascotFly, alt: '', draggable: 'false' })),
+  const h = app.home || {};
+  show(el('section.screen.profiles.kid-profiles.pf-designed', {},
+    (h.monsters || []).map((mo) => el(`img.home-monster.${mo.corner}`, { src: mo.src, alt: '', 'aria-hidden': 'true', draggable: 'false' })),
+    el('div.home-head', {},
+      h.logo ? el('img.home-logo', { src: h.logo, alt: app.name, width: 78, height: 78, draggable: 'false' }) : null,
+      el('h1.home-hi', { tabindex: '-1' }, t('profiles.heroTitle'), ' ', el('span.wave', { 'aria-hidden': 'true' }, '👋')),
+      el('p.home-pick', t('profiles.heroSub'))),
     session.profiles.length ? null : el('p.empty', t('profiles.empty')),
     el('ul.profile-grid.pf-grid', {}, cards,
       el('li', el('button.profile-card.pf-card.add', { onclick: () => editProfile(null) },

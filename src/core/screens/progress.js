@@ -37,6 +37,7 @@ export async function progressScreen({ query }) {
   const body = el('div.pg-body', {}, loader(t('app.loading')));
 
   show(el('section.screen.pg-screen', {},
+    (app.home?.monsters || []).map((mo) => el(`img.home-monster.bg.${mo.corner}`, { src: mo.src, alt: '', 'aria-hidden': 'true', draggable: 'false' })),
     el('div.pg-panel', {},
       el('header.pg-head', {},
         el('div.pg-title', {}, el('h1', { tabindex: '-1' }, t('progress.title')), el('p.pg-explain', t('progress.explain'))),
