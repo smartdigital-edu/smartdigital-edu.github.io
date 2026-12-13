@@ -16,7 +16,11 @@ export const DEMO_MODE = env.VITE_DEMO_MODE === 'true' || !firebaseConfig.apiKey
 /** Deployment stage: '' for production, 'staging' for the test site (set by the workflow). */
 export const STAGE = env.VITE_STAGE || '';
 
-export const WHATSAPP_NUMBER = (env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '');
+/** The owner's WhatsApp (011-3960 3616, Malaysia), used by every WhatsApp button.
+ *  VITE_WHATSAPP_NUMBER can override it; a local number like 0113… gets Malaysia's 60 in front. */
+const DEFAULT_WHATSAPP = '601139603616';
+const rawWhatsapp = (env.VITE_WHATSAPP_NUMBER || DEFAULT_WHATSAPP).replace(/\D/g, '');
+export const WHATSAPP_NUMBER = rawWhatsapp.startsWith('0') ? `6${rawWhatsapp}` : rawWhatsapp;
 
 export function whatsappLink(message = '') {
   const text = encodeURIComponent(message);
