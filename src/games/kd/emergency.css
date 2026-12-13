@@ -135,3 +135,57 @@
   .kd-emergency .eh-answers { align-self: end; }
 }
 .kd-emergency { z-index: 30; }
+
+/* ---- Tablet & computer: full screen, cleaner two-column layout ----
+   Picture on the left; question, progress and the three answers on the right. */
+@media (min-width: 768px) and (min-height: 560px) and (orientation: landscape) {
+  .kd-emergency .eh-board { width: 100%; background: linear-gradient(#0aa6ee, #6fd6ff 55%, #fdf0dc 100%); box-shadow: none; }
+  .kd-emergency .eh-play {
+    max-width: 1400px; margin: 0 auto; min-height: 100dvh;
+    padding: 12px max(76px, env(safe-area-inset-right)) 18px max(76px, env(safe-area-inset-left)); /* clear the app's ☰ and 🔊 corners */
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+    grid-template-areas: "header header" "scene meter" "scene prompt" "scene answers" "footer footer";
+    grid-template-rows: auto auto auto 1fr auto;
+    column-gap: clamp(18px, 2.6vw, 36px); row-gap: clamp(10px, 1.6dvh, 16px); align-content: center;
+  }
+  .kd-emergency .eh-header { grid-area: header; margin-inline: 0; padding-inline: 0; }
+  .kd-emergency .eh-header::before { border-radius: 8px; }
+  .kd-emergency .eh-logo { width: clamp(170px, 18vw, 250px); }
+  .kd-emergency .eh-round { width: 52px; height: 52px; font-size: 26px; }
+  .kd-emergency .eh-meter { grid-area: meter; }
+  .kd-emergency .eh-prompt { grid-area: prompt; font-size: clamp(20px, 2.2vw, 30px); padding: 12px 14px; }
+  .kd-emergency .eh-scene {
+    grid-area: scene; height: auto; align-self: stretch; grid-template-rows: minmax(0, 1fr) auto;
+    max-height: calc(100dvh - 250px); background: #e9f7ff; border-radius: 28px;
+  }
+  .kd-emergency .eh-image { background: #e9f7ff; min-height: 0; }
+  .kd-emergency .eh-situation { font-size: clamp(16px, 1.6vw, 22px); padding: 10px 14px; }
+  /* Answers stacked: vehicle picture on the left, its name on the right. */
+  .kd-emergency .eh-answers { grid-area: answers; grid-template-columns: 1fr; gap: 12px; align-content: start; }
+  .kd-emergency .eh-answers button {
+    grid-template-rows: none; grid-template-columns: clamp(110px, 11vw, 150px) 1fr; align-items: center; gap: 14px;
+    padding: 8px 12px; border-radius: 22px;
+  }
+  .kd-emergency .eh-answers button:hover { transform: translateY(-2px); }
+  .kd-emergency .eh-vehicle { width: 100%; }
+  .kd-emergency .eh-answers b { min-height: 52px; font-size: clamp(18px, 1.9vw, 26px); border-radius: 16px; }
+  .kd-emergency .eh-score { font-size: 30px; min-width: 100px; }
+  .kd-emergency .eh-footer { grid-area: footer; }
+}
+
+/* Tablet held upright: full width, one column – picture, then the three answers in a row. */
+@media (min-width: 700px) and (orientation: portrait) {
+  .kd-emergency .eh-board { width: 100%; background: linear-gradient(#0aa6ee, #6fd6ff 55%, #fdf0dc 100%); box-shadow: none; }
+  .kd-emergency .eh-play { max-width: 900px; margin: 0 auto; padding: 12px 76px 18px; gap: 16px; }
+  .kd-emergency .eh-logo { width: 230px; }
+  .kd-emergency .eh-round { width: 54px; height: 54px; font-size: 26px; }
+  .kd-emergency .eh-prompt { font-size: 30px; padding: 12px; }
+  .kd-emergency .eh-scene { height: min(41dvh, 520px); background: #e9f7ff; border-radius: 28px; }
+  .kd-emergency .eh-image { background: #e9f7ff; }
+  .kd-emergency .eh-situation { font-size: 21px; padding: 10px 14px; }
+  .kd-emergency .eh-answers { gap: 16px; }
+  .kd-emergency .eh-answers button { padding: 10px; border-radius: 24px; }
+  .kd-emergency .eh-answers b { min-height: 50px; font-size: 22px; }
+  .kd-emergency .eh-vehicle { width: min(100%, 190px); }
+  .kd-emergency .eh-score { font-size: 30px; min-width: 100px; }
+}
