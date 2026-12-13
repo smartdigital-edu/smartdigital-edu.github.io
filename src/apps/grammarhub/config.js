@@ -1,29 +1,29 @@
 /**
- * Grammar Hub app config. Each topic = lesson page -> choose 5/10/20/40
- * questions -> mixed quiz. Topic content lives in /src/content/grammarhub/<id>.json
- * (lesson + question bank). Questions are filtered by the learner's year level.
+ * Grammar Hub app config – a 1:1 copy of the original Grammar Hub site: the same 13 topics,
+ * lessons, questions, spelling pictures and sentences (src/games/gh/data.json), played by
+ * the `ghTopic` engine (Lesson Time → question count → quiz → results). `classic` gives the
+ * app the original look: photo background, dark side menu with the bouncing logo, white card.
  */
-import '@fontsource/nunito/400.css';
-import '@fontsource/nunito/700.css';
-import { filterByLevel } from '../../core/scoring.js';
+import '@fontsource/quicksand/400.css';
+import '@fontsource/quicksand/700.css';
+import '@fontsource/fredoka-one/400.css';
+import './classic.css';
 
-const files = import.meta.glob('../../content/grammarhub/*.json');
-const loadTopic = async (id) => (await files[`../../content/grammarhub/${id}.json`]()).default;
-
+// [module id (kept from earlier versions, so saved scores still match), old site key, home button label]
 const TOPICS = [
-  ['nouns', 'Nouns', '🏷️', '#0B63CE', 'Naming words'],
-  ['pronouns', 'Pronouns', '🙋', '#2E7D32', 'I, you, he, she, it, we, they'],
-  ['verbs', 'Verbs', '🏃', '#C62828', 'Action words'],
-  ['adjectives', 'Adjectives', '🎨', '#6A1B9A', 'Describing words'],
-  ['prepositions', 'Prepositions', '📦', '#EF6C00', 'in, on, under, behind…'],
-  ['conjunctions', 'Conjunctions', '🔗', '#00838F', 'and, but, or, because, so'],
-  ['articles', 'Articles', '🅰️', '#AD1457', 'a, an, the'],
-  ['simple-present', 'Simple Present', '⏰', '#1565C0', 'Every day, always, usually'],
-  ['simple-past', 'Simple Past', '⏪', '#4E342E', 'Yesterday, last week, ago'],
-  ['singular-plural', 'Singular & Plural', '👥', '#558B2F', 'one cat, two cats'],
-  ['demonstratives', 'This / That / These / Those', '👉', '#5D4037', 'Pointing words'],
-  ['spelling', 'Spelling', '🔊', '#283593', 'Listen and spell'],
-  ['build-sentence', 'Build Sentence', '🧱', '#00695C', 'Put words in order'],
+  ['nouns', 'nouns', 'Nouns 🍎'],
+  ['pronouns', 'pronouns', 'Pronouns 👦👧'],
+  ['verbs', 'verbs', 'Verbs 🏃‍♂️'],
+  ['adjectives', 'adjectives', 'Adjectives 🎨'],
+  ['prepositions', 'prepositions', 'Prepositions 📦'],
+  ['conjunctions', 'conjunctions', 'Conjunctions 🔗'],
+  ['articles', 'articles', 'Articles (A, An, The) 🔤'],
+  ['simple-present', 'presentTense', 'Simple Present ⏰'],
+  ['simple-past', 'pastTense', 'Simple Past ⌛'],
+  ['singular-plural', 'singularPlural', 'Singular & Plural 👥'],
+  ['demonstratives', 'demonstratives', 'This, That, These, Those 👉'],
+  ['spelling', 'spelling', 'Spelling ✍️'],
+  ['build-sentence', 'buildSentence', 'Build Sentence 🧩'],
 ];
 
 export default {
@@ -34,26 +34,17 @@ export default {
   heroEmoji: '📘',
   avatars: ['🧑‍🎓', '👦', '👧', '🧒', '🦉', '🐯', '🐼', '🚀', '⚽', '🎨', '📚', '🌟'],
   levels: [1, 2, 3, 4, 5, 6].map((n) => ({ value: n, label: `Year ${n}` })),
-  modules: TOPICS.map(([id, title, emoji, color, subtitle]) => ({
-    id, title, emoji, color, subtitle,
-    direct: 'lesson',
-    activities: [
-      {
-        id: 'lesson', title, emoji, engine: 'lessonPage',
-        async build() {
-          const t = await loadTopic(id);
-          return { lesson: t.lesson, quizHref: `/play/${id}/quiz` };
-        },
-      },
-      {
-        id: 'quiz', title: `${title} Quiz`, emoji, engine: 'quiz',
-        async build({ profile }) {
-          const t = await loadTopic(id);
-          // Order: questions at/below the learner's year first, then harder ones.
-          const questions = filterByLevel(t.questions, profile?.level ?? 6);
-          return { questions, keepOrder: true, countOptions: [5, 10, 20, 40], retry: false };
-        },
-      },
+  classic: {
+    logo: 'images/grammarhub/logo.webp',
+    background: 'images/grammarhub/background.webp',
+    subtitle: 'English KSSR Primary',
+    links: [
+      ['📖', 'Little Readers Hub', 'https://bijakdigital21-lang.github.io/Little-Readers-Hub/', '#9B59B6'],
     ],
+  },
+  modules: TOPICS.map(([id, key, label]) => ({
+    id, title: label, emoji: '', color: '#5CE1E6',
+    direct: 'lesson',
+    activities: [{ id: 'lesson', title: label.replace(/\s*\S+$/u, ''), emoji: '', engine: 'ghTopic', build: () => ({ topic: key }) }],
   })),
 };

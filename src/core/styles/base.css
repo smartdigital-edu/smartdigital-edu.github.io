@@ -961,24 +961,24 @@ body[data-app] .pg-panel .pg-settings summary { color: var(--pg-muted); }
 }
 
 /* ---------- Designed home (Kiddora): floating menu + sound buttons, logo badge, greeting, corner monsters ---------- */
-body:has(.home-designed) { background: #0a2e66; }
-body:has(.home-designed) .app-header {
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath, .engine-letterMatch, .engine-appleFind, .screen[class*='engine-kd']) { background: #0a2e66; }
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath, .engine-letterMatch, .engine-appleFind, .screen[class*='engine-kd']) .app-header {
   background: none; box-shadow: none; pointer-events: none;
   padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 8px; padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
 }
-body:has(.home-designed) .app-header > * { pointer-events: auto; }
-body:has(.home-designed) .app-header :is(.logo, .lang-btn, a.icon-btn) { visibility: hidden; }
-body:has(.home-designed) .app-header .logo { pointer-events: none; }
-body:has(.home-designed) .menu-toggle {
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath, .engine-letterMatch, .engine-appleFind, .screen[class*='engine-kd']) .app-header > * { pointer-events: auto; }
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath, .engine-letterMatch, .engine-appleFind, .screen[class*='engine-kd']) .app-header :is(.logo, .lang-btn, a.icon-btn) { visibility: hidden; }
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath, .engine-letterMatch, .engine-appleFind, .screen[class*='engine-kd']) .app-header .logo { pointer-events: none; }
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath, .engine-letterMatch, .engine-appleFind, .screen[class*='engine-kd']) .menu-toggle {
   min-width: 44px; width: 44px; height: 42px; padding: 0; border: 0; border-radius: 10px;
   background: #1c4a8f; color: #fff; font-size: 1.05rem; box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
 }
-body:has(.home-designed) .header-actions { flex-direction: row-reverse; } /* sound button stays at the far right */
-body:has(.home-designed) .header-actions > button:not(.lang-btn) {
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath, .engine-letterMatch, .engine-appleFind, .screen[class*='engine-kd']) .header-actions { flex-direction: row-reverse; } /* sound button stays at the far right */
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath, .engine-letterMatch, .engine-appleFind, .screen[class*='engine-kd']) .header-actions > button:not(.lang-btn) {
   min-width: 42px; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%;
   background: #fff; font-size: 1.05rem; box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
 }
-body:has(.home-designed) .app-main { padding-top: 23px; }
+body:has(.home-designed, .module-designed, .engine-letterTrace, .engine-beePath, .engine-letterMatch, .engine-appleFind, .screen[class*='engine-kd']) .app-main { padding-top: 23px; }
 .home-designed { position: relative; }
 .home-designed > :not(.home-monster) { position: relative; z-index: 1; }
 .home-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 18px; }
@@ -1015,3 +1015,84 @@ body:has(.home-designed) .app-main { padding-top: 23px; }
   50% { transform: translateY(-8px); box-shadow: 0 14px 18px rgba(0, 0, 0, .22); }
 }
 @media (prefers-reduced-motion: reduce) { .home-logo { animation: none; } }
+
+/* ---------- Designed activity page (Kiddora ABC): same scale as the designed home ---------- */
+.module-designed { max-width: 626px; margin-inline: auto; }
+.module-designed > :not(.home-monster) { position: relative; z-index: 1; }
+.screen.module.module-designed > .home-monster { position: fixed; z-index: 0; width: auto; pointer-events: none; user-select: none; }
+.md-head { text-align: center; margin: 18px 0 17px; }
+.md-title {
+  margin: 0; font-size: 1.4rem; font-weight: 700; line-height: 1.15; outline: none;
+  color: #fffe00; text-shadow: 0 0 8px rgba(255, 238, 0, .5), 0 1px 0 #b38f00;
+}
+.md-emoji { font-family: var(--emoji); font-size: .8em; vertical-align: .1em; text-shadow: none; }
+.md-sub {
+  margin: 7px 0 0; font-size: .9rem; font-weight: 600; color: #fff;
+  text-shadow: -1px -1px 0 #10172b, 1px -1px 0 #10172b, -1px 1px 0 #10172b, 1px 1px 0 #10172b;
+}
+.md-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.md-card {
+  display: block; border-radius: 9.5%; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 5px 0 #b43786, 0 8px 14px rgba(0, 0, 0, .3);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.md-img { display: block; width: 100%; aspect-ratio: 1; border-radius: 9.5%; }
+.md-card:active { transform: translateY(3px); box-shadow: 0 2px 0 #b43786, 0 4px 8px rgba(0, 0, 0, .3); }
+.md-card:focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .md-card:hover { transform: translateY(-4px); box-shadow: 0 9px 0 #b43786, 0 14px 20px rgba(0, 0, 0, .35); } }
+.md-foot { display: flex; justify-content: center; margin: 43px 0 20px; }
+.md-back {
+  display: inline-flex; align-items: center; gap: .3em; padding: 0 24px; min-height: 42px;
+  border-radius: 999px; background: #3398da; text-decoration: none;
+  font-weight: 700; font-size: .95rem; box-shadow: 0 4px 0 #20618d, 0 7px 12px rgba(0, 0, 0, .3);
+  transition: transform .12s, box-shadow .12s;
+}
+body[data-app] .md-back { color: #fff; }
+.md-back:active { transform: translateY(3px); box-shadow: 0 1px 0 #20618d; }
+.md-back:focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .md-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .md-title { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .md-card, .md-back { transition: none; } }
+
+/* blurred corner monsters behind activity lists and games (apps with the designed home) */
+.screen > img.home-monster.bg { position: fixed; z-index: 0; width: auto; pointer-events: none; user-select: none; filter: blur(9px); opacity: .85; }
+.screen:has(> img.home-monster.bg) > :not(.home-monster) { position: relative; z-index: 1; }
+/* ABC tracing: the board sits at the top, between the floating menu and sound buttons */
+@media (min-width: 620px) {
+  body:has(.engine-letterTrace, .engine-beePath, .engine-letterMatch, .engine-appleFind, .screen[class*='engine-kd']) .app-header { position: absolute; left: 0; right: 0; }
+  body:has(.engine-letterTrace, .engine-beePath, .engine-letterMatch, .engine-appleFind, .screen[class*='engine-kd']) .app-main { padding-top: 8px; }
+}
+/* Home on computers and sideways tablets: 5 tiles per row (3 rows) sized by the screen height,
+   so the whole home screen fits without scrolling. */
+@media (min-width: 700px) and (orientation: landscape) {
+  .home-designed .module-grid:has(.module-card.pic) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: min(900px, calc((100dvh - 330px) / 3 * 5 + 56px));
+    min-width: 520px;
+  }
+  .home-designed .home-head { margin-bottom: 12px; }
+}
+/* Home on upright tablets: 4 per row, tiles sized by the screen height. */
+@media (min-width: 700px) and (orientation: portrait) {
+  .home-designed .module-grid:has(.module-card.pic) { max-width: min(680px, calc((100dvh - 300px) / 4 * 4 + 42px)); }
+}
+
+/* ---- Readable text on the dark blue game pages (Kiddora) ----
+   The original games were made for a light page, so their titles were purple/dark grey and the
+   instructions grey. On the dark blue page those were hard to read: titles are now bright yellow
+   and instructions white. Text inside white cards keeps its own dark colour (see the :not() below). */
+:is(.screen[class*='engine-kd'], .engine-letterMatch, .engine-appleFind, .engine-beePath, .engine-letterTrace)
+  :is(.kd-title, .kd-title.purple, .kd-title.plain, .kd-head, .kd-head.purple, .lm-title, .count123-equation) {
+  color: #FFE45C;
+  text-shadow: 0 3px 0 #3b1a8f, 0 0 12px rgba(0, 0, 0, .45);
+}
+:is(.screen[class*='engine-kd'], .engine-letterMatch, .engine-appleFind, .engine-beePath, .engine-letterTrace)
+  :is(.kd-sub, .kd-lead, .kd-pick-lead, .kd-n123-tip, .kd-n123-ins, .count123-status, .animal-match-ins, .complete-animal-ins,
+      .complete-animal-count, .crayon-instruction, .colour-match-ins, .column-instruction, .column-hint, .af-ask-text, .bp-count,
+      .colour-paint > p, .colour-arrange-feedback) {
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .55);
+}
+.count123-status { color: #FFF3B0 !important; }

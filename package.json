@@ -8,20 +8,24 @@
     "dev": "cross-env APP=kiddora vite",
     "dev:kiddora": "cross-env APP=kiddora vite",
     "dev:grammarhub": "cross-env APP=grammarhub vite --port 5174",
-    "build": "npm run build:kiddora && npm run build:grammarhub",
+    "dev:kiddyreads": "cross-env APP=kiddyreads vite --port 5175",
+    "build": "npm run build:kiddora && npm run build:grammarhub && npm run build:kiddyreads",
     "build:kiddora": "cross-env APP=kiddora vite build",
     "build:grammarhub": "cross-env APP=grammarhub vite build",
+    "build:kiddyreads": "cross-env APP=kiddyreads vite build",
     "preview:kiddora": "cross-env APP=kiddora vite preview --port 4173",
     "preview:grammarhub": "cross-env APP=grammarhub vite preview --port 4174",
+    "preview:kiddyreads": "cross-env APP=kiddyreads vite preview --port 4175",
     "test": "vitest run",
     "e2e": "playwright test",
-    "content:grammar": "node scripts/build-grammar.mjs",
     "icons": "node scripts/make-icons.mjs",
     "check:staging": "node scripts/check-staging.mjs"
   },
   "dependencies": {
     "@fontsource/fredoka": "^5.1.0",
+    "@fontsource/fredoka-one": "^5.3.1",
     "@fontsource/nunito": "^5.1.0",
+    "@fontsource/quicksand": "^5.3.1",
     "firebase": "^11.0.0"
   },
   "devDependencies": {

@@ -1,0 +1,26 @@
+/* Spell it Right – measured from the original Kiddora site */
+.kd-spell-pic { width: 190px; height: 190px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: #fff; border: 4px solid var(--kd-blue); border-radius: 26px; box-shadow: inset 0 3px 10px rgba(255, 255, 255, .8), 0 6px 15px rgba(0, 0, 0, .12); }
+.kd-spell-pic .kd-emoji { font-size: 120px; line-height: 1; }
+.kd-spell-word { font: 900 2.4rem Arial, sans-serif; color: #5E17EB; letter-spacing: .32em; margin: 6px 0; min-height: 54px; white-space: pre; }
+.kd-spell-ins { font-size: 1.02rem; font-weight: 800; color: #333; margin: 5px 0 14px; min-height: 28px; }
+.kd-spell-slots, .kd-spell-bank { display: flex; flex-wrap: wrap; justify-content: center; }
+.kd-spell-slots { gap: 8px; margin: 15px 0 18px; min-height: 62px; }
+.kd-spell-bank { gap: 11px; margin: 12px 0 18px; min-height: 78px; align-items: center; }
+.kd-spell-slot { width: 54px; height: 58px; display: flex; align-items: center; justify-content: center; font: 900 2rem Arial, sans-serif; color: #222;
+  background: #fff; border: 3px dashed #8F66D8; border-radius: 14px; }
+.kd-spell-letter { width: 64px; height: 64px; font: 900 2rem Arial, sans-serif; color: var(--kd-dark); cursor: pointer;
+  background: linear-gradient(145deg, #FFDE59, #FFB94D); border: 3px solid #E59B21; border-radius: 18px;
+  box-shadow: 0 5px 0 #C47D18, 0 7px 13px rgba(0, 0, 0, .14); transition: transform .12s, opacity .12s; }
+.kd-spell-letter:active { transform: translateY(3px); box-shadow: 0 2px 0 #C47D18; }
+.kd-spell-letter.used { opacity: .25; transform: scale(.9); }
+.kd-spell-feedback { font: 400 20px 'Fredoka One', cursive; margin: 7px 0; min-height: 32px; }
+.kd-btn.retry { --c: #7ED957; --s: #4fa837; }
+@media (max-width: 619px) {
+  .kd-spell-pic { width: 150px; height: 150px; }
+  .kd-spell-pic .kd-emoji { font-size: 96px; }
+  .kd-spell-word { font-size: 2rem; }
+  .kd-spell-letter { width: 56px; height: 56px; font-size: 1.7rem; }
+  .kd-spell-slot { width: 46px; height: 52px; font-size: 1.7rem; }
+}
+.kd-spell-photo { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }

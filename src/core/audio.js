@@ -4,6 +4,11 @@
  */
 import { store } from './storage.js';
 import { speechLang, getLang } from './i18n/index.js';
+import { loadMalayVoice, clipsFor } from './malayVoice.js';
+
+// Kiddora's recorded Malay voice from the original site (only Kiddora ships the files).
+// Only Kiddora ships the recorded Malay voice (the other apps would just get a 404).
+if (typeof fetch === 'function' && typeof document !== 'undefined' && (typeof __APP__ === 'undefined' || __APP__ === 'kiddora')) loadMalayVoice();
 
 let enabled = store.get('sound', true);
 let ctx;
@@ -105,16 +110,23 @@ let currentAudio = null;
 export function speak(text, { lang = getLang(), audioSrc, rate = 0.85, pitch = 1.05, onStart } = {}) {
   if (!enabled || !text) return Promise.resolve();
   if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-  if (audioSrc) {
+  // BM with no file given: the recorded voice, phrase by phrase, when every word has a recording.
+  const files = audioSrc ? [audioSrc] : (lang === 'ms' ? clipsFor(text) : null);
+  if (files) {
     stopSpeaking();
     return new Promise((resolve) => {
       const a = getPlayer();
       if (!a) { tts(text, lang, rate, pitch, onStart).then(resolve); return; }
       currentAudio = a;
-      a.onended = () => { if (currentAudio === a) currentAudio = null; resolve(); };
+      let i = 0;
+      a.onended = () => {
+        if (currentAudio !== a) return resolve();
+        if (++i < files.length) { a.src = files[i]; a.play().catch(() => { currentAudio = null; resolve(); }); return; }
+        currentAudio = null; resolve();
+      };
       a.onplaying = () => { a.onplaying = null; onStart?.('audio'); };
       a.onerror = () => { a.onerror = null; currentAudio = null; tts(text, lang, rate, pitch, onStart).then(resolve); };
-      a.src = audioSrc;
+      a.src = files[0];
       a.play().catch((e) => {
         if (currentAudio !== a) return resolve(); // replaced meanwhile
         currentAudio = null;
@@ -222,7 +234,48 @@ function tone(freq, start, dur, type = 'sine', gain = 0.18) {
   o.stop(c.currentTime + start + dur + 0.05);
 }
 
+/** Same shape as the original Kiddora site's sounds: start at full volume, fade straight down. */
+function note(type, freq, start, dur, gain = 0.3, toFreq = null, exp = false) {
+  const c = audioCtx();
+  if (!c) return;
+  const o = c.createOscillator();
+  const g = c.createGain();
+  const t0 = c.currentTime + start;
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t0);
+  if (toFreq) o.frequency[exp ? 'exponentialRampToValueAtTime' : 'linearRampToValueAtTime'](toFreq, t0 + dur);
+  g.gain.setValueAtTime(gain, t0);
+  g.gain.linearRampToValueAtTime(0.01, t0 + dur);
+  o.connect(g).connect(c.destination);
+  o.start(t0);
+  o.stop(t0 + dur);
+}
+
 export const sfx = {
+  // Match the Letters – the sounds from the original Kiddora site
+  matchGrab() { if (!enabled) return; note('sine', 600, 0, 0.08, 0.2, 300, true); }, // click when picking up a bee/flower
+  matchRight() { if (!enabled) return; note('triangle', 523.25, 0, 0.15); note('triangle', 659.25, 0.1, 0.2); }, // two-note "ding-ding"
+  matchWrong() { if (!enabled) return; note('sawtooth', 220, 0, 0.25, 0.3, 130); }, // low buzz sliding down
+  /** The original Kiddora site's "all done" applause: 8 filtered noise claps (playCompletionApplause). */
+  applause() {
+    if (!enabled) return;
+    const c = audioCtx();
+    if (!c) return;
+    const duration = 0.16;
+    const buffer = c.createBuffer(1, Math.ceil(c.sampleRate * duration), c.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    const now = c.currentTime;
+    for (const offset of [0, 0.11, 0.22, 0.34, 0.47, 0.60, 0.75, 0.91]) {
+      const src = c.createBufferSource(), filter = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = buffer; filter.type = 'bandpass'; filter.frequency.value = 1100 + offset * 420;
+      g.gain.setValueAtTime(0.001, now + offset);
+      g.gain.exponentialRampToValueAtTime(0.24, now + offset + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, now + offset + duration);
+      src.connect(filter).connect(g).connect(c.destination);
+      src.start(now + offset); src.stop(now + offset + duration);
+    }
+  },
   correct() { if (!enabled) return; tone(660, 0, 0.12); tone(880, 0.1, 0.18); tone(1175, 0.22, 0.25); },
   wrong() { if (!enabled) return; tone(220, 0, 0.18, 'triangle', 0.2); tone(180, 0.16, 0.25, 'triangle', 0.2); },
   tap() { if (!enabled) return; tone(520, 0, 0.06, 'sine', 0.08); },

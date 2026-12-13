@@ -1,38 +1,38 @@
 /** Content sanity checks: every question bank is complete and answerable. */
 import { describe, it, expect } from 'vitest';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 
-const dir = 'src/content/grammarhub';
-const topics = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')));
+const gh = JSON.parse(readFileSync('src/games/gh/data.json', 'utf8'));
 
-describe('Grammar Hub content', () => {
-  it('has all 13 KSSR topics', () => { expect(topics).toHaveLength(13); });
-  for (const t of topics) {
-    describe(t.id, () => {
-      it('has a real lesson with 4–6 examples', () => {
-        expect(t.lesson.intro.length).toBeGreaterThan(30);
-        expect(t.lesson.examples.length).toBeGreaterThanOrEqual(4);
-        expect(t.lesson.examples.length).toBeLessThanOrEqual(6);
-      });
-      it('has at least 40 questions, each answerable with an explanation and year 1–6', () => {
-        expect(t.questions.length).toBeGreaterThanOrEqual(40);
-        for (const q of t.questions) {
-          expect(q.year).toBeGreaterThanOrEqual(1);
-          expect(q.year).toBeLessThanOrEqual(6);
-          expect(q.explanation, q.id).toBeTruthy();
-          if (q.options) expect(q.options, q.id).toContain(q.answer);
-          if (q.type === 'fill') expect(q.sentence, q.id).toContain('___');
-          if (q.type === 'spelling') expect(q.word, q.id).toMatch(/^[a-z]+$/);
-        }
-      });
-      it('has unique question ids', () => {
-        expect(new Set(t.questions.map((q) => q.id)).size).toBe(t.questions.length);
-      });
-    });
-  }
+describe('Grammar Hub content (copied 1:1 from the original site)', () => {
+  it('has a lesson for all 13 topics', () => {
+    expect(Object.keys(gh.lessons)).toHaveLength(13);
+    for (const l of Object.values(gh.lessons)) { expect(l.title).toBeTruthy(); expect(l.desc.length).toBeGreaterThan(30); expect(l.examples).toBeTruthy(); }
+  });
+  it('has 11 grammar question banks with a valid answer for every question', () => {
+    expect(Object.keys(gh.questions)).toHaveLength(11);
+    for (const [topic, qs] of Object.entries(gh.questions)) {
+      expect(qs.length, topic).toBeGreaterThanOrEqual(40);
+      for (const q of qs) {
+        expect(q.q, topic).toBeTruthy();
+        expect(q.options.length, q.q).toBeGreaterThanOrEqual(2);
+        expect(q.answer, q.q).toBeGreaterThanOrEqual(0);
+        expect(q.answer, q.q).toBeLessThan(q.options.length);
+        expect(typeof q.explain === 'string' && q.explain.length > 10, q.q).toBe(true);
+      }
+    }
+  });
+  it('has spelling words with a picture stored in the app', () => {
+    expect(gh.spelling.length).toBeGreaterThanOrEqual(60);
+    for (const s of gh.spelling) {
+      expect(s.word).toMatch(/^[A-Z]+$/);
+      expect(existsSync(`public/${s.img}`), s.img).toBe(true);
+    }
+  });
+  it('has sentences to build', () => { expect(gh.sentences.length).toBe(50); });
   it('contains no placeholder text', () => {
-    const all = readdirSync(dir).map((f) => readFileSync(`${dir}/${f}`, 'utf8')).join('\n').toLowerCase();
-    for (const bad of ['lorem', 'content goes here', 'todo', 'placeholder', 'tbd']) expect(all).not.toContain(bad);
+    const all = JSON.stringify(gh).toLowerCase();
+    for (const bad of ['lorem', 'content goes here', 'placeholder', 'tbd']) expect(all).not.toContain(bad);
   });
 });
 

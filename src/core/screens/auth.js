@@ -51,10 +51,74 @@ export function loginScreen() {
   el('a.btn.whatsapp', { href: whatsappLink(`Hi ${session.app.name}, I need access.`), target: '_blank', rel: 'noopener' },
     el('span.btn-icon', { 'aria-hidden': 'true' }, '💬'), t('login.contact')));
 
+  if (session.app.readsLogin) { show(readsLogin({ email, pass, msg, setMsg, onsubmit })); return; }
+  // Grammar Hub keeps the original site's login card.
+  if (session.app.classic) { show(classicLogin({ email, pass, msg, setMsg, onsubmit })); return; }
   // Apps with a mascot get the split design: illustrated panel on the left, form on the right.
   const mascot = (session.app.decor || []).find((d) => d.side === 'left');
   if (mascot) { show(splitLogin({ mascot, email, pass, submit, msg, setMsg, onsubmit })); return; }
   show(el('section.screen.auth', {}, form));
+}
+
+/** Kiddy Reads login: the storybook look (cream card, green buttons, KiddyReads logo). */
+function readsLogin({ email, pass, msg, setMsg, onsubmit }) {
+  const app = session.app;
+  email.className = 'kr-input'; email.placeholder = 'example@email.com';
+  pass.className = 'kr-input'; pass.placeholder = '••••••••';
+  const forgot = el('button.kr-link', {
+    type: 'button',
+    onclick: async () => {
+      if (!email.value.includes('@')) { setMsg(t('login.needEmail')); email.focus(); return; }
+      try {
+        await session.backend.resetPassword(email.value);
+        setMsg(t('login.resetSent', { email: email.value }), 'success');
+      } catch (err) { setMsg(t(authErrorKey(err))); }
+    },
+  }, t('login.forgot'));
+  return el('section.screen.auth.kr-login', {},
+    el('form.kr-login-card', { novalidate: true, onsubmit },
+      el('img.kr-login-logo', { src: app.logo, alt: '' }),
+      el('h1', { tabindex: '-1' }, 'KiddyReads'),
+      el('p.kr-login-tag', {}, 'Little stories. Big adventures.'),
+      el('p.kr-login-sub', {}, 'Log in with your Kiddora account.'),
+      el('label', { for: 'email' }, 'Email Address'), email,
+      el('label', { for: 'password' }, 'Password'), pass,
+      msg,
+      el('button.kr-login-btn', { type: 'submit' }, 'Log In 📖'),
+      forgot,
+      el('a.kr-login-wa', { href: whatsappLink(`Hi ${app.name}, I need access.`), target: '_blank', rel: 'noopener' }, '💬 WhatsApp')),
+    el('a.kr-install-fab', { href: '#/install' }, `📱 Install ${app.name}`));
+}
+
+/** Classic Grammar Hub login: a copy of the original site's card. */
+function classicLogin({ email, pass, msg, setMsg, onsubmit }) {
+  const app = session.app;
+  email.className = 'form-input'; email.placeholder = 'example@email.com';
+  pass.className = 'form-input'; pass.placeholder = '••••••••';
+  const forgot = el('button.gh-forgot', {
+    type: 'button',
+    onclick: async () => {
+      if (!email.value.includes('@')) { setMsg(t('login.needEmail')); email.focus(); return; }
+      try {
+        await session.backend.resetPassword(email.value);
+        setMsg(t('login.resetSent', { email: email.value }), 'success');
+      } catch (err) { setMsg(t(authErrorKey(err))); }
+    },
+  }, t('login.forgot'));
+  const card = el('form.gh-login-card', { novalidate: true, onsubmit },
+    el('h1.gh-login-title', { tabindex: '-1' }, app.name),
+    el('h2', {}, 'Welcome Back! 👋'),
+    el('p.gh-login-sub', {}, 'Log in using your authorized email.'),
+    el('div.input-group', {}, el('label', { for: 'email' }, 'Email Address'), email),
+    el('div.input-group', {}, el('label', { for: 'password' }, 'Password'), pass),
+    msg,
+    el('button.action-btn.gh-login-btn', { type: 'submit' }, 'Log In 🚀'),
+    forgot,
+    el('div.gh-login-contact', {},
+      el('p', {}, 'Contact Us'),
+      el('a.action-btn.login-whatsapp-btn', { href: whatsappLink(`Hi ${app.name}, I need access.`), target: '_blank', rel: 'noopener' }, '💬 WhatsApp')));
+  const install = el('a.gh-install-fab', { href: '#/install' }, `📱 Install ${app.name}`);
+  return el('section.screen.auth.gh-login', {}, card, install);
 }
 
 /** Split login: brand + mascot panel, and a clean form panel. */

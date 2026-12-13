@@ -5,7 +5,7 @@ One mobile-first codebase that powers two installable learning web apps:
 | App | Who it is for | Theme |
 |---|---|---|
 | **Kiddora** | Ages 3–6, bilingual English / Bahasa Melayu early learning (ABC, 123, colours, shapes, animals, body parts, food, transport, jobs, colouring) | bright, playful, Fredoka font |
-| **Grammar Hub** | Malaysian primary pupils, KSSR Year 1–6: 13 grammar & spelling topics, 543 questions | blue `#0B63CE`, Nunito font |
+| **Grammar Hub** | Malaysian primary pupils, KSSR: 13 grammar & spelling topics, 547 questions, 67 spelling words, 50 sentences (copied from the original Grammar Hub site) | original look: photo background, dark side menu, Quicksand + Fredoka One fonts |
 
 Built with **Vite + vanilla JavaScript + plain CSS**, **Firebase Auth + Cloud Firestore**, the **Web Speech API**, **Pointer Events** and **Canvas**. It is a **PWA** (offline, installable, iOS-ready) and deploys to **GitHub Pages** with GitHub Actions.
 
@@ -17,6 +17,7 @@ Built with **Vite + vanilla JavaScript + plain CSS**, **Firebase Auth + Cloud Fi
 npm install
 npm run dev               # Kiddora     → http://localhost:5173
 npm run dev:grammarhub    # Grammar Hub → http://localhost:5174
+npm run dev:kiddyreads   # Kiddy Reads → http://localhost:5175
 ```
 
 With no Firebase keys the app runs in **demo mode**: everything is stored in the browser on this device and a yellow banner says so. Demo accounts:
@@ -84,25 +85,20 @@ All learning content is JSON in `src/content/`.
   "info": { "en": "An owl hunts at night.", "ms": "Burung hantu memburu pada waktu malam." } }
 ```
 
-Other files: `alphabet.json` (letters + spelling words per language), `numbers.json`, `colours.json`, `body.json` (incl. figure label positions), `food.json`, `transport.json`, `shapes.json` (SVG paths), `jobs.json`, `syllables.json` (Bijak Suku Kata), `colouring.json` (outline SVG paths + palette).
+Other files: `alphabet.json` (letters + spelling words per language), `colours.json`, `body.json` (incl. figure label positions), `food.json`, `transport.json`, `shapes.json` (SVG paths), `jobs.json`, `syllables.json` (Bijak Suku Kata), `colouring.json` (outline SVG paths + palette).
 
-**Grammar Hub** – one file per topic in `src/content/grammarhub/<topic>.json`:
+**Grammar Hub** is a 1:1 copy of the original Grammar Hub site. Everything is in [`src/games/gh/data.json`](src/games/gh/data.json):
 
 ```jsonc
 {
-  "id": "nouns", "title": "Nouns",
-  "lesson": { "intro": "...", "points": ["..."], "examples": [{ "text": "The [[cat]] sleeps.", "note": "..." }], "tip": "..." },
-  "questions": [
-    { "id": "nouns-046", "type": "fill", "year": 2, "prompt": "Choose the correct word to complete the sentence.",
-      "sentence": "We buy fish at the ___.", "options": ["market", "happy", "run"], "answer": "market",
-      "explanation": "A market is a place, so it is a noun." }
-  ]
+  "lessons":   { "nouns": { "title": "Nouns", "desc": "<strong>Nouns</strong> are …", "examples": "<ul><li>…</li></ul>" }, … },
+  "questions": { "nouns": [ { "q": "My father drives a new ________ to work.", "options": ["caring", "car", "cared", "cars"], "answer": 1 } ], … },
+  "spelling":  [ { "word": "CAT", "img": "images/grammarhub/spelling/cat.webp" } ],
+  "sentences": [ "The cat is sleeping on the mat." ]
 }
 ```
 
-Question types: `mc` (multiple choice), `fill` (sentence with `___`), `spot` (`sentence` + wrong word in `answer` + `correction`), `spelling` (`word`, `hint`, optional `audio`), `build` (`answer` = the full sentence). `year` (1–6) filters questions by the learner's level. `[[word]]` highlights a word.
-
-The banks were generated from the compact tables in `scripts/build-grammar.mjs` (`npm run content:grammar`); you can keep using that script **or** edit the JSON directly – but not both, since running the script overwrites the JSON. `npm test` checks every bank (≥ 40 questions, answer in options, explanation present, no placeholder text).
+`answer` is the position of the right option (0 = first). Spelling pictures go in `public/images/grammarhub/spelling/`. The topics and their home-page labels are listed in `src/apps/grammarhub/config.js`. `npm test` checks every bank (every answer valid, every spelling picture present, no placeholder text).
 
 ### Money module (shop scene)
 
@@ -157,8 +153,8 @@ src/games/                 engines: learnCards, multipleChoice, findIt, matchLin
                            sortBuckets, swapToMatch, popBalloon, tracing, colouring, spelling, buildSentence,
                            arithmetic, lessonPage, quiz (mixed) + shared runner and drag-and-drop helper
 src/apps/kiddora/          config.js (modules → activities → engines), builders.js (JSON → engine configs)
-src/apps/grammarhub/       config.js (13 topics: lesson → choose 5/10/20/40 → quiz)
-src/content/               JSON content for both apps
+src/apps/grammarhub/       config.js (13 topics), classic.css (original look); game: src/games/gh/ (Lesson Time → 5/10/20/40 → quiz → results)
+src/content/               JSON content for Kiddora
 tests/unit, tests/e2e      Vitest and Playwright
 firestore.rules            security rules
 ```

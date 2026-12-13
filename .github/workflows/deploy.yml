@@ -2,7 +2,7 @@
 #
 # One Pages site serves production AND staging:
 #   /                      landing page          (from main)
-#   /kiddora/, /grammarhub/  PRODUCTION apps     (from main, Firebase: kiddora-grammarhub)
+#   /kiddora/, /grammarhub/, /kiddyreads/  PRODUCTION apps     (from main, Firebase: kiddora-grammarhub)
 #   /staging/...           STAGING copy          (from dev,  Firebase: kiddora-grammarhub-dev)
 # A push to either branch runs the tests for that branch, then rebuilds BOTH
 # branches and publishes them together (Pages hosts one site per repo).
@@ -73,7 +73,7 @@ jobs:
           npm run build
           mkdir -p ../_site
           cp site/index.html ../_site/
-          cp -r dist/kiddora dist/grammarhub ../_site/
+          cp -r dist/*/ ../_site/   # every app this branch builds
 
       - name: Check out dev
         id: dev
@@ -100,7 +100,7 @@ jobs:
           npm run build
           mkdir -p ../_site/staging
           cp site/index.html ../_site/staging/
-          cp -r dist/kiddora dist/grammarhub ../_site/staging/
+          cp -r dist/*/ ../_site/staging/   # every app this branch builds
 
       - run: touch _site/.nojekyll && ls _site _site/staging 2>/dev/null || true
       - uses: actions/configure-pages@v5

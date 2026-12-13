@@ -1,0 +1,79 @@
+/* letterMatch – Match the Letters: page picker + bees and flowers (Kiddora) */
+.screen.play.engine-letterMatch > .screen-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.engine-letterMatch .play-stage { padding-top: 0; }
+
+/* step 1: how many pages */
+.lm-pick { width: min(564px, 100%); margin: 77px auto 0; text-align: center; }
+.lm-title {
+  margin: 0; font-size: 1.4rem; line-height: 1.2; color: #7b2ff7;
+  text-shadow: 0 0 10px rgba(180, 120, 255, .55), 0 0 2px #fff;
+}
+.lm-sub { margin: 4px 0 16px; font-size: .9rem; font-weight: 600; color: #fff; -webkit-text-stroke: .6px #1b1b3a; paint-order: stroke fill; }
+.lm-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lm-opt {
+  height: 44px; border: 0; border-radius: 12px; background: #c58cfa; color: #fff;
+  font: inherit; font-size: 1rem; font-weight: 700; box-shadow: 0 4px 0 #9a5bd6; cursor: pointer;
+}
+.lm-opt:hover { filter: brightness(1.05); }
+.lm-opt:active, .lm-blue:active { transform: translateY(3px); box-shadow: none; }
+.lm-blue {
+  margin-top: 34px; height: 42px; padding: 0 22px; border: 0; border-radius: 14px; background: #3398da; color: #fff;
+  font: inherit; font-weight: 700; box-shadow: 0 4px 0 #20618d; cursor: pointer;
+}
+.lm-pick button:focus-visible, .lm-game button:focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
+
+/* step 2: game */
+.lm-game { width: min(644px, 100%); margin: 77px auto 0; text-align: center; }
+.lm-bar {
+  width: min(564px, 100%); box-sizing: border-box; height: 34px; margin: 0 auto; padding: 0 16px; border-radius: 12px;
+  background: #f6edc0; color: #3b3b3b; font-size: .82rem; font-weight: 600;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.lm-how { margin: 18px auto 10px; max-width: 564px; font-size: .9rem; font-weight: 600; color: #fff; -webkit-text-stroke: .6px #1b1b3a; paint-order: stroke fill; }
+.lm-area { position: relative; display: flex; justify-content: space-between; touch-action: none; user-select: none; -webkit-user-select: none; }
+.lm-col { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 22px; }
+.lm-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+.lm-line { stroke-linecap: round; }
+.lm-line.live { stroke: #ffd84d; stroke-width: 6; stroke-dasharray: 2 12; }
+.lm-line.done { stroke: #7ed957; stroke-width: 6; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+
+.lm-bee, .lm-flower {
+  display: block; padding: 0; border: 0; background: none; cursor: grab; touch-action: none;
+  transition: transform .15s; -webkit-tap-highlight-color: transparent;
+}
+.lm-bee { width: 128px; height: 94px; }
+.lm-flower { width: 104px; height: 104px; margin-top: -5px; margin-bottom: -5px; }
+.lm-bee svg, .lm-flower svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .25)); }
+.lm-ch { font-family: inherit; font-weight: 700; font-size: 46px; fill: #1d1d1d; }
+.lm-bee:hover, .lm-flower:hover, .lm-bee.hover, .lm-flower.hover, .lm-bee.active, .lm-flower.active { transform: scale(1.08); }
+.lm-bee.picked, .lm-flower.picked { transform: scale(1.1); filter: drop-shadow(0 0 8px #ffd84d); }
+.lm-bee.done, .lm-flower.done { cursor: default; transform: none; }
+.lm-bee.done svg, .lm-flower.done svg { filter: drop-shadow(0 0 6px rgba(126, 217, 87, .9)); }
+.lm-shake { animation: lmShake .4s ease; }
+@keyframes lmShake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+.lm-foot .lm-blue { margin-top: 22px; }
+
+/* stars after each page */
+.lm-stars { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; z-index: 5; }
+.lm-star {
+  position: absolute; left: 0; top: 0; width: var(--size); height: var(--size); translate: -50% -50%; background: var(--c); --peak: var(--o);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: lmStar 1.9s ease-out var(--delay) both;
+}
+@keyframes lmStar {
+  0% { transform: translate(0, 0) scale(.2); opacity: 0; }
+  12% { opacity: var(--peak); }
+  35% { transform: translate(var(--x), var(--y)) scale(1.2) rotate(calc(var(--rot) * .4)); opacity: var(--peak); }
+  80% { opacity: var(--peak); }
+  100% { transform: translate(var(--x), calc(var(--y) + var(--fall))) scale(.8) rotate(var(--rot)); opacity: 0; }
+}
+
+@media (max-width: 619px) {
+  .lm-pick, .lm-game { margin-top: 8px; }
+  .lm-bar { font-size: .74rem; padding: 0 10px; }
+  .lm-area { padding: 0 4px; }
+  .lm-col { gap: 14px; }
+  .lm-bee { width: 104px; height: 76px; }
+  .lm-flower { width: 86px; height: 86px; margin: -5px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .lm-shake { animation: none; } }

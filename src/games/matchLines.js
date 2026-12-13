@@ -44,7 +44,8 @@ function render(q, { stage }, ctx) {
   const dotPos = (item) => {
     const b = board.getBoundingClientRect();
     const r = item.querySelector('.dot').getBoundingClientRect();
-    return { x: r.left + r.width / 2 - b.left, y: r.top + r.height / 2 - b.top };
+    const k = board.offsetWidth / (b.width || 1); // screen px -> board px (differs when scaled to fit)
+    return { x: (r.left + r.width / 2 - b.left) * k, y: (r.top + r.height / 2 - b.top) * k };
   };
   const line = (a, color) => {
     const l = document.createElementNS(NS, 'line');
@@ -107,8 +108,9 @@ function render(q, { stage }, ctx) {
     if (!live) return;
     const b = board.getBoundingClientRect();
     live.moved = true;
-    live.line.setAttribute('x2', e.clientX - b.left);
-    live.line.setAttribute('y2', e.clientY - b.top);
+    const k = board.offsetWidth / (b.width || 1);
+    live.line.setAttribute('x2', (e.clientX - b.left) * k);
+    live.line.setAttribute('y2', (e.clientY - b.top) * k);
   });
   const finish = (e) => {
     if (!live) return;

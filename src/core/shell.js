@@ -2,12 +2,13 @@
  * App shell: header (logo, menu, sound, language, help), slide-in menu,
  * offline banner, and the <main> outlet screens render into.
  */
-import { el, clear } from './ui.js';
+import { el, clear, cssUrl } from './ui.js';
 import { t, getLang, setLang, onLangChange } from './i18n/index.js';
 import { isSoundOn, setSound, onSoundChange, stopSpeaking } from './audio.js';
 import { session } from './session.js';
 import { whatsappLink, DEMO_MODE, STAGE } from './config.js';
 import { navigate, resolve } from './router.js';
+import { syncMusic } from './music.js';
 
 let outlet;
 let header;
@@ -30,6 +31,11 @@ export function mountShell(root) {
     setTimeout(() => { banner.hidden = true; }, 2500);
   });
   const stage = STAGE ? el('div.stage-banner', { role: 'note' }, t('app.stageBanner')) : null;
+  if (session.app.classic) {
+    // Original Grammar Hub look: photo background, always-open side menu on wide screens.
+    document.body.classList.add('gh-classic');
+    document.body.style.setProperty('--gh-bg', cssUrl(session.app.classic.background));
+  }
   root.append(...[header, banner, stage, DEMO_MODE ? el('div.demo-banner', { role: 'note' }, t('app.demoBanner')) : null, menu, outlet].filter(Boolean));
   renderHeader();
   onLangChange(() => { renderHeader(); resolve(); });
@@ -38,7 +44,14 @@ export function mountShell(root) {
 
 export function renderHeader() {
   const app = session.app;
+  syncMusic(); // header redraws on sign-in/out and sound changes – the music follows them
   const signedIn = !!session.user;
+  if (app.classic) {
+    // Only the ☰ button (shown on phones); the side menu holds everything else.
+    clear(header).append(el('button.icon-btn.menu-toggle.gh-toggle', { 'aria-label': t('nav.menu'), 'aria-controls': 'app-menu', 'aria-expanded': 'false', onclick: toggleMenu }, '☰'));
+    renderMenu();
+    return;
+  }
   clear(header).append(
     signedIn
       ? el('button.icon-btn.menu-toggle', { 'aria-label': t('nav.menu'), 'aria-controls': 'app-menu', 'aria-expanded': 'false', onclick: toggleMenu }, '☰')
@@ -66,11 +79,12 @@ export function renderHeader() {
 }
 
 function renderMenu() {
+  if (session.app.classic) { renderClassicMenu(); return; }
   if (session.app.mascotFly) { renderArtMenu(); return; }
   const items = [
     ['🏠', 'nav.home', '#/home'],
-    ['👧', 'nav.profiles', '#/profiles'],
-    ['🏆', 'nav.scores', '#/scores'],
+    session.app.start ? null : ['👧', 'nav.profiles', '#/profiles'],
+    session.app.start ? null : ['🏆', 'nav.scores', '#/scores'],
     ['📲', 'nav.install', '#/install'],
     ['🔑', 'nav.password', '#/password'],
     session.role === 'admin' ? ['🛡️', 'nav.admin', '#/admin'] : null,
@@ -125,6 +139,33 @@ function renderArtMenu() {
   if (!menu.hidden) markActive();
 }
 
+/** Original Grammar Hub side menu: bouncing round logo, name, subtitle, then the pages (once signed in). */
+function renderClassicMenu() {
+  const app = session.app;
+  const c = app.classic;
+  const item = (icon, label, href, extra = {}) => el('li', el(`a.nav-item${extra.cls || ''}`, {
+    href, 'data-route': extra.external ? null : href, onclick: closeMenu,
+    ...(extra.external ? { target: '_blank', rel: 'noopener' } : {}),
+    style: extra.bg ? { backgroundColor: extra.bg, color: 'white' } : {},
+  }, el('span', { 'aria-hidden': 'true' }, icon), label));
+  clear(menu).append(
+    el('div.sidebar-logo', {}, el('img', { src: c.logo, alt: `${app.name} Logo` })),
+    el('div.sidebar-title', app.name),
+    el('div.sidebar-subtitle', c.subtitle),
+    session.user ? el('ul.nav-menu', {},
+      item('📚', 'Home', '#/home'),
+      item('👤', 'Profiles', '#/profiles'),
+      item('🏆', 'Scores', '#/scores'),
+      (c.links || []).map(([icon, label, href, bg]) => item(icon, label, href, { external: true, bg })),
+      item('📱', 'Add this app to home screen', '#/install', { bg: '#191970' }),
+      item('🔑', t('nav.password'), '#/password'),
+      session.role === 'admin' ? item('🛡️', t('nav.admin'), '#/admin') : null,
+      item('💬', 'WhatsApp', whatsappLink(`Hi ${app.name}`), { external: true, cls: '.whatsapp-btn' }),
+      el('li', el('button.nav-item.logout-btn', { type: 'button', onclick: logout }, el('span', { 'aria-hidden': 'true' }, '🚪'), 'Logout')))  : [],
+  );
+  markActive();
+}
+
 /** Mark the menu item for the current page. */
 function markActive() {
   const here = location.hash.split('?')[0] || '#/home';
@@ -165,6 +206,7 @@ export function show(node) {
   keepMenuFor = null;
   if (!keep) closeMenu();
   clear(outlet).append(node);
+  if (session.app.classic) markActive(); // the side menu stays open on wide screens
   window.scrollTo(0, 0);
   if (keep && !menu.hidden) menu.querySelector(`.km-pill[lang="${keep}"]`)?.focus();
   else (outlet.querySelector('h1') || outlet).focus({ preventScroll: true });

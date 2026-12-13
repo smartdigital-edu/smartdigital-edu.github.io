@@ -1,0 +1,47 @@
+/* Shapes module – sizes measured from the original Kiddora site. */
+.kd-title.shape-yellow { color: #FFDE59; text-shadow: 2px 2px 0 #5E17EB; }
+.shape-svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 7px 7px rgba(0, 0, 0, .16)); }
+.shape-svg.no-shadow { filter: none; }
+
+/* Learn */
+.kd-shapes { width: min(100%, 900px); }
+.shape-progress-pill { display: inline-block; background: rgba(255, 255, 255, .92); border: 2px solid var(--kd-blue); border-radius: 999px; padding: 7px 14px; font-weight: 800; margin-top: 8px; }
+.shape-learn-card { width: 100%; margin: 20px 0; padding: 25px; background: rgba(255, 249, 196, .95); border: 4px dashed #FBC02D; border-radius: 25px;
+  display: flex; flex-direction: column; align-items: center; box-shadow: 0 8px 25px rgba(0, 0, 0, .12); }
+.shape-learn-visual { width: 200px; height: 200px; flex: 0 0 200px; margin: 15px auto; display: flex; align-items: center; justify-content: center; }
+.shape-learn-name { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: #2C3E50; margin: 10px 0; }
+
+/* Match the Shape / Match Me (the rope board from Match the Colour) */
+.shape-ins { margin: 6px auto 12px; }
+.shape-status { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: rgba(255, 249, 196, .95);
+  border-radius: 15px; padding: 10px 16px; font-weight: 800; margin: 12px 0; }
+.kd-shape-match .shape-mini { width: 135px; height: 135px; padding: 8px; border: 4px solid var(--kd-blue); border-radius: 18px; background: #fff;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .12); pointer-events: none; }
+.kd-match-me .shape-box-item { width: 185px; height: 135px; flex: 0 0 135px; display: flex; align-items: center; justify-content: center; }
+.kd-match-me .shape-box { width: 135px; height: 135px; padding: 10px; border: 4px solid var(--kd-blue); border-radius: 18px; background: #FFF3D6;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .12); pointer-events: none; transition: transform .2s, background .2s; }
+.kd-match-me .rope-item.selected .shape-box { transform: scale(1.04); }
+.shape-svg.bw .shape-fill { fill: #4A4A4A; }
+
+/* Draw the Shape */
+.kd-shape-draw .shape-tracing-board { background: rgba(255, 255, 255, .98); border: 5px solid #C38FFF; border-radius: 30px; padding: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .16); margin: 12px auto 18px; width: 100%; }
+.shape-trace-name { font-family: 'Fredoka One', cursive; font-size: 1.6rem; color: #5E17EB; margin-bottom: 10px; }
+.shape-trace-canvas-wrap { position: relative; width: 100%; height: clamp(360px, 58vw, 520px); border-radius: 22px; overflow: hidden;
+  background: #fff; border: 3px solid #ECE4FF; touch-action: none; }
+.shape-trace-canvas-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.shape-trace-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; }
+.shape-trace-row .trace-progress { min-width: 115px; padding: 9px 13px; border-radius: 14px; background: rgba(255, 249, 196, .96); border: 2px solid #FBC02D; font-weight: 900; color: #5B4600; }
+.kd-btn.shape-clear { background: #FF66C4; box-shadow: 0 5px 0 #B33687, 0 8px 20px rgba(0, 0, 0, .15); }
+
+@media (max-width: 768px) {
+  .kd-shape-match .shape-mini, .kd-match-me .shape-box { width: 116px; height: 116px; border-width: 3px; border-radius: 15px; }
+  .kd-match-me .shape-box-item { width: 142px; height: 116px; flex-basis: 116px; }
+  .kd-shape-draw .shape-tracing-board { padding: 8px; border-radius: 23px; }
+  .shape-trace-canvas-wrap { height: min(112vw, 470px); min-height: 340px; }
+}
+@media (max-width: 430px) {
+  .kd-shape-match .shape-mini, .kd-match-me .shape-box { width: 104px; height: 104px; }
+  .kd-match-me .shape-box-item { width: 120px; height: 110px; flex-basis: 110px; }
+  .shape-trace-canvas-wrap { height: 330px; min-height: 0; }
+}

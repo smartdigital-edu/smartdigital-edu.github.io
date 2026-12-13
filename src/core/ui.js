@@ -44,6 +44,13 @@ function append(node, children) {
   }
 }
 
+/**
+ * A picture address for CSS: url("<full address>"). Use it whenever a picture is handed to a stylesheet
+ * through a CSS variable (--x: url(...)): a short address there is looked up from the stylesheet's own
+ * folder (assets/ in the built app), not the page, so the picture goes missing online.
+ */
+export const cssUrl = (path) => `url("${new URL(path, document.baseURI).href}")`;
+
 export const clear = (node) => { while (node.firstChild) node.firstChild.remove(); return node; };
 
 /** Big rounded button with optional emoji icon. */

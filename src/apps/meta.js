@@ -12,6 +12,15 @@ export const APPS = {
     bg: '#0F2A5C',
     lang: 'en',
   },
+  kiddyreads: {
+    id: 'kiddyreads',
+    name: 'Kiddy Reads',
+    title: 'Kiddy Reads – Little stories. Big adventures.',
+    description: '50 read-along storybooks for young children, with narration and tap-to-hear words.',
+    theme: '#287C71',
+    bg: '#FFF9EB',
+    lang: 'en',
+  },
   grammarhub: {
     id: 'grammarhub',
     name: 'Grammar Hub',

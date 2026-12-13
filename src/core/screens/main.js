@@ -18,6 +18,7 @@ export function homeScreen() {
   const p = session.profile;
   const app = session.app;
   if (app.home) return designedHome(app, p);
+  if (app.classic) return classicHome(app, p);
   show(el('section.screen.home', {},
     el('div.home-hello', {},
       el('span.avatar.big', { 'aria-hidden': 'true' }, p.avatar),
@@ -39,6 +40,19 @@ function designedHome(app, p) {
       el('h1.home-hi', { tabindex: '-1' }, tx(h.hello).replace('{name}', p.name), ' ', el('span.wave', { 'aria-hidden': 'true' }, '👋')),
       el('p.home-pick', tx(h.pick))),
     el('ul.module-grid', {}, app.modules.map((m) => el('li', {}, moduleTile(m, app))))));
+}
+
+/** The original Grammar Hub home: logo, greeting, profile badge with Switch, colourful topic buttons. */
+function classicHome(app, p) {
+  show(el('section.screen.home.gh-home', {},
+    el('div.home-header', {},
+      el('img.home-app-logo', { src: app.classic.logo, alt: `${app.name} Logo` }),
+      el('h1.home-intro-title', { tabindex: '-1' }, `Hi ${p.name}! 👋`),
+      el('div.active-profile-badge', {},
+        el('span', {}, 'Profile: ', el('strong', { style: { color: '#5E17EB' } }, p.name)),
+        el('a.switch-profile-btn', { href: '#/profiles' }, 'Switch 🔄')),
+      el('p.home-intro-subtitle', 'Pick a topic below to start learning.')),
+    el('div.topic-grid', {}, app.modules.map((m) => el('a.topic-btn', { href: `#/play/${m.id}/${m.direct}` }, tx(m.title))))));
 }
 
 let greetedProfile = null;
@@ -146,7 +160,7 @@ function moduleTile(m, app) {
     }
     return el('a.module-card.pic', {
       style: { '--tint': m.tint || m.color },
-      href: m.direct ? `#/play/${m.id}/${m.direct}` : `#/m/${m.id}`,
+      href: m.link || (m.direct ? `#/play/${m.id}/${m.direct}` : `#/m/${m.id}`),
       'aria-label': sub ? `${tx(m.title)}, ${sub}` : tx(m.title),
       onclick: () => { sfx.tap(); if (app.bilingual) speak(tx(m.title)); },
     }, ...body);
@@ -165,6 +179,7 @@ function moduleTile(m, app) {
 export function moduleScreen({ params }) {
   const m = findModule(params.module);
   if (!m || m.comingSoon) return navigate('/home', { replace: true });
+  if (m.page) return designedModule(m);
   show(screen(tx(m.title), { back: '#/home', cls: 'module' },
     el(`ul.activity-grid${m.activities.every((a) => a.image) ? '.pics' : ''}`, {}, m.activities.map((a) => el('li', {},
       el(`a.activity-card${a.image ? '.pic' : ''}`, {
@@ -179,9 +194,29 @@ export function moduleScreen({ params }) {
     backdrop()));
 }
 
+/** Activity page with its own design (e.g. Kiddora ABC): title, subtitle, white picture cards, "Back to Home". */
+function designedModule(m) {
+  show(el('section.screen.module.module-designed', {},
+    (session.app.home?.monsters || []).map((mo) => el(`img.home-monster.${mo.corner}`, { src: mo.src, alt: '', 'aria-hidden': 'true', draggable: 'false' })),
+    el('div.md-head', {},
+      el('h1.md-title', { tabindex: '-1' }, tx(m.page.title), ' ', el('span.md-emoji', { 'aria-hidden': 'true' }, m.emoji)),
+      el('p.md-sub', tx(m.page.sub))),
+    el('ul.md-grid', {}, m.activities.map((a) => el('li', {},
+      el('a.md-card', {
+        href: `#/play/${m.id}/${a.id}`,
+        onclick: () => { sfx.tap(); speak(tx(a.title)); },
+      },
+      el('img.md-img', { src: a.image, alt: '', decoding: 'async', draggable: 'false' }),
+      el('span.sr-only', tx(a.title)))))),
+    el('div.md-foot', {},
+      el('a.md-back', { href: '#/home' }, t('nav.backHome'), ' ', el('span', { 'aria-hidden': 'true' }, '🏠')))));
+}
+
 /** The home decorations again, softly blurred behind activity lists and games. */
-const backdrop = () => (session.app.decor || [])
-  .map((d) => el(`img.home-deco.bg.${d.side}`, { src: d.src, alt: '', 'aria-hidden': 'true', draggable: 'false' }));
+// Apps with the designed home (Kiddora) show its corner monsters, softly blurred.
+const backdrop = () => (session.app.home?.monsters
+  ? session.app.home.monsters.map((mo) => el(`img.home-monster.bg.${mo.corner}`, { src: mo.src, alt: '', 'aria-hidden': 'true', draggable: 'false' }))
+  : (session.app.decor || []).map((d) => el(`img.home-deco.bg.${d.side}`, { src: d.src, alt: '', 'aria-hidden': 'true', draggable: 'false' })));
 
 /* ---------------- play ---------------- */
 let lastResult = null;
@@ -210,15 +245,18 @@ export async function playScreen({ params, query }) {
     return;
   }
 
+  if (session.app.kids) fitToScreen(stage);
   const begin = (cfg) => {
     clear(stage);
     const startedAt = Date.now();
     start(stage, cfg, {
       t, tx, speak, sfx, lang: getLang(), app: session.app,
       title,
+      back: back.replace(/^#/, ''),
       kids: !!session.app.kids,
       navigate,
-      finish: async ({ correct, total, items, save = true }) => {
+      // showResults: false = save the score but stay on the game's own results screen (Grammar Hub).
+      finish: async ({ correct, total, items, save = true, showResults = true }) => {
         const attempt = buildAttempt({
           profileId: session.profile.id, app: session.app.id, module: m.id, activity: a.id,
           title: m.direct ? tx(a.title, 'en') : `${tx(m.title, 'en')} – ${tx(a.title, 'en')}`, correct, total, startedAt,
@@ -227,6 +265,7 @@ export async function playScreen({ params, query }) {
         if (save) {
           try { await session.backend.addAttempt(session.user.uid, session.profile.id, attempt); } catch (e) { console.warn(e); }
         }
+        if (!showResults) return;
         lastResult = { ...attempt, displayTitle: title, retry: location.hash, back };
         navigate('/results');
       },
@@ -245,6 +284,39 @@ export async function playScreen({ params, query }) {
     return;
   }
   begin({ ...config, count: Number(query.n) || config.count });
+}
+
+/**
+ * Kiddora on tablets and computers: when a game is taller than the screen, scale it down so it
+ * fits without scrolling (never below 60%). Phones keep their normal scrolling layout.
+ * Games that convert screen positions into their own drawing positions allow for this scale.
+ */
+function fitToScreen(stage) {
+  let frame = 0;
+  const fit = () => {
+    frame = 0;
+    if (!stage.isConnected) { ro.disconnect(); window.removeEventListener('resize', schedule); return; }
+    stage.style.transform = ''; stage.style.marginBottom = '';
+    if (innerWidth < 700 || innerHeight < 420) return;
+    const h = stage.offsetHeight;
+    if (document.scrollingElement.scrollHeight <= innerHeight + 1) return; // already fits
+    const box = stage.getBoundingClientRect();
+    const top = box.top + scrollY;
+    // Space the page keeps below the game (padding, buttons, margins), measured rather than guessed.
+    const below = Math.max(0, document.scrollingElement.scrollHeight - (box.bottom + scrollY));
+    const room = innerHeight - top - below - 4;
+    if (h <= room || room <= 0) return;
+    const k = Math.max(0.6, room / h);
+    stage.style.transformOrigin = 'top center';
+    stage.style.transform = `scale(${k})`;
+    stage.style.marginBottom = `${-Math.ceil(h * (1 - k))}px`;
+    // Keep that negative margin inside the screen (otherwise it collapses through and the page stays tall).
+    if (getComputedStyle(stage.parentElement).display === 'block') stage.parentElement.style.display = 'flow-root';
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(fit); };
+  const ro = new ResizeObserver(schedule);
+  ro.observe(stage);
+  window.addEventListener('resize', schedule);
 }
 
 function collectImages(config) {
