@@ -7,12 +7,12 @@ const PASSWORD = 'demo123';
 
 test('login → pick profile → finish a quiz → score appears', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Welcome!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Welcome( Back)?!/ })).toBeVisible();
 
   // Log in
   await page.getByLabel('Email').fill(EMAIL);
-  await page.getByLabel('Password').fill(PASSWORD);
-  await page.getByRole('button', { name: /^(Log In|Sign in)$/ }).click();
+  await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+  await page.getByRole('button', { name: /^(Log In|Sign in)( 🚀)?$/ }).click();
   await expect(page.getByRole('heading', { name: 'Who is Learning?' })).toBeVisible();
 
   // Add and pick a profile

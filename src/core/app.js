@@ -12,7 +12,7 @@ import { loginScreen, passwordScreen, adminScreen, setLoginMessage } from './scr
 import { profilesScreen } from './screens/profiles.js';
 import { homeScreen, moduleScreen, playScreen, resultsScreen, scoresScreen, installScreen, helpScreen } from './screens/main.js';
 
-const PUBLIC = new Set(['/login', '/help']);
+const PUBLIC = new Set(['/login', '/help', '/install']);
 
 export async function boot(appConfig) {
   session.app = appConfig;
