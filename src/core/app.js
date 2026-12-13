@@ -48,6 +48,13 @@ export async function boot(appConfig) {
     return true;
   });
 
+  // Until sign-in is known: the logo and "Loading…", never a blank page.
+  show(el('section.screen.boot-loading', { 'aria-busy': 'true' },
+    el('img.boot-logo', { src: appConfig.home?.logo || `./icons/${appConfig.id}-192.png`, alt: '' }),
+    el('p', t('app.loading'))));
+  // After a fast start the background check may find the active learner was removed elsewhere.
+  session.recheckDone = ({ lostProfile }) => { if (lostProfile && !appConfig.start) navigate('/profiles', { replace: true }); };
+
   let started = false;
   session.backend.onAuth(async (user) => {
     let status;
@@ -57,6 +64,7 @@ export async function boot(appConfig) {
       setLoginMessage(t('login.network'));
     }
     if (status === 'denied') setLoginMessage(t('login.notAllowed', { email: user.email }));
+    if (status === 'signed-out' && session.revoked) { setLoginMessage(t('login.notAllowed', { email: session.revoked })); session.revoked = null; }
     session.ready = true;
     renderHeader();
     if (!started) { started = true; startRouter(); return; }
