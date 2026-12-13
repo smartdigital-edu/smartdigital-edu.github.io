@@ -17,6 +17,7 @@ Built with **Vite + vanilla JavaScript + plain CSS**, **Firebase Auth + Cloud Fi
 npm install
 npm run dev               # Kiddora     → http://localhost:5173
 npm run dev:grammarhub    # Grammar Hub → http://localhost:5174
+npm run dev:kiddyreads   # Kiddy Reads → http://localhost:5175
 ```
 
 With no Firebase keys the app runs in **demo mode**: everything is stored in the browser on this device and a yellow banner says so. Demo accounts:

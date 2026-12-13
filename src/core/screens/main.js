@@ -160,7 +160,7 @@ function moduleTile(m, app) {
     }
     return el('a.module-card.pic', {
       style: { '--tint': m.tint || m.color },
-      href: m.direct ? `#/play/${m.id}/${m.direct}` : `#/m/${m.id}`,
+      href: m.link || (m.direct ? `#/play/${m.id}/${m.direct}` : `#/m/${m.id}`),
       'aria-label': sub ? `${tx(m.title)}, ${sub}` : tx(m.title),
       onclick: () => { sfx.tap(); if (app.bilingual) speak(tx(m.title)); },
     }, ...body);

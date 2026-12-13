@@ -83,8 +83,8 @@ function renderMenu() {
   if (session.app.mascotFly) { renderArtMenu(); return; }
   const items = [
     ['🏠', 'nav.home', '#/home'],
-    ['👧', 'nav.profiles', '#/profiles'],
-    ['🏆', 'nav.scores', '#/scores'],
+    session.app.start ? null : ['👧', 'nav.profiles', '#/profiles'],
+    session.app.start ? null : ['🏆', 'nav.scores', '#/scores'],
     ['📲', 'nav.install', '#/install'],
     ['🔑', 'nav.password', '#/password'],
     session.role === 'admin' ? ['🛡️', 'nav.admin', '#/admin'] : null,

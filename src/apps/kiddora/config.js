@@ -188,6 +188,8 @@ export default {
     },
     {
       id: 'reads', tint: '#F2C46B', image: 'images/kiddora/modules/reads.webp', title: m('Kiddy Reads', 'Kiddy Membaca'), emoji: '📖', color: '#FFE9B5',
+      // Kiddy Reads is its own app now (same account): the tile opens it.
+      link: '../kiddyreads/',
       activities: [act('books', m('KiddyReads', 'KiddyReads'), '📖', 'kdReads', () => ({}), pic('kiddy-reads', '#F2C46B'))],
       direct: 'books',
     },

@@ -24,7 +24,8 @@ export async function boot(appConfig) {
   route('/login', loginScreen);
   route('/help', helpScreen);
   route('/profiles', profilesScreen);
-  route('/home', homeScreen);
+  // Apps with `start` (Kiddy Reads) have no home grid or learner profiles: home opens that page.
+  route('/home', appConfig.start ? () => navigate(appConfig.start, { replace: true }) : homeScreen);
   route('/m/:module', moduleScreen);
   route('/play/:module/:activity', playScreen);
   route('/results', resultsScreen);
@@ -38,9 +39,9 @@ export async function boot(appConfig) {
   setGuard(({ path }) => {
     if (!session.ready) return false;
     if (!session.user) return PUBLIC.has(path) ? true : '/login';
-    if (path === '/login') return '/profiles';
+    if (path === '/login') return appConfig.start ? '/home' : '/profiles';
     const needsProfile = !['/profiles', '/help', '/install', '/password', '/admin', '/scores'].includes(path);
-    if (needsProfile && !session.profile) return '/profiles';
+    if (needsProfile && !session.profile && !appConfig.start) return '/profiles';
     return true;
   });
 
@@ -56,7 +57,7 @@ export async function boot(appConfig) {
     session.ready = true;
     renderHeader();
     if (!started) { started = true; startRouter(); return; }
-    if (status === 'ok' && currentPath() === '/login') navigate('/profiles');
+    if (status === 'ok' && currentPath() === '/login') navigate(appConfig.start ? '/home' : '/profiles');
     else if (status !== 'ok') navigate('/login', { replace: true });
     else resolve();
   });

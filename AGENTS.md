@@ -1,6 +1,6 @@
 # Notes for coding agents (Codex, Claude Code, …)
 
-One Vite + vanilla JS codebase that builds two PWAs: **Kiddora** (bilingual EN/BM early learning, ages 3–6) and **Grammar Hub** (KSSR English grammar). Read `README.md` first, then `src/apps/kiddora/config.js`, `src/games/index.js` and `src/games/kd/`.
+One Vite + vanilla JS codebase that builds three PWAs: **Kiddora** (bilingual EN/BM early learning, ages 3–6), **Grammar Hub** (KSSR English grammar) and **Kiddy Reads** (50 read-along storybooks). Read `README.md` first, then `src/apps/kiddora/config.js`, `src/games/index.js` and `src/games/kd/`.
 
 ## Finished job: the old Kiddora games, ported natively
 
@@ -9,6 +9,7 @@ Port every game from the old Kiddora site (https://bijakdigital21-lang.github.io
 - **No iframe, bridge or redirect.** Copy the layout, questions, sounds (Web Audio, same notes), messages and sizes 1:1.
 - **Done:** ABC (8 games), 123 (10 games), Colour (7), Animals (4), Body Parts (4), Shapes (4), Transport (4), Fruit & Vegetable (3), Jobs (3), Colouring, Space Adventure, Puzzle, Emergency Hero, Money (Little Money Explorer) and Kiddy Reads. See `src/games/kd/` and the git log on `dev`.
 - **Grammar Hub (done 2026-12-13):** a 1:1 copy of the old Grammar Hub (https://bijakdigital21-lang.github.io/Grammarhub./): same 13 topics, lessons, 547 questions, spelling pictures, sentences, sounds and look. Game: `src/games/gh/topic.js` (+ `data.json`, `gh.css`); look: `src/apps/grammarhub/classic.css` and the `classic` app option (side menu in `src/core/shell.js`, home in `src/core/screens/main.js`).
+- **Kiddy Reads app (2026-12-13):** the storybooks are their own app (`APP=kiddyreads`, `src/apps/kiddyreads/`, served at `/kiddyreads/`). Same Firebase project and allowlist, so the same account logs in; no learner profiles or scores (`start` opens the library after login). Kiddora's Kiddy Reads tile links there (`link: '../kiddyreads/'`), and the storybook files ship only in the Kiddy Reads build.
 - **Migration complete:** every module from the old site and its background music (`src/core/music.js`, same tune at volume 0.2, follows the 🔊 button, plays only when signed in) are ported.
 
 ### How a game is wired

@@ -5,9 +5,10 @@ import { defineConfig, loadEnv } from 'vite';
 import { APPS } from './src/apps/meta.js';
 
 /**
- * One codebase, two build targets. Pick the app with the APP env variable:
+ * One codebase, three build targets. Pick the app with the APP env variable:
  *   APP=kiddora vite build      -> dist/kiddora
  *   APP=grammarhub vite build   -> dist/grammarhub
+ *   APP=kiddyreads vite build   -> dist/kiddyreads
  * `base: './'` keeps every URL relative so the output works under any
  * GitHub Pages sub-path (e.g. /KIDDORA/ or /Grammarhub./).
  */
@@ -50,6 +51,8 @@ export default defineConfig(({ mode }) => {
           for (let i = files.length - 1; i >= 0; i--) if (/^(images|audio)\/kiddora\/(kd\/)?reads\//.test(files[i])) files.splice(i, 1);
           // Kiddora's recorded Malay voice: the phrase list works offline; each clip is cached the first time it plays.
           if (app === 'kiddora') files.push('audio/kiddora-voice/index.json');
+          // Kiddy Reads' own logo (its storybook files live under images|audio/kiddora/.../reads/).
+          if (app === 'kiddyreads') files.push('images/kiddora/activities/kiddy-reads.webp');
           // Version from file names AND contents: a picture or the manifest replaced under the same
           // name (e.g. a new logo, the app renamed) still gets a fresh cache on the next visit.
           const hash = createHash('sha256');
@@ -64,7 +67,17 @@ export default defineConfig(({ mode }) => {
           writeFileSync(swPath, sw);
           // Kiddora's Malay voice clips (~23 MB) belong to Kiddora only.
           if (app !== 'kiddora') rmSync(join(dir, 'audio', 'kiddora-voice'), { recursive: true, force: true });
-          if (app !== 'kiddora') for (const d of [['images', 'kiddora', 'kd', 'reads'], ['audio', 'kiddora', 'reads']]) rmSync(join(dir, ...d), { recursive: true, force: true });
+          // The storybooks belong to the Kiddy Reads app only (Kiddora's tile opens that app).
+          if (app !== 'kiddyreads') for (const d of [['images', 'kiddora', 'kd', 'reads'], ['audio', 'kiddora', 'reads']]) rmSync(join(dir, ...d), { recursive: true, force: true });
+          // Kiddy Reads needs none of Kiddora's or Grammar Hub's other pictures and sounds.
+          if (app === 'kiddyreads') {
+            for (const d of ['kd', 'modules', 'activities']) for (const e of (() => { try { return readdirSync(join(dir, 'images', 'kiddora', d)); } catch { return []; } })()) {
+              if (!(d === 'kd' && e === 'reads') && !(d === 'activities' && e === 'kiddy-reads.webp')) rmSync(join(dir, 'images', 'kiddora', d, e), { recursive: true, force: true });
+            }
+            for (const e of readdirSync(join(dir, 'images', 'kiddora'))) if (!['kd', 'activities'].includes(e)) rmSync(join(dir, 'images', 'kiddora', e), { recursive: true, force: true });
+            for (const e of readdirSync(join(dir, 'audio', 'kiddora'))) if (e !== 'reads') rmSync(join(dir, 'audio', 'kiddora', e), { recursive: true, force: true });
+            rmSync(join(dir, 'images', 'grammarhub'), { recursive: true, force: true });
+          }
         },
       },
     ],
