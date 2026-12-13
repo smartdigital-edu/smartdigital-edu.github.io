@@ -260,3 +260,9 @@
             margin: 15px 0;
             display: none;
         }
+/* Explanation shown after each answer (added to the original design). */
+.gh-classic-game .explain-box {
+  display: none; background: #FFF9C4; border: 2px dashed #F5B700; color: #2C3E50; padding: 12px 15px;
+  border-radius: 12px; font-weight: 600; font-size: 1.05rem; line-height: 1.45; margin: 0 0 15px; text-align: left;
+}
+.gh-classic-game .explain-box strong { font-weight: 800; }

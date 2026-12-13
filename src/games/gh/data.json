@@ -76,7 +76,8 @@
 "cared",
 "cars"
 ],
-"answer": 1
+"answer": 1,
+"explain": "We need a noun for one thing: 'a new car'. 'A' means one, so we use the singular noun 'car'."
 },
 {
 "q": "There are three ________ in the cage.",
@@ -86,7 +87,8 @@
 "birding",
 "birded"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Three' means more than one, so we use the plural noun 'birds'."
 },
 {
 "q": "Encik Ahmad is a hardworking ________.",
@@ -96,7 +98,8 @@
 "taught",
 "teachers"
 ],
-"answer": 1
+"answer": 1,
+"explain": "We need a person noun after 'a hardworking'. A teacher is a person, and 'a' means one."
 },
 {
 "q": "I need to brush my ________ every night.",
@@ -106,7 +109,8 @@
 "tooth",
 "teeth"
 ],
-"answer": 3
+"answer": 3,
+"explain": "'Tooth' has a special plural: one tooth, many teeth. We brush all our teeth."
 },
 {
 "q": "The ________ is barking loudly at the cat.",
@@ -116,7 +120,8 @@
 "dogs",
 "dogged"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'The ... is barking' talks about one animal, so we use the singular noun 'dog'."
 },
 {
 "q": "She bought two ________ of bread from the bakery.",
@@ -126,7 +131,8 @@
 "loaf",
 "loafes"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in -f often change to -ves in the plural: one loaf, two loaves."
 },
 {
 "q": "Kuala Lumpur is a big ________.",
@@ -136,7 +142,8 @@
 "citing",
 "city"
 ],
-"answer": 3
+"answer": 3,
+"explain": "'A big ...' means one, so we use the singular noun 'city'."
 },
 {
 "q": "All the ________ are playing in the field.",
@@ -146,7 +153,8 @@
 "childs",
 "childrens"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Child' has a special plural: one child, many children. 'All the' and 'are' tell us it is plural."
 },
 {
 "q": "Put the books on the ________, please.",
@@ -156,7 +164,8 @@
 "tabled",
 "tables"
 ],
-"answer": 1
+"answer": 1,
+"explain": "We need a thing noun after 'the': we put books on the table."
 },
 {
 "q": "Five ________ are swimming in the pond.",
@@ -166,7 +175,8 @@
 "geeses",
 "goose"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Goose' has a special plural: one goose, five geese."
 },
 {
 "q": "The farmer has a large ________ on his farm.",
@@ -176,7 +186,8 @@
 "cow",
 "cows"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'A large ...' means one, so we use the singular noun 'cow'."
 },
 {
 "q": "Please wash your ________ before eating.",
@@ -186,7 +197,8 @@
 "hand",
 "handed"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We have two hands, so we use the plural noun 'hands'."
 },
 {
 "q": "My mother is cooking in the ________.",
@@ -196,7 +208,8 @@
 "kitchened",
 "kitchens"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The kitchen is a place. 'The ... ' with 'in' needs the place noun 'kitchen'."
 },
 {
 "q": "There are many ________ in the library.",
@@ -206,7 +219,8 @@
 "books",
 "book"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Many' tells us there is more than one, so we use the plural noun 'books'."
 },
 {
 "q": "The sharp ________ is on the kitchen counter.",
@@ -216,7 +230,8 @@
 "knifing",
 "knifes"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'The sharp ... is' talks about one thing, so we use the singular noun 'knife'."
 },
 {
 "q": "Several ________ are flying south for the winter.",
@@ -226,7 +241,8 @@
 "geese",
 "ducks"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Several' means more than one. The plural of goose is 'geese'."
 },
 {
 "q": "A clever ________ caught a big piece of cheese.",
@@ -236,7 +252,8 @@
 "mouse",
 "mice"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'A clever ...' means one animal, so we use the singular noun 'mouse' (many are 'mice')."
 },
 {
 "q": "The doctor examined the sick ________ in the ward.",
@@ -246,7 +263,8 @@
 "men",
 "mans"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'The sick ...' talks about one person, so we use the singular noun 'man'."
 },
 {
 "q": "We need a clean ________ to dry the dishes.",
@@ -256,7 +274,8 @@
 "towels",
 "toweling"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'A clean ...' means one, so we use the singular noun 'towel'."
 },
 {
 "q": "The gardener cuts the grass with a lawn ________.",
@@ -266,7 +285,8 @@
 "mowed",
 "mowers"
 ],
-"answer": 1
+"answer": 1,
+"explain": "A lawn mower is a machine that cuts grass. 'A' means one, so we use 'mower'."
 },
 {
 "q": "Please give me a glass of ________.",
@@ -276,7 +296,8 @@
 "watered",
 "watering"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Water' cannot be counted, so it has no -s: a glass of water."
 },
 {
 "q": "She wears a lovely ________ to the party.",
@@ -286,7 +307,8 @@
 "dressing",
 "dressed"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'A lovely ...' means one, so we use the singular noun 'dress'."
 },
 {
 "q": "The small ________ is sleeping under the tree.",
@@ -296,7 +318,8 @@
 "catting",
 "cats"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'The small ... is' talks about one animal, so we use the singular noun 'cat'."
 },
 {
 "q": "Ten ________ are grazing in the green meadow.",
@@ -306,7 +329,8 @@
 "sheep",
 "sheeps"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Sheep' stays the same in the plural: one sheep, ten sheep."
 },
 {
 "q": "The brave ________ chased the thief away.",
@@ -316,7 +340,8 @@
 "policewoman",
 "policemen"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'The brave ...' and 'chased' talk about one person, so we use the singular noun 'policeman'."
 },
 {
 "q": "He keeps his important documents in a ________.",
@@ -326,7 +351,8 @@
 "boxing",
 "boxed"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'A ...' means one, so we use the singular noun 'box'."
 },
 {
 "q": "The bright ________ shines brightly in the sky.",
@@ -336,7 +362,8 @@
 "suns",
 "sunned"
 ],
-"answer": 0
+"answer": 0,
+"explain": "There is only one sun in our sky, so we use the singular noun 'sun'."
 },
 {
 "q": "A young ________ is learning how to jump.",
@@ -346,7 +373,8 @@
 "froged",
 "frogs"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'A young ...' means one animal, so we use the singular noun 'frog'."
 },
 {
 "q": "She put on her ________ before going out in the rain.",
@@ -356,7 +384,8 @@
 "boots",
 "booted"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We wear two boots, one on each foot, so we use the plural noun 'boots'."
 },
 {
 "q": "The little ________ lost his way in the shopping mall.",
@@ -366,7 +395,8 @@
 "boyed",
 "boying"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'The little ...' and 'his' talk about one boy, so we use the singular noun 'boy'."
 },
 {
 "q": "The baby is sleeping peacefully in her ________.",
@@ -376,7 +406,8 @@
 "cots",
 "cotting"
 ],
-"answer": 0
+"answer": 0,
+"explain": "A cot is a baby's bed. 'Her ...' means one bed, so we use 'cot'."
 },
 {
 "q": "We saw a colorful ________ flying in the garden.",
@@ -386,7 +417,8 @@
 "butterfly",
 "butterflies"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'A colorful ...' means one, so we use the singular noun 'butterfly'."
 },
 {
 "q": "He wrote his name on a piece of ________.",
@@ -396,7 +428,8 @@
 "paper",
 "papered"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'A piece of paper' – 'paper' is the thing we write on, and it has no -s here."
 },
 {
 "q": "The old ________ fell down during the storm.",
@@ -406,7 +439,8 @@
 "trees",
 "treed"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'The old ... fell' talks about one tree, so we use the singular noun 'tree'."
 },
 {
 "q": "Please turn on the ________ to get some cool air.",
@@ -416,7 +450,8 @@
 "fan",
 "fanned"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'The ...' with 'turn on' talks about one machine, so we use the singular noun 'fan'."
 },
 {
 "q": "The hungry ________ ate a banana.",
@@ -426,7 +461,8 @@
 "monkeyed",
 "monkey"
 ],
-"answer": 3
+"answer": 3,
+"explain": "'The hungry ... ate' talks about one animal, so we use the singular noun 'monkey'."
 },
 {
 "q": "An intelligent ________ solved the difficult puzzle.",
@@ -436,7 +472,8 @@
 "studying",
 "studied"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'An intelligent ...' means one person, so we use the singular noun 'student'."
 },
 {
 "q": "The postman delivered a ________ this morning.",
@@ -446,7 +483,8 @@
 "letter",
 "lettered"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'A ...' means one, so we use the singular noun 'letter'."
 },
 {
 "q": "We need three ________ to complete this project.",
@@ -456,7 +494,8 @@
 "mans",
 "mens"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Three' means more than one. 'Man' has a special plural: one man, three men."
 },
 {
 "q": "The heavy ________ fell from the dark clouds.",
@@ -466,7 +505,8 @@
 "rain",
 "rained"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Rain' is a naming word for water falling from clouds. It is not counted, so no -s."
 },
 {
 "q": "She loves to eat fresh ________ after dinner.",
@@ -476,7 +516,8 @@
 "fruiting",
 "fruited"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Fruit' is a naming word for food from plants. Here we use 'fruit' with no -s."
 },
 {
 "q": "The carpenter uses a ________ to drive nails.",
@@ -486,7 +527,8 @@
 "hammer",
 "hammered"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'A ...' means one tool, so we use the singular noun 'hammer'."
 },
 {
 "q": "A friendly ________ welcomed us at the hotel.",
@@ -496,7 +538,8 @@
 "waiter",
 "waited"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'A friendly ...' means one person, so we use the singular noun 'waiter'."
 },
 {
 "q": "He caught a big ________ in the river.",
@@ -506,7 +549,8 @@
 "fished",
 "fish"
 ],
-"answer": 3
+"answer": 3,
+"explain": "'A big ...' means one, so we use the singular noun 'fish'."
 },
 {
 "q": "The tall ________ has many skyscrapers.",
@@ -516,7 +560,8 @@
 "city",
 "towned"
 ],
-"answer": 2
+"answer": 2,
+"explain": "A city is a big place with many tall buildings called skyscrapers. 'The tall ... has' needs one place: 'city'."
 },
 {
 "q": "She wears a gold ________ on her finger.",
@@ -526,7 +571,8 @@
 "ringing",
 "ringed"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'A gold ...' means one, so we use the singular noun 'ring'."
 },
 {
 "q": "The teacher wrote the sentence on the ________.",
@@ -536,7 +582,8 @@
 "board",
 "boarded"
 ],
-"answer": 2
+"answer": 2,
+"explain": "The teacher writes on the board. 'The ...' needs the thing noun 'board'."
 },
 {
 "q": "A busy ________ is making sweet honey.",
@@ -546,7 +593,8 @@
 "beed",
 "bee"
 ],
-"answer": 3
+"answer": 3,
+"explain": "'A busy ... is' talks about one insect, so we use the singular noun 'bee'."
 },
 {
 "q": "He opened the ________ to let the fresh air in.",
@@ -556,7 +604,8 @@
 "windowing",
 "windowed"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'The ...' with 'opened' talks about one window, so we use the singular noun 'window'."
 },
 {
 "q": "The sweet ________ smells wonderful in the garden.",
@@ -566,7 +615,8 @@
 "flowered",
 "flowers"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'The sweet ... smells' talks about one flower, so we use the singular noun 'flower'."
 }
 ],
 "pronouns": [
@@ -578,7 +628,8 @@
 "It",
 "They"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Aina is a girl, so we use 'she' in place of her name."
 },
 {
 "q": "Ali and Adam are brothers. ________ like to play football.",
@@ -588,7 +639,8 @@
 "He",
 "You"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Ali and Adam are two people, so we use 'they'."
 },
 {
 "q": "My name is Danial. ________ am eight years old.",
@@ -598,7 +650,8 @@
 "We",
 "He"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Danial is talking about himself, so he uses 'I'. We say 'I am'."
 },
 {
 "q": "The cat is sleeping because ________ is tired.",
@@ -608,7 +661,8 @@
 "it",
 "they"
 ],
-"answer": 2
+"answer": 2,
+"explain": "A cat is an animal, so we use 'it'."
 },
 {
 "q": "My mother made a cake for ________ because it is my birthday.",
@@ -618,7 +672,8 @@
 "my",
 "mine"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The cake was made for the speaker. After 'for' we use 'me', not 'I'."
 },
 {
 "q": "This is Mei Ling's bag. It belongs to ________.",
@@ -628,7 +683,8 @@
 "she",
 "his"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Mei Ling is a girl. After 'to' we use 'her'."
 },
 {
 "q": "Are ________ coming to my house tomorrow?",
@@ -638,7 +694,8 @@
 "she",
 "it"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We are asking the person we are talking to, so we use 'you'."
 },
 {
 "q": "We are classmates. Miss Lee teaches ________ English.",
@@ -648,7 +705,8 @@
 "we",
 "our"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Miss Lee teaches 'we' – after a verb, 'we' changes to 'us'."
 },
 {
 "q": "The boys finished ________ homework early.",
@@ -658,7 +716,8 @@
 "her",
 "its"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'The boys' are more than one, so their homework is 'their' homework."
 },
 {
 "q": "The dog wagged ________ tail happily.",
@@ -668,7 +727,8 @@
 "its",
 "their"
 ],
-"answer": 2
+"answer": 2,
+"explain": "The tail belongs to the dog. 'Its' (no apostrophe) shows it belongs to an animal or thing. 'It's' means 'it is'."
 },
 {
 "q": "Farah and I are going to the library. ________ need to study for the exam.",
@@ -678,7 +738,8 @@
 "You",
 "He"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Farah and I = we. We use 'we' when we talk about ourselves and others."
 },
 {
 "q": "Please give the book back to ________ when you are done.",
@@ -688,7 +749,8 @@
 "me",
 "they"
 ],
-"answer": 2
+"answer": 2,
+"explain": "After 'to' we use 'me', not 'I'."
 },
 {
 "q": "My father washed ________ car this morning.",
@@ -698,7 +760,8 @@
 "her",
 "our"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Father is a man, so the car is 'his' car."
 },
 {
 "q": "Is this pen ________? I found it on the floor.",
@@ -708,7 +771,8 @@
 "you",
 "them"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Yours' means 'belonging to you'. It stands alone at the end: Is this pen yours?"
 },
 {
 "q": "The children are playing in the garden. Look at ________!",
@@ -718,7 +782,8 @@
 "their",
 "theirs"
 ],
-"answer": 1
+"answer": 1,
+"explain": "After 'look at' we use 'them' for more than one person."
 },
 {
 "q": "Susan cooked dinner by ________ because her parents were away.",
@@ -728,7 +793,8 @@
 "myself",
 "itself"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Susan is a girl and did it alone, so we use 'herself'."
 },
 {
 "q": "The boys completed ________ project on time.",
@@ -738,7 +804,8 @@
 "them",
 "our"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'The boys' are more than one, so the project is 'their' project."
 },
 {
 "q": "Can ________ help me carry these heavy boxes, please?",
@@ -748,7 +815,8 @@
 "you",
 "them"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We are asking the person we are talking to, so we use 'you'."
 },
 {
 "q": "This classroom is much bigger than ________.",
@@ -758,7 +826,8 @@
 "we",
 "us"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Ours' means 'our classroom'. It stands alone at the end of the sentence."
 },
 {
 "q": "Haikal hurt ________ while playing football yesterday.",
@@ -768,7 +837,8 @@
 "yourself",
 "myself"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Haikal is a boy and he hurt his own body, so we use 'himself'."
 },
 {
 "q": "The teacher asked the students to submit ________ assignments.",
@@ -778,7 +848,8 @@
 "their",
 "its"
 ],
-"answer": 2
+"answer": 2,
+"explain": "The students are more than one, so the assignments are 'their' assignments."
 },
 {
 "q": "Nobody knows the answer except ________.",
@@ -788,7 +859,8 @@
 "hers",
 "they"
 ],
-"answer": 1
+"answer": 1,
+"explain": "After 'except' we use 'her', not 'she'."
 },
 {
 "q": "That beautiful house on the hill belongs to them. It is ________.",
@@ -798,7 +870,8 @@
 "them",
 "they"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Theirs' means 'their house'. It stands alone at the end of the sentence."
 },
 {
 "q": "Ahmad loves reading books. ________ has a large collection of novels.",
@@ -808,7 +881,8 @@
 "They",
 "He"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Ahmad is a boy, so we use 'he'."
 },
 {
 "q": "Mother made this delicious cake all by ________.",
@@ -818,7 +892,8 @@
 "herself",
 "itself"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Mother is a woman and did it alone, so we use 'herself'."
 },
 {
 "q": "Excuse ________, is this seat taken?",
@@ -828,7 +903,8 @@
 "my",
 "mine"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We say 'Excuse me' when we want to ask something politely."
 },
 {
 "q": "Those shoes are too small for ________.",
@@ -838,7 +914,8 @@
 "me",
 "mine"
 ],
-"answer": 2
+"answer": 2,
+"explain": "After 'for' we use 'me', not 'I'."
 },
 {
 "q": "Sarah must bring ________ own stationery to the test.",
@@ -848,7 +925,8 @@
 "our",
 "my"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Sarah is a girl, so it is 'her' own stationery."
 },
 {
 "q": "We enjoyed ________ very much at the amusement park.",
@@ -858,7 +936,8 @@
 "myself",
 "yourselves"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We had fun – 'we' + 'enjoyed' + 'ourselves'."
 },
 {
 "q": "Zainab and Siti are best friends. ________ always share their secrets.",
@@ -868,7 +947,8 @@
 "She",
 "He"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Zainab and Siti are two people, so we use 'they'."
 },
 {
 "q": "Look at that bird! ________ is building a nest in the tree.",
@@ -878,7 +958,8 @@
 "It",
 "They"
 ],
-"answer": 2
+"answer": 2,
+"explain": "A bird is an animal, so we use 'it'."
 },
 {
 "q": "The principal congratulated ________ on winning the competition.",
@@ -888,7 +969,8 @@
 "our",
 "ours"
 ],
-"answer": 1
+"answer": 1,
+"explain": "After the verb 'congratulated' we use 'us', not 'we'."
 },
 {
 "q": "Are these keys ________ or mine?",
@@ -898,7 +980,8 @@
 "you",
 "their"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Yours' means 'belonging to you'. It matches 'mine' at the end of the sentence."
 },
 {
 "q": "I can't find my phone anywhere. Have you seen ________?",
@@ -908,7 +991,8 @@
 "her",
 "it"
 ],
-"answer": 3
+"answer": 3,
+"explain": "The phone is one thing, so we use 'it'."
 },
 {
 "q": "My sister and I baked cookies. ________ taste very good.",
@@ -918,7 +1002,8 @@
 "You",
 "It"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The cookies are more than one thing, so we use 'they'."
 },
 {
 "q": "John cut ________ with a sharp knife while slicing vegetables.",
@@ -928,7 +1013,8 @@
 "himself",
 "yourself"
 ],
-"answer": 2
+"answer": 2,
+"explain": "John is a boy and he cut his own body, so we use 'himself'."
 },
 {
 "q": "This is my laptop, and that one over there is ________.",
@@ -938,7 +1024,8 @@
 "his",
 "hers"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Mine' is my laptop, and the other one belongs to you: 'yours'."
 },
 {
 "q": "The little puppy chased ________ tail in circles.",
@@ -948,7 +1035,8 @@
 "her",
 "their"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The puppy is an animal. 'Its' shows the tail belongs to the puppy."
 },
 {
 "q": "All the students brought ________ own lunch to the picnic.",
@@ -958,7 +1046,8 @@
 "our",
 "my"
 ],
-"answer": 0
+"answer": 0,
+"explain": "All the students = more than one, so it is 'their' own lunch."
 },
 {
 "q": "Can you pass the salt to ________, please?",
@@ -968,7 +1057,8 @@
 "mine",
 "me"
 ],
-"answer": 3
+"answer": 3,
+"explain": "After 'to' we use 'me', not 'I'."
 },
 {
 "q": "Salma forgot to bring ________ umbrella, so she got wet in the rain.",
@@ -978,7 +1068,8 @@
 "their",
 "its"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Salma is a girl, so it is 'her' umbrella."
 },
 {
 "q": "My brother and ________ went to the cinema last night.",
@@ -988,7 +1079,8 @@
 "I",
 "my"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'My brother and I went' – we use 'I' because we are doing the action. Try it alone: 'I went'."
 },
 {
 "q": "The teacher gave ________ a reward for good behavior.",
@@ -998,7 +1090,8 @@
 "their",
 "theirs"
 ],
-"answer": 1
+"answer": 1,
+"explain": "After the verb 'gave' we use 'them', not 'they'."
 },
 {
 "q": "Is ________ ready to leave for the trip now?",
@@ -1008,7 +1101,8 @@
 "we",
 "you"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Is ... ready' needs a word that takes 'is'. 'Everyone' means all the people and uses 'is'."
 },
 {
 "q": "Please remind ________ to call her mother later.",
@@ -1018,7 +1112,8 @@
 "hers",
 "herself"
 ],
-"answer": 1
+"answer": 1,
+"explain": "After the verb 'remind' we use 'her', not 'she'."
 },
 {
 "q": "The famous artist is very talented. ________ has won many awards.",
@@ -1028,7 +1123,8 @@
 "It",
 "They"
 ],
-"answer": 3
+"answer": 3,
+"explain": "We do not know if the artist is a man or a woman, so we can use 'they' for one person."
 },
 {
 "q": "The guests have arrived. Have you offered ________ some drinks?",
@@ -1038,7 +1134,8 @@
 "them",
 "theirs"
 ],
-"answer": 2
+"answer": 2,
+"explain": "After the verb 'offered' we use 'them' for the guests."
 },
 {
 "q": "I bought a new book and started reading ________ immediately.",
@@ -1048,7 +1145,8 @@
 "them",
 "it"
 ],
-"answer": 3
+"answer": 3,
+"explain": "The book is one thing, so we use 'it'."
 },
 {
 "q": "Sarah left ________ jacket on the sofa.",
@@ -1058,7 +1156,8 @@
 "these",
 "her"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Sarah is a girl, so it is 'her' jacket."
 },
 {
 "q": "We should look after ________ health by eating nutritious food.",
@@ -1068,7 +1167,8 @@
 "us",
 "we"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We look after the health that belongs to us, so it is 'our' health."
 }
 ],
 "verbs": [
@@ -1080,7 +1180,8 @@
 "walking",
 "walked"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Every morning' shows a habit (simple present). 'The pupils' is plural, so we use 'walk' with no -s."
 },
 {
 "q": "Siti ________ a song gracefully yesterday.",
@@ -1090,7 +1191,8 @@
 "sang",
 "singing"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Yesterday' shows the past. The past tense of 'sing' is 'sang'."
 },
 {
 "q": "Listen! The baby is ________ in the bedroom.",
@@ -1100,7 +1202,8 @@
 "cries",
 "cry"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Listen!' shows it is happening now. 'Is' + verb-ing: 'is crying'."
 },
 {
 "q": "My uncle ________ a big fish last weekend.",
@@ -1110,7 +1213,8 @@
 "caught",
 "catching"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Last weekend' shows the past. The past tense of 'catch' is 'caught'."
 },
 {
 "q": "He ________ his teeth twice a day.",
@@ -1120,7 +1224,8 @@
 "brushed",
 "brushing"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Twice a day' shows a habit. 'He' takes -es: he brushes."
 },
 {
 "q": "Birds ________ in the sky.",
@@ -1130,7 +1235,8 @@
 "flying",
 "flew"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Birds always fly – a fact. 'Birds' is plural, so we use 'fly' with no -s."
 },
 {
 "q": "Mother ________ delicious fried rice this morning.",
@@ -1140,7 +1246,8 @@
 "cooked",
 "cooking"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'This morning' is already finished, so we use the past tense 'cooked'."
 },
 {
 "q": "They ________ swimming in the pool right now.",
@@ -1150,7 +1257,8 @@
 "was",
 "were"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Right now' shows it is happening now. 'They' goes with 'are': they are swimming."
 },
 {
 "q": "Raju ________ a funny story to his friends.",
@@ -1160,7 +1268,8 @@
 "tells",
 "telling"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The story was told already. The past tense of 'tell' is 'told'."
 },
 {
 "q": "Please ________ your shoes before entering.",
@@ -1170,7 +1279,8 @@
 "removed",
 "removing"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Please' gives an instruction, so we use the base verb 'remove'."
 },
 {
 "q": "The sun ________ brightly in the afternoon sky.",
@@ -1180,7 +1290,8 @@
 "shines",
 "shone"
 ],
-"answer": 2
+"answer": 2,
+"explain": "This is a fact about the sun. 'The sun' is one thing, so we add -s: shines."
 },
 {
 "q": "Ali ________ his bicycle to the playground just now.",
@@ -1190,7 +1301,8 @@
 "ridden",
 "riding"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Just now' is in the past. The past tense of 'ride' is 'rode'."
 },
 {
 "q": "Look! The cat ________ up the tall tree.",
@@ -1200,7 +1312,8 @@
 "climbs",
 "climb"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Look!' shows it is happening now: 'is climbing'."
 },
 {
 "q": "We ________ a very interesting movie last night.",
@@ -1210,7 +1323,8 @@
 "watching",
 "watches"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Last night' shows the past, so we add -ed: watched."
 },
 {
 "q": "She usually ________ milk before going to bed.",
@@ -1220,7 +1334,8 @@
 "drank",
 "drinks"
 ],
-"answer": 3
+"answer": 3,
+"explain": "'Usually' shows a habit. 'She' takes -s: she drinks."
 },
 {
 "q": "The students ________ listening attentively to the teacher.",
@@ -1230,7 +1345,8 @@
 "am",
 "was"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'The students' is plural and it is happening now: 'are listening'."
 },
 {
 "q": "Father ________ the grass in the garden every weekend.",
@@ -1240,7 +1356,8 @@
 "cutting",
 "cutted"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Every weekend' shows a habit. 'Father' is one person, so we add -s: cuts."
 },
 {
 "q": "Ahmad ________ his homework before he watched television yesterday.",
@@ -1250,7 +1367,8 @@
 "finished",
 "finishing"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Yesterday' shows the past, so we add -ed: finished."
 },
 {
 "q": "Do you ________ how to swim?",
@@ -1260,7 +1378,8 @@
 "knew",
 "knowing"
 ],
-"answer": 0
+"answer": 0,
+"explain": "After 'Do you' we use the base verb with no -s: know."
 },
 {
 "q": "The wind ________ strongly during the thunderstorm last night.",
@@ -1270,7 +1389,8 @@
 "blew",
 "blown"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Last night' shows the past. The past tense of 'blow' is 'blew'."
 },
 {
 "q": "Shanti ________ a letter to her grandmother yesterday.",
@@ -1280,7 +1400,8 @@
 "wrote",
 "written"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Yesterday' shows the past. The past tense of 'write' is 'wrote'."
 },
 {
 "q": "Be quiet! The baby ________ sleeping.",
@@ -1290,7 +1411,8 @@
 "am",
 "was"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Be quiet!' shows it is happening now. 'The baby' is one, so: is sleeping."
 },
 {
 "q": "My brother ________ a new computer game last week.",
@@ -1300,7 +1422,8 @@
 "bought",
 "buying"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Last week' shows the past. The past tense of 'buy' is 'bought'."
 },
 {
 "q": "Horses can ________ very fast.",
@@ -1310,7 +1433,8 @@
 "ran",
 "running"
 ],
-"answer": 0
+"answer": 0,
+"explain": "After 'can' we always use the base verb: can run."
 },
 {
 "q": "The boys ________ football in the field right now.",
@@ -1320,7 +1444,8 @@
 "are playing",
 "played"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Right now' shows it is happening now: 'are playing'."
 },
 {
 "q": "Grandmother ________ a delicious cake for my birthday last year.",
@@ -1330,7 +1455,8 @@
 "baked",
 "baking"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Last year' shows the past, so we add -d: baked."
 },
 {
 "q": "Please ________ the door when you leave the room.",
@@ -1340,7 +1466,8 @@
 "closed",
 "closing"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Please' gives an instruction, so we use the base verb 'close'."
 },
 {
 "q": "I ________ a strange noise outside my window last midnight.",
@@ -1350,7 +1477,8 @@
 "heard",
 "hearing"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Last midnight' shows the past. The past tense of 'hear' is 'heard'."
 },
 {
 "q": "The stars ________ in the night sky.",
@@ -1360,7 +1488,8 @@
 "twinkled",
 "twinkling"
 ],
-"answer": 0
+"answer": 0,
+"explain": "This is a fact about the stars. 'The stars' is plural, so no -s: twinkle."
 },
 {
 "q": "Zainab ________ her hands before eating lunch.",
@@ -1370,7 +1499,8 @@
 "washed",
 "washing"
 ],
-"answer": 1
+"answer": 1,
+"explain": "This is a habit. 'Zainab' is one person, so we add -es: washes."
 },
 {
 "q": "They ________ to the museum last Saturday.",
@@ -1380,7 +1510,8 @@
 "went",
 "gone"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Last Saturday' shows the past. The past tense of 'go' is 'went'."
 },
 {
 "q": "He ________ English very well when he lived in London.",
@@ -1390,7 +1521,8 @@
 "spoke",
 "spoken"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'When he lived in London' is in the past. The past tense of 'speak' is 'spoke'."
 },
 {
 "q": "Listen! Someone ________ at the front door.",
@@ -1400,7 +1532,8 @@
 "is knocking",
 "knocked"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Listen!' shows it is happening now: 'is knocking'."
 },
 {
 "q": "The baby ________ when he is hungry.",
@@ -1410,7 +1543,8 @@
 "cried",
 "crying"
 ],
-"answer": 1
+"answer": 1,
+"explain": "This happens every time he is hungry (a habit). 'The baby' takes -s, and y changes to -ies: cries."
 },
 {
 "q": "We ________ our grandparents during the last school holidays.",
@@ -1420,7 +1554,8 @@
 "visited",
 "visiting"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'The last school holidays' is in the past, so we add -ed: visited."
 },
 {
 "q": "Fish ________ in water.",
@@ -1430,7 +1565,8 @@
 "swam",
 "swimming"
 ],
-"answer": 0
+"answer": 0,
+"explain": "This is a fact. 'Fish' here means many fish, so no -s: swim."
 },
 {
 "q": "She ________ her keys on the kitchen table yesterday.",
@@ -1440,7 +1576,8 @@
 "left",
 "leaving"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Yesterday' shows the past. The past tense of 'leave' is 'left'."
 },
 {
 "q": "The gardener ________ the plants every evening.",
@@ -1450,7 +1587,8 @@
 "watered",
 "watering"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Every evening' shows a habit. 'The gardener' is one person, so we add -s: waters."
 },
 {
 "q": "Why are you ________ so loudly?",
@@ -1460,7 +1598,8 @@
 "laughed",
 "laughing"
 ],
-"answer": 3
+"answer": 3,
+"explain": "'Are you ...' asks about now, so we use verb-ing: laughing."
 },
 {
 "q": "My mother ________ a beautiful dress at the wedding last Saturday.",
@@ -1470,7 +1609,8 @@
 "wore",
 "worn"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Last Saturday' shows the past. The past tense of 'wear' is 'wore'."
 },
 {
 "q": "The dog ________ at the stranger.",
@@ -1480,7 +1620,8 @@
 "barked",
 "barking"
 ],
-"answer": 1
+"answer": 1,
+"explain": "This is something the dog often does. 'The dog' is one, so we add -s: barks."
 },
 {
 "q": "I ________ my pencil case in the classroom yesterday.",
@@ -1490,7 +1631,8 @@
 "lost",
 "losing"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Yesterday' shows the past. The past tense of 'lose' is 'lost'."
 },
 {
 "q": "They ________ ready for the exam next week.",
@@ -1500,7 +1642,8 @@
 "was",
 "were"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'They' goes with 'are': They are ready."
 },
 {
 "q": "He ________ his lunch box on the bus this morning.",
@@ -1510,7 +1653,8 @@
 "forgot",
 "forgotten"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'This morning' is already finished. The past tense of 'forget' is 'forgot'."
 },
 {
 "q": "Can you ________ this heavy box for me?",
@@ -1520,7 +1664,8 @@
 "lifted",
 "lifting"
 ],
-"answer": 0
+"answer": 0,
+"explain": "After 'can' we always use the base verb: can lift."
 },
 {
 "q": "The birds ________ flying south for the winter.",
@@ -1530,7 +1675,8 @@
 "was",
 "were"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'The birds' is plural and it is happening now: 'are flying'."
 },
 {
 "q": "She ________ her room before her friends arrived.",
@@ -1540,7 +1686,8 @@
 "cleaned",
 "cleaning"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Her friends arrived in the past, so the cleaning was in the past too: cleaned."
 },
 {
 "q": "We ________ to music on the radio every evening.",
@@ -1550,7 +1697,8 @@
 "listened",
 "listening"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Every evening' shows a habit. 'We' takes no -s: listen."
 },
 {
 "q": "The teacher ________ the difficult math problem on the whiteboard.",
@@ -1560,7 +1708,8 @@
 "explained",
 "explaining"
 ],
-"answer": 1
+"answer": 1,
+"explain": "This is something the teacher does. 'The teacher' is one person, so we add -s: explains."
 },
 {
 "q": "He ________ a cup of hot tea just now.",
@@ -1570,7 +1719,8 @@
 "drank",
 "drinking"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Just now' is in the past. The past tense of 'drink' is 'drank'."
 }
 ],
 "adjectives": [
@@ -1582,7 +1732,8 @@
 "tiny",
 "short"
 ],
-"answer": 0
+"answer": 0,
+"explain": "An elephant is very, very big. 'Huge' means very big."
 },
 {
 "q": "Ice cream is ________ and sweet.",
@@ -1592,7 +1743,8 @@
 "spicy",
 "warm"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Ice cream is frozen, so it is 'cold'."
 },
 {
 "q": "A cheetah is the ________ land animal.",
@@ -1602,7 +1754,8 @@
 "fastest",
 "more fast"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'The ... land animal' compares it with all others, so we use '-est': fastest."
 },
 {
 "q": "This knife is very ________. Be careful!",
@@ -1612,7 +1765,8 @@
 "soft",
 "smooth"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Be careful!' tells us the knife can cut you. A knife that cuts well is 'sharp'."
 },
 {
 "q": "My grandfather is ________, but he is still strong.",
@@ -1622,7 +1776,8 @@
 "new",
 "fresh"
 ],
-"answer": 1
+"answer": 1,
+"explain": "A grandfather has lived many years, so he is 'old'. 'But he is still strong' shows a contrast."
 },
 {
 "q": "She wore a ________ dress to the party.",
@@ -1632,7 +1787,8 @@
 "beautify",
 "more beautiful"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We need a describing word before 'dress'. 'Beautiful' is the adjective; 'beauty' is a noun."
 },
 {
 "q": "The box is too ________ for me to carry.",
@@ -1642,7 +1798,8 @@
 "soft",
 "thin"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Too ... to carry' means it weighs a lot, so the box is 'heavy'."
 },
 {
 "q": "A giraffe has a ________ neck.",
@@ -1652,7 +1809,8 @@
 "small",
 "broad"
 ],
-"answer": 1
+"answer": 1,
+"explain": "A giraffe's neck is not short – it is 'long'."
 },
 {
 "q": "Lemon juice tastes ________.",
@@ -1662,7 +1820,8 @@
 "salty",
 "bitter"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Lemons taste sour."
 },
 {
 "q": "This riddle is ________ than the first one.",
@@ -1672,7 +1831,8 @@
 "easiest",
 "more easy"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Than' compares two things, so we use '-er'. Easy → easier (y changes to i)."
 },
 {
 "q": "The weather today is very ________; the sun is shining brightly.",
@@ -1682,7 +1842,8 @@
 "freezing",
 "chilly"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'The sun is shining brightly' tells us the weather is 'hot'."
 },
 {
 "q": "Mount Everest is the ________ mountain in the world.",
@@ -1692,7 +1853,8 @@
 "highest",
 "more high"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'The ... mountain in the world' compares it with all others: highest."
 },
 {
 "q": "This pillow is very ________ and comfortable to sleep on.",
@@ -1702,7 +1864,8 @@
 "soft",
 "stiff"
 ],
-"answer": 2
+"answer": 2,
+"explain": "A pillow that is comfortable is 'soft'."
 },
 {
 "q": "My little brother is afraid of the ________ room at night.",
@@ -1712,7 +1875,8 @@
 "light",
 "sunny"
 ],
-"answer": 1
+"answer": 1,
+"explain": "At night with no light, a room is 'dark'. Children can be afraid of the dark."
 },
 {
 "q": "The water in the river is so ________ that we can see the fish swimming.",
@@ -1722,7 +1886,8 @@
 "clear",
 "dark"
 ],
-"answer": 2
+"answer": 2,
+"explain": "If we can see the fish, the water must be 'clear'."
 },
 {
 "q": "An ant is a very ________ insect.",
@@ -1732,7 +1897,8 @@
 "large",
 "tiny"
 ],
-"answer": 3
+"answer": 3,
+"explain": "An ant is very, very small. 'Tiny' means very small."
 },
 {
 "q": "We need a ________ jacket because it is snowing outside.",
@@ -1742,7 +1908,8 @@
 "light",
 "cool"
 ],
-"answer": 1
+"answer": 1,
+"explain": "It is snowing, so we need a jacket that keeps us 'warm'."
 },
 {
 "q": "The mathematics test was quite ________, so most students passed.",
@@ -1752,7 +1919,8 @@
 "easy",
 "complex"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'So most students passed' tells us the test was 'easy'."
 },
 {
 "q": "My grandmother's soup tastes a bit too ________ because she added too much salt.",
@@ -1762,7 +1930,8 @@
 "sour",
 "bitter"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Too much salt' makes food taste 'salty'."
 },
 {
 "q": "That comedian told a very ________ joke that made everyone laugh.",
@@ -1772,7 +1941,8 @@
 "funny",
 "serious"
 ],
-"answer": 2
+"answer": 2,
+"explain": "A joke that 'made everyone laugh' is 'funny'."
 },
 {
 "q": "The floor is wet and ________, so please walk carefully.",
@@ -1782,7 +1952,8 @@
 "rough",
 "hard"
 ],
-"answer": 1
+"answer": 1,
+"explain": "A wet floor makes you slide, so it is 'slippery'."
 },
 {
 "q": "Gold is more ________ than silver.",
@@ -1792,7 +1963,8 @@
 "common",
 "low"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Gold costs more than silver, so it is more 'valuable'."
 },
 {
 "q": "This room is very ________; we need to open the windows for fresh air.",
@@ -1802,7 +1974,8 @@
 "stuffy",
 "airy"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'We need to open the windows for fresh air' tells us the room is 'stuffy' (not enough fresh air)."
 },
 {
 "q": "A turtle moves at a very ________ speed.",
@@ -1812,7 +1985,8 @@
 "rapid",
 "slow"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Turtles move slowly, so their speed is 'slow'."
 },
 {
 "q": "The rich man lives in a ________ mansion.",
@@ -1822,7 +1996,8 @@
 "huge",
 "little"
 ],
-"answer": 2
+"answer": 2,
+"explain": "A rich man's mansion is very big: 'huge'."
 },
 {
 "q": "Medicine usually tastes ________.",
@@ -1832,7 +2007,8 @@
 "delicious",
 "tasty"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Medicine usually has a strong, unpleasant taste: 'bitter'."
 },
 {
 "q": "Ali is the ________ boy in his class. He is 1.8 metres tall.",
@@ -1842,7 +2018,8 @@
 "shorter",
 "tallest"
 ],
-"answer": 3
+"answer": 3,
+"explain": "'The ... boy in his class' compares him with everyone: 'tallest'."
 },
 {
 "q": "The road to the old village is very ________ and bumpy.",
@@ -1852,7 +2029,8 @@
 "rough",
 "straight"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Bumpy' tells us the road is not smooth – it is 'rough'."
 },
 {
 "q": "I feel so ________ after running a marathon.",
@@ -1862,7 +2040,8 @@
 "active",
 "fresh"
 ],
-"answer": 1
+"answer": 1,
+"explain": "After running a long race, you feel 'tired'."
 },
 {
 "q": "This dress is too ________ for me; I need a larger size.",
@@ -1872,7 +2051,8 @@
 "wide",
 "big"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'I need a larger size' tells us the dress is too small, so it is 'tight'."
 },
 {
 "q": "The library is a very ________ place for studying.",
@@ -1882,7 +2062,8 @@
 "quiet",
 "busy"
 ],
-"answer": 2
+"answer": 2,
+"explain": "A library is a place with no noise, which is good for studying: 'quiet'."
 },
 {
 "q": "My sister has ________ hair that falls down to her shoulders.",
@@ -1892,7 +2073,8 @@
 "bald",
 "brief"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Hair that 'falls down to her shoulders' is 'long'."
 },
 {
 "q": "The newborn baby has ________ skin.",
@@ -1902,7 +2084,8 @@
 "tough",
 "hard"
 ],
-"answer": 1
+"answer": 1,
+"explain": "A newborn baby's skin is soft and 'smooth'."
 },
 {
 "q": "This soup is too ________; let it cool down before drinking.",
@@ -1912,7 +2095,8 @@
 "freezing",
 "chilly"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Let it cool down' tells us the soup is 'hot'."
 },
 {
 "q": "A diamond is a very ________ stone.",
@@ -1922,7 +2106,8 @@
 "hard",
 "fragile"
 ],
-"answer": 2
+"answer": 2,
+"explain": "A diamond is the strongest stone; it is very 'hard'."
 },
 {
 "q": "We had a ________ time at the theme park yesterday.",
@@ -1932,7 +2117,8 @@
 "dull",
 "terrible"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Having fun at a theme park is a 'wonderful' time."
 },
 {
 "q": "The naughty boy was ________ for breaking the window.",
@@ -1942,7 +2128,8 @@
 "guilty",
 "proud"
 ],
-"answer": 2
+"answer": 2,
+"explain": "He broke the window, so he did something wrong. He was 'guilty'."
 },
 {
 "q": "Her bedroom is always neat and ________.",
@@ -1952,7 +2139,8 @@
 "clean",
 "dirty"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Neat and ...' needs a word that means the same kind of thing: 'clean'."
 },
 {
 "q": "The old man walked with a ________ step.",
@@ -1962,7 +2150,8 @@
 "slow",
 "rapid"
 ],
-"answer": 2
+"answer": 2,
+"explain": "An old man often walks with a 'slow' step."
 },
 {
 "q": "This new smartphone has a very ________ screen.",
@@ -1972,7 +2161,8 @@
 "narrow",
 "tiny"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Very ... screen' – new smartphones have big screens: 'large'."
 },
 {
 "q": "The hungry stray cat looked very ________ and thin.",
@@ -1982,7 +2172,8 @@
 "strong",
 "healthy"
 ],
-"answer": 1
+"answer": 1,
+"explain": "A hungry, thin cat is not strong – it looks 'weak'."
 },
 {
 "q": "That is a ________ idea! Let's do it.",
@@ -1992,7 +2183,8 @@
 "brilliant",
 "stupid"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Let's do it' tells us it is a very good idea: 'brilliant'."
 },
 {
 "q": "The metal gate felt very ________ in the morning frost.",
@@ -2002,7 +2194,8 @@
 "cold",
 "boiling"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Frost is frozen water, so the metal gate felt 'cold'."
 },
 {
 "q": "Please be ________ with the glass vase; it breaks easily.",
@@ -2012,7 +2205,8 @@
 "rough",
 "heavy"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'It breaks easily' tells us we must be 'careful'."
 },
 {
 "q": "My teacher was ________ with us for completing our homework early.",
@@ -2022,7 +2216,8 @@
 "upset",
 "mad"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Finishing homework early makes a teacher happy: 'pleased'."
 },
 {
 "q": "The fierce tiger has ________ teeth.",
@@ -2032,7 +2227,8 @@
 "flat",
 "dull"
 ],
-"answer": 1
+"answer": 1,
+"explain": "A fierce tiger has teeth that can cut: 'sharp'."
 },
 {
 "q": "It was a ________ night, and we could see millions of stars clearly.",
@@ -2042,7 +2238,8 @@
 "foggy",
 "stormy"
 ],
-"answer": 1
+"answer": 1,
+"explain": "We can only see millions of stars when the sky has no clouds: 'clear'."
 },
 {
 "q": "The green apples are quite ________; the red apples are much sweeter.",
@@ -2052,7 +2249,8 @@
 "ripe",
 "juicy"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'The red apples are much sweeter' tells us the green ones are the opposite: 'sour'."
 },
 {
 "q": "He wore a ________ shirt to the formal dinner event.",
@@ -2062,7 +2260,8 @@
 "neat",
 "messy"
 ],
-"answer": 2
+"answer": 2,
+"explain": "For a formal dinner, we wear a tidy, 'neat' shirt."
 },
 {
 "q": "The deep well contains ________ water that is safe to drink.",
@@ -2072,7 +2271,8 @@
 "fresh",
 "stale"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Water that is safe to drink is 'fresh'."
 }
 ],
 "prepositions": [
@@ -2084,7 +2284,8 @@
 "above",
 "between"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The cat is below the table, so we use 'under'."
 },
 {
 "q": "We go to school ________ 7.00 a.m.",
@@ -2094,7 +2295,8 @@
 "in",
 "by"
 ],
-"answer": 1
+"answer": 1,
+"explain": "We use 'at' for an exact time: at 7.00 a.m."
 },
 {
 "q": "Put the apples ________ the basket.",
@@ -2104,7 +2306,8 @@
 "over",
 "between"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The apples go into the space of the basket: 'inside'."
 },
 {
 "q": "The sun shines ________ our heads at noon.",
@@ -2114,7 +2317,8 @@
 "in",
 "behind"
 ],
-"answer": 1
+"answer": 1,
+"explain": "At noon the sun is higher than our heads: 'above'."
 },
 {
 "q": "My birthday is ________ July.",
@@ -2124,7 +2328,8 @@
 "in",
 "to"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We use 'in' for months: in July."
 },
 {
 "q": "She hangs the clock ________ the wall.",
@@ -2134,7 +2339,8 @@
 "under",
 "at"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The clock touches the wall's surface, so we use 'on'."
 },
 {
 "q": "The boy is standing ________ his mother and father.",
@@ -2144,7 +2350,8 @@
 "under",
 "in"
 ],
-"answer": 1
+"answer": 1,
+"explain": "There is one person on each side (two people), so we use 'between'."
 },
 {
 "q": "They walk ________ the bridge to cross the river.",
@@ -2154,7 +2361,8 @@
 "into",
 "at"
 ],
-"answer": 0
+"answer": 0,
+"explain": "To go from one side to the other, we walk 'across' the bridge."
 },
 {
 "q": "The train arrived ________ Sunday morning.",
@@ -2164,7 +2372,8 @@
 "on",
 "from"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We use 'on' for days: on Sunday morning."
 },
 {
 "q": "He hid ________ the door during hide and seek.",
@@ -2174,7 +2383,8 @@
 "in",
 "over"
 ],
-"answer": 0
+"answer": 0,
+"explain": "He was at the back of the door, so we use 'behind'."
 },
 {
 "q": "The airplane is flying high ________ the clouds.",
@@ -2184,7 +2394,8 @@
 "in",
 "between"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The airplane is higher than the clouds: 'above'."
 },
 {
 "q": "Ali parked his bicycle ________ the front of the house.",
@@ -2194,7 +2405,8 @@
 "on",
 "by"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We say 'in the front of the house' for a place in front of it."
 },
 {
 "q": "The bookstore is located ________ the post office and the bank.",
@@ -2204,7 +2416,8 @@
 "next to",
 "behind"
 ],
-"answer": 1
+"answer": 1,
+"explain": "With two places on each side, we use 'between'."
 },
 {
 "q": "She keeps her diary locked ________ her drawer.",
@@ -2214,7 +2427,8 @@
 "inside",
 "over"
 ],
-"answer": 2
+"answer": 2,
+"explain": "The diary is in the closed space of the drawer: 'inside'."
 },
 {
 "q": "We usually visit our grandparents ________ Hari Raya.",
@@ -2224,7 +2438,8 @@
 "at",
 "during"
 ],
-"answer": 3
+"answer": 3,
+"explain": "'During' means at some time in a period: during Hari Raya."
 },
 {
 "q": "The thief jumped ________ the fence to escape from the police.",
@@ -2234,7 +2449,8 @@
 "in",
 "through"
 ],
-"answer": 0
+"answer": 0,
+"explain": "He went from one side to the other by jumping up: 'over' the fence."
 },
 {
 "q": "I left my keys ________ the kitchen counter.",
@@ -2244,7 +2460,8 @@
 "at",
 "under"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The keys are on top of the counter's surface: 'on'."
 },
 {
 "q": "The fish swim deep ________ the water.",
@@ -2254,7 +2471,8 @@
 "under",
 "in"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Fish are surrounded by water, so we use 'in'."
 },
 {
 "q": "Please sign your name ________ the dotted line at the bottom.",
@@ -2264,7 +2482,8 @@
 "at",
 "over"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We write on top of a line: 'on' the dotted line."
 },
 {
 "q": "The ball rolled ________ the sofa and got stuck.",
@@ -2274,7 +2493,8 @@
 "on",
 "between"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The ball went below the sofa: 'under'."
 },
 {
 "q": "They arrived ________ Kuala Lumpur International Airport late last night.",
@@ -2284,7 +2504,8 @@
 "at",
 "to"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We use 'at' for a specific place like an airport or station."
 },
 {
 "q": "The cat jumped ________ the table to catch the mouse.",
@@ -2294,7 +2515,8 @@
 "over",
 "under"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Onto' means moving to the top of something: onto the table."
 },
 {
 "q": "My father goes to work ________ car every morning.",
@@ -2304,7 +2526,8 @@
 "by",
 "with"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We use 'by' for transport: by car, by bus."
 },
 {
 "q": "The teacher wrote the answers ________ the whiteboard.",
@@ -2314,7 +2537,8 @@
 "at",
 "over"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words are written on a surface: 'on' the whiteboard."
 },
 {
 "q": "We have been living in this city ________ five years.",
@@ -2324,7 +2548,8 @@
 "during",
 "at"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'For' tells how long: for five years."
 },
 {
 "q": "The children are playing ________ the rain.",
@@ -2334,7 +2559,8 @@
 "at",
 "under"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We are surrounded by rain, so we say 'in the rain'."
 },
 {
 "q": "He looked ________ the telescope to see the stars closely.",
@@ -2344,7 +2570,8 @@
 "with",
 "in"
 ],
-"answer": 1
+"answer": 1,
+"explain": "We look from one side to the other side of a telescope: 'through'."
 },
 {
 "q": "The shop is situated just ________ the corner of the street.",
@@ -2354,7 +2581,8 @@
 "at",
 "by"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We say 'at the corner' for a point where two streets meet."
 },
 {
 "q": "She has been working in this company ________ 2020.",
@@ -2364,7 +2592,8 @@
 "from",
 "until"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Since' tells when something started: since 2020."
 },
 {
 "q": "The old man walked slowly ________ the dark tunnel.",
@@ -2374,7 +2603,8 @@
 "over",
 "on"
 ],
-"answer": 1
+"answer": 1,
+"explain": "He went in one end and out the other: 'through' the tunnel."
 },
 {
 "q": "Birds migrate to warmer places ________ winter.",
@@ -2384,7 +2614,8 @@
 "at",
 "by"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We use 'in' for seasons: in winter."
 },
 {
 "q": "The cat is hiding ________ the curtains.",
@@ -2394,7 +2625,8 @@
 "above",
 "on"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The cat is at the back of the curtains: 'behind'."
 },
 {
 "q": "Please hand your assignments ________ the teacher before Friday.",
@@ -2404,7 +2636,8 @@
 "in",
 "on"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We give something 'to' a person."
 },
 {
 "q": "We walked ________ the beach and collected beautiful seashells.",
@@ -2414,7 +2647,8 @@
 "through",
 "over"
 ],
-"answer": 1
+"answer": 1,
+"explain": "We walked beside the beach's edge, from one end towards the other: 'along'."
 },
 {
 "q": "The picture hangs neatly ________ the fireplace.",
@@ -2424,7 +2658,8 @@
 "in",
 "between"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The picture is higher than the fireplace: 'above'."
 },
 {
 "q": "He poured the warm milk ________ the glass mug.",
@@ -2434,7 +2669,8 @@
 "on",
 "onto"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Into' shows movement from outside to inside: into the mug."
 },
 {
 "q": "The temperature drops below zero ________ night.",
@@ -2444,7 +2680,8 @@
 "at",
 "by"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We say 'at night'."
 },
 {
 "q": "She sat quietly ________ her mother during the ceremony.",
@@ -2454,7 +2691,8 @@
 "between",
 "under"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Beside' means next to someone."
 },
 {
 "q": "The swimmer dived gracefully ________ the swimming pool.",
@@ -2464,7 +2702,8 @@
 "onto",
 "on"
 ],
-"answer": 1
+"answer": 1,
+"explain": "She moved from the air to inside the water: 'into' the pool."
 },
 {
 "q": "I am looking ________ my lost pen everywhere.",
@@ -2474,7 +2713,8 @@
 "after",
 "into"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Look for' means try to find something."
 },
 {
 "q": "The train passed safely ________ the long dark tunnel.",
@@ -2484,7 +2724,8 @@
 "over",
 "under"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The train went in one end and out the other: 'through' the tunnel."
 },
 {
 "q": "We stayed at a cozy hotel ________ our vacation in Penang.",
@@ -2494,7 +2735,8 @@
 "at",
 "during"
 ],
-"answer": 3
+"answer": 3,
+"explain": "'During' means at some time in a period: during our vacation."
 },
 {
 "q": "The spider crawled slowly ________ the bedroom wall.",
@@ -2504,7 +2746,8 @@
 "on",
 "through"
 ],
-"answer": 2
+"answer": 2,
+"explain": "The spider is touching the wall's surface: 'on'."
 },
 {
 "q": "My house is just ________ the street from the local school.",
@@ -2514,7 +2757,8 @@
 "through",
 "along"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Across the street' means on the other side of the street."
 },
 {
 "q": "The cat fell asleep ________ the warm blanket.",
@@ -2524,7 +2768,8 @@
 "between",
 "behind"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The cat is covered by the blanket: 'under'."
 },
 {
 "q": "He prefers to study ________ the library because it is quiet.",
@@ -2534,7 +2779,8 @@
 "in",
 "by"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We are inside the library building, so we use 'in'."
 },
 {
 "q": "The airplane flew directly ________ our town.",
@@ -2544,7 +2790,8 @@
 "across",
 "through"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The airplane flew higher than the town, from one side to the other: 'over'."
 },
 {
 "q": "Please leave your muddy shoes ________ the front door.",
@@ -2554,7 +2801,8 @@
 "on",
 "over"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We use 'at' for a point or place: at the front door."
 },
 {
 "q": "The secret message was written ________ invisible ink.",
@@ -2564,7 +2812,8 @@
 "in",
 "on"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We say something is written 'in' ink (or pencil, pen)."
 },
 {
 "q": "She divided the chocolate cake equally ________ her three friends.",
@@ -2574,7 +2823,8 @@
 "in",
 "with"
 ],
-"answer": 1
+"answer": 1,
+"explain": "With more than two people, we use 'among'. ('Between' is for two.)"
 }
 ],
 "conjunctions": [
@@ -2586,7 +2836,8 @@
 "or",
 "so"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'And' joins two things we like."
 },
 {
 "q": "He is rich ________ he is not happy.",
@@ -2596,7 +2847,8 @@
 "so",
 "or"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Being rich and not happy are opposite ideas, so we use 'but'."
 },
 {
 "q": "Do you want tea ________ coffee?",
@@ -2606,7 +2858,8 @@
 "or",
 "so"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We are giving a choice, so we use 'or'."
 },
 {
 "q": "She stayed home ________ she was feeling sick.",
@@ -2616,7 +2869,8 @@
 "or",
 "and"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Feeling sick is the reason she stayed home, so we use 'because'."
 },
 {
 "q": "It started to rain, ________ we took out our umbrellas.",
@@ -2626,7 +2880,8 @@
 "but",
 "or"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Taking out umbrellas is the result of the rain, so we use 'so'."
 },
 {
 "q": "Abu is tall ________ his brother is short.",
@@ -2636,7 +2891,8 @@
 "but",
 "because"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Tall and short are opposites, so we use 'but'."
 },
 {
 "q": "You can play video games ________ you finish your homework.",
@@ -2646,7 +2902,8 @@
 "or",
 "so"
 ],
-"answer": 0
+"answer": 0,
+"explain": "First finish your homework, then play: 'after'."
 },
 {
 "q": "Wash your hands ________ you eat your meal.",
@@ -2656,7 +2913,8 @@
 "so",
 "or"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We wash our hands first, then eat: 'before'."
 },
 {
 "q": "He ran fast, ________ he missed the bus.",
@@ -2666,7 +2924,8 @@
 "so",
 "because"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Running fast but still missing the bus is a surprise, so we use 'but'."
 },
 {
 "q": "Is the answer true ________ false?",
@@ -2676,7 +2935,8 @@
 "or",
 "so"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We are giving a choice, so we use 'or'."
 },
 {
 "q": "We wanted to go to the beach, ________ it started raining heavily.",
@@ -2686,7 +2946,8 @@
 "and",
 "or"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Rain spoiled the plan – an opposite idea, so we use 'but'."
 },
 {
 "q": "She loves reading books ________ writing short stories.",
@@ -2696,7 +2957,8 @@
 "and",
 "so"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'And' joins two things she loves."
 },
 {
 "q": "You must hurry up, ________ you will miss the train.",
@@ -2706,7 +2968,8 @@
 "but",
 "because"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Or' here means 'if not': hurry, or you will miss the train."
 },
 {
 "q": "He was very tired, ________ he went to sleep early.",
@@ -2716,7 +2979,8 @@
 "but",
 "or"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Going to sleep early is the result of being tired, so we use 'so'."
 },
 {
 "q": "I will call you ________ I reach home safely.",
@@ -2726,7 +2990,8 @@
 "so",
 "or"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'When' tells the time something happens: when I reach home."
 },
 {
 "q": "Ali could not attend the party ________ he was sick.",
@@ -2736,7 +3001,8 @@
 "but",
 "and"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Being sick is the reason, so we use 'because'."
 },
 {
 "q": "Would you prefer an ice cream ________ a piece of cake?",
@@ -2746,7 +3012,8 @@
 "or",
 "so"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We are giving a choice, so we use 'or'."
 },
 {
 "q": "The test was difficult, ________ most students passed it.",
@@ -2756,7 +3023,8 @@
 "so",
 "and"
 ],
-"answer": 0
+"answer": 0,
+"explain": "A difficult test usually means fewer passes, but most passed. 'Although' shows this surprise."
 },
 {
 "q": "Keep quiet ________ the teacher is explaining the lesson.",
@@ -2766,7 +3034,8 @@
 "so",
 "or"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'While' means at the same time: keep quiet while the teacher is talking."
 },
 {
 "q": "She practiced every day, ________ she won the singing competition.",
@@ -2776,7 +3045,8 @@
 "but",
 "or"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Winning is the result of practising, so we use 'so'."
 },
 {
 "q": "Father bought a new car ________ it was on sale.",
@@ -2786,7 +3056,8 @@
 "so",
 "and"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The sale is the reason he bought the car, so we use 'because'."
 },
 {
 "q": "We can watch a movie ________ we finish our chores.",
@@ -2796,7 +3067,8 @@
 "so",
 "or"
 ],
-"answer": 0
+"answer": 0,
+"explain": "First finish the chores, then watch: 'after'."
 },
 {
 "q": "He is small in size, ________ he is very strong.",
@@ -2806,7 +3078,8 @@
 "but",
 "because"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Small but strong are surprising together, so we use 'but'."
 },
 {
 "q": "Take an umbrella with you ________ it rains later.",
@@ -2816,7 +3089,8 @@
 "but",
 "and"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'In case' means to be ready if something might happen."
 },
 {
 "q": "She brushed her teeth ________ she went to bed.",
@@ -2826,7 +3100,8 @@
 "while",
 "so"
 ],
-"answer": 0
+"answer": 0,
+"explain": "She brushed her teeth first, then went to bed: 'before'."
 },
 {
 "q": "Neither John ________ his brother came to the meeting.",
@@ -2836,7 +3111,8 @@
 "and",
 "but"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Neither' always goes with 'nor'."
 },
 {
 "q": "The weather was cold ________ windy yesterday.",
@@ -2846,7 +3122,8 @@
 "or",
 "so"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'And' joins two kinds of weather."
 },
 {
 "q": "I didn't buy the shoes ________ they were too expensive.",
@@ -2856,7 +3133,8 @@
 "but",
 "and"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The high price is the reason, so we use 'because'."
 },
 {
 "q": "You can have either the red shirt ________ the blue one.",
@@ -2866,7 +3144,8 @@
 "or",
 "but"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Either' always goes with 'or'."
 },
 {
 "q": "He studied hard for the exam, ________ he got an A.",
@@ -2876,7 +3155,8 @@
 "but",
 "or"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Getting an A is the result of studying hard, so we use 'so'."
 },
 {
 "q": "Mother cooked dinner ________ we set the dining table.",
@@ -2886,7 +3166,8 @@
 "but",
 "so"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'While' means at the same time: cooking and setting the table together."
 },
 {
 "q": "She smiled ________ she was feeling sad inside.",
@@ -2896,7 +3177,8 @@
 "so",
 "and"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Smiling and feeling sad are opposites. 'Although' shows this surprise."
 },
 {
 "q": "Turn off the lights ________ you leave the room.",
@@ -2906,7 +3188,8 @@
 "so",
 "because"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Turn off the lights first, then leave: 'before'."
 },
 {
 "q": "The boy fell off his bicycle, ________ he did not cry.",
@@ -2916,7 +3199,8 @@
 "so",
 "or"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Falling without crying is a surprise, so we use 'but'."
 },
 {
 "q": "We stayed indoors ________ the heavy thunderstorm.",
@@ -2926,7 +3210,8 @@
 "so",
 "but"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Because of' comes before a noun (the thunderstorm). 'Because' comes before a sentence."
 },
 {
 "q": "Both Ali ________ Ahmad are talented football players.",
@@ -2936,7 +3221,8 @@
 "nor",
 "but"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Both' always goes with 'and'."
 },
 {
 "q": "He missed the school bus ________ he woke up late.",
@@ -2946,7 +3232,8 @@
 "but",
 "and"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Waking up late is the reason, so we use 'because'."
 },
 {
 "q": "I waited for my friend ________ he arrived.",
@@ -2956,7 +3243,8 @@
 "so",
 "but"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Until' means up to the time something happens."
 },
 {
 "q": "The water was freezing, ________ we still went swimming.",
@@ -2966,7 +3254,8 @@
 "because",
 "or"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Yet' is like 'but': the water was freezing, but we still swam."
 },
 {
 "q": "Please check your answers ________ you submit the test paper.",
@@ -2976,7 +3265,8 @@
 "while",
 "so"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Check first, then submit: 'before'."
 },
 {
 "q": "She sings ________ she plays the piano wonderfully.",
@@ -2986,7 +3276,8 @@
 "or",
 "so"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'And' joins two things she does well."
 },
 {
 "q": "The little girl was crying ________ she lost her favorite toy.",
@@ -2996,7 +3287,8 @@
 "but",
 "and"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Losing her toy is the reason she was crying, so we use 'because'."
 },
 {
 "q": "We must hurry, ________ we will be late for school.",
@@ -3006,7 +3298,8 @@
 "but",
 "because"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Or' here means 'if not': hurry, or we will be late."
 },
 {
 "q": "He wore a thick jacket ________ it was snowing outside.",
@@ -3016,7 +3309,8 @@
 "but",
 "or"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The snow is the reason he wore a thick jacket, so we use 'because'."
 },
 {
 "q": "Finish your homework ________ you can play later.",
@@ -3026,7 +3320,8 @@
 "but",
 "or"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Playing later is the result of finishing homework, so we use 'so'."
 },
 {
 "q": "The old man walked slowly ________ steadily.",
@@ -3036,7 +3331,8 @@
 "or",
 "so"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'And' joins two ways he walked: slowly and steadily."
 },
 {
 "q": "I like him ________ he is always kind and helpful.",
@@ -3046,7 +3342,8 @@
 "but",
 "or"
 ],
-"answer": 0
+"answer": 0,
+"explain": "His kindness is the reason I like him, so we use 'because'."
 },
 {
 "q": "She washed the dishes ________ her brother dried them.",
@@ -3056,7 +3353,8 @@
 "so",
 "but"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'While' means at the same time: one washed while the other dried."
 },
 {
 "q": "The test was long, ________ it was quite easy.",
@@ -3066,7 +3364,8 @@
 "or",
 "so"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Long and easy are a surprising pair, so we use 'but'."
 },
 {
 "q": "He dropped the glass cup, ________ it broke into pieces.",
@@ -3076,7 +3375,8 @@
 "but",
 "or"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The glass breaking is the result of dropping it, so we use 'so'."
 }
 ],
 "articles": [
@@ -3088,7 +3388,8 @@
 "the",
 "-"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Apple' starts with a vowel sound (a), so we use 'an'."
 },
 {
 "q": "I saw ________ cat in our backyard.",
@@ -3098,7 +3399,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Cat' starts with a consonant sound, and it is any one cat, so we use 'a'."
 },
 {
 "q": "________ sun rises in the east.",
@@ -3108,7 +3410,8 @@
 "The",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "There is only one sun, so we use 'the'."
 },
 {
 "q": "He bought ________ umbrella yesterday.",
@@ -3118,7 +3421,8 @@
 "the",
 "-"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Umbrella' starts with a vowel sound (u), so we use 'an'."
 },
 {
 "q": "My brother is ________ honest boy.",
@@ -3128,7 +3432,8 @@
 "the",
 "-"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Honest' starts with a silent h, so it sounds like 'onest'. We use 'an'."
 },
 {
 "q": "Please give me ________ book on the desk.",
@@ -3138,7 +3443,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We mean one special book – the one on the desk – so we use 'the'."
 },
 {
 "q": "There is ________ elephant at the zoo.",
@@ -3148,7 +3454,8 @@
 "the",
 "-"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Elephant' starts with a vowel sound (e), so we use 'an'."
 },
 {
 "q": "Ali has ________ pet dog.",
@@ -3158,7 +3465,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Pet' starts with a consonant sound, so we use 'a'."
 },
 {
 "q": "She is ________ best student in class.",
@@ -3168,7 +3476,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We use 'the' with 'best' (the best, the tallest)."
 },
 {
 "q": "He waits for ________ hour.",
@@ -3178,7 +3487,8 @@
 "the",
 "-"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Hour' starts with a silent h, so it sounds like 'our'. We use 'an'."
 },
 {
 "q": "We went to ________ French restaurant last night.",
@@ -3188,7 +3498,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'French' starts with a consonant sound, and it is any one restaurant, so we use 'a'."
 },
 {
 "q": "Paris is ________ capital of France.",
@@ -3198,7 +3509,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "A country has only one capital, so we use 'the'."
 },
 {
 "q": "She loves reading ________ books in her free time.",
@@ -3208,7 +3520,8 @@
 "the",
 "-"
 ],
-"answer": 3
+"answer": 3,
+"explain": "We talk about books in general, so we use no article (–)."
 },
 {
 "q": "Can you close ________ door, please?",
@@ -3218,7 +3531,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We mean the door of this room, which we both know, so we use 'the'."
 },
 {
 "q": "My father is ________ engineer.",
@@ -3228,7 +3542,8 @@
 "the",
 "-"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Engineer' starts with a vowel sound (e), so we use 'an'."
 },
 {
 "q": "Mount Everest is ________ highest mountain in the world.",
@@ -3238,7 +3553,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We use 'the' with 'highest' (the highest in the world)."
 },
 {
 "q": "They live in ________ old house near the river.",
@@ -3248,7 +3564,8 @@
 "the",
 "-"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Old' starts with a vowel sound (o), so we use 'an'."
 },
 {
 "q": "I need to buy ________ new laptop for university.",
@@ -3258,7 +3575,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'New' starts with a consonant sound, so we use 'a'."
 },
 {
 "q": "He is playing ________ piano in the living room.",
@@ -3268,7 +3586,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We say 'play the piano' for musical instruments."
 },
 {
 "q": "________ water boils at 100 degrees Celsius.",
@@ -3278,7 +3597,8 @@
 "The",
 "-"
 ],
-"answer": 3
+"answer": 3,
+"explain": "We talk about water in general, so we use no article (–)."
 },
 {
 "q": "Do you have ________ umbrella I can borrow?",
@@ -3288,7 +3608,8 @@
 "the",
 "-"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Umbrella' starts with a vowel sound (u), so we use 'an'."
 },
 {
 "q": "She wants to become ________ doctor when she grows up.",
@@ -3298,7 +3619,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Doctor' starts with a consonant sound, so we use 'a' for jobs: a doctor."
 },
 {
 "q": "I found ________ useful website for our project.",
@@ -3308,7 +3630,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Useful' starts with a 'you' sound (a consonant sound), so we use 'a'."
 },
 {
 "q": "He speaks ________ English fluently.",
@@ -3318,7 +3641,8 @@
 "the",
 "-"
 ],
-"answer": 3
+"answer": 3,
+"explain": "We do not use an article before languages: speaks English."
 },
 {
 "q": "The Pacific Ocean is ________ largest ocean on Earth.",
@@ -3328,7 +3652,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We use 'the' with 'largest' (the largest on Earth)."
 },
 {
 "q": "They usually eat ________ dinner at 8 PM.",
@@ -3338,7 +3663,8 @@
 "the",
 "-"
 ],
-"answer": 3
+"answer": 3,
+"explain": "We do not use an article before meals: eat dinner."
 },
 {
 "q": "She ate ________ orange for breakfast this morning.",
@@ -3348,7 +3674,8 @@
 "the",
 "-"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Orange' starts with a vowel sound (o), so we use 'an'."
 },
 {
 "q": "Look at ________ moon tonight! It looks so bright.",
@@ -3358,7 +3685,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "There is only one moon, so we use 'the'."
 },
 {
 "q": "My mother gave me ________ piece of advice.",
@@ -3368,7 +3696,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'A piece of' – 'piece' starts with a consonant sound, so we use 'a'."
 },
 {
 "q": "We visited ________ Louvre Museum when we were in Paris.",
@@ -3378,7 +3707,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We use 'the' with the names of famous museums: the Louvre Museum."
 },
 {
 "q": "He is ________ university student.",
@@ -3388,7 +3718,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'University' starts with a 'you' sound (a consonant sound), so we use 'a'."
 },
 {
 "q": "________ cats are independent animals.",
@@ -3398,7 +3729,8 @@
 "The",
 "-"
 ],
-"answer": 3
+"answer": 3,
+"explain": "We talk about cats in general, so we use no article (–)."
 },
 {
 "q": "I saw ________ eagle flying high in the sky.",
@@ -3408,7 +3740,8 @@
 "the",
 "-"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Eagle' starts with a vowel sound (e), so we use 'an'."
 },
 {
 "q": "Could you pass me ________ salt, please?",
@@ -3418,7 +3751,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We mean the salt on the table that we both can see, so we use 'the'."
 },
 {
 "q": "She has ________ headache today.",
@@ -3428,7 +3762,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We say 'have a headache'."
 },
 {
 "q": "They arrived in London on ________ Monday.",
@@ -3438,7 +3773,8 @@
 "the",
 "-"
 ],
-"answer": 3
+"answer": 3,
+"explain": "We do not use an article before days: on Monday."
 },
 {
 "q": "This is ________ best movie I have ever watched.",
@@ -3448,7 +3784,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We use 'the' with 'best' (the best movie)."
 },
 {
 "q": "He ate ________ sandwich for lunch.",
@@ -3458,7 +3795,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Sandwich' starts with a consonant sound, so we use 'a'."
 },
 {
 "q": "Honesty is ________ best policy.",
@@ -3468,7 +3806,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'The best policy' – we use 'the' with 'best'."
 },
 {
 "q": "Do you like playing ________ football?",
@@ -3478,7 +3817,8 @@
 "the",
 "-"
 ],
-"answer": 3
+"answer": 3,
+"explain": "We do not use an article before sports: play football."
 },
 {
 "q": "I need ________ information about the flight schedule.",
@@ -3488,7 +3828,8 @@
 "the",
 "-"
 ],
-"answer": 3
+"answer": 3,
+"explain": "'Information' cannot be counted, so we do not use 'a' or 'an' (–)."
 },
 {
 "q": "She wore ________ beautiful dress to the party.",
@@ -3498,7 +3839,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Beautiful' starts with a consonant sound, so we use 'a'."
 },
 {
 "q": "Madrid is ________ capital of Spain.",
@@ -3508,7 +3850,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "A country has only one capital, so we use 'the'."
 },
 {
 "q": "He works as ________ artist in the city center.",
@@ -3518,7 +3861,8 @@
 "the",
 "-"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Artist' starts with a vowel sound (a), so we use 'an'."
 },
 {
 "q": "We had ________ wonderful time on our vacation.",
@@ -3528,7 +3872,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We say 'have a wonderful time'. 'Wonderful' starts with a consonant sound."
 },
 {
 "q": "________ Nile is the longest river in Africa.",
@@ -3538,7 +3883,8 @@
 "The",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We use 'the' with the names of rivers: the Nile."
 },
 {
 "q": "She bought ________ pair of shoes yesterday.",
@@ -3548,7 +3894,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'A pair of' – 'pair' starts with a consonant sound, so we use 'a'."
 },
 {
 "q": "My sister loves listening to ________ music.",
@@ -3558,7 +3905,8 @@
 "the",
 "-"
 ],
-"answer": 3
+"answer": 3,
+"explain": "We talk about music in general, so we use no article (–)."
 },
 {
 "q": "He is ________ tallest boy in our class.",
@@ -3568,7 +3916,8 @@
 "the",
 "-"
 ],
-"answer": 2
+"answer": 2,
+"explain": "We use 'the' with 'tallest' (the tallest boy)."
 },
 {
 "q": "There is ________ fly in my soup!",
@@ -3578,7 +3927,8 @@
 "the",
 "-"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Fly' starts with a consonant sound, and it is any one fly, so we use 'a'."
 }
 ],
 "presentTense": [
@@ -3590,7 +3940,8 @@
 "drinking",
 "drank"
 ],
-"answer": 0
+"answer": 0,
+"explain": "This is a fact. 'Cats' is plural, so no -s: drink."
 },
 {
 "q": "He ________ to school every day.",
@@ -3600,7 +3951,8 @@
 "cycling",
 "cycled"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Every day' shows a habit. 'He' takes -s: cycles."
 },
 {
 "q": "I ________ English grammar.",
@@ -3610,7 +3962,8 @@
 "loving",
 "loved"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'I' takes the base verb with no -s: love."
 },
 {
 "q": "My mother ________ delicious food.",
@@ -3620,7 +3973,8 @@
 "cooking",
 "cooked"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'My mother' is one person (she), so we add -s: cooks."
 },
 {
 "q": "Birds ________ in the sky.",
@@ -3630,7 +3984,8 @@
 "flying",
 "flew"
 ],
-"answer": 0
+"answer": 0,
+"explain": "This is a fact. 'Birds' is plural, so no -s: fly."
 },
 {
 "q": "The sun ________ in the east.",
@@ -3640,7 +3995,8 @@
 "setting",
 "rises"
 ],
-"answer": 3
+"answer": 3,
+"explain": "The sun comes up in the east every day. 'The sun' is one thing, so: rises."
 },
 {
 "q": "We ________ football every evening.",
@@ -3650,7 +4006,8 @@
 "playing",
 "played"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Every evening' shows a habit. 'We' takes no -s: play."
 },
 {
 "q": "She ________ her teeth twice a day.",
@@ -3660,7 +4017,8 @@
 "brushed",
 "brushing"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Twice a day' shows a habit. 'She' takes -es: brushes."
 },
 {
 "q": "They ________ hard for their exams.",
@@ -3670,7 +4028,8 @@
 "studying",
 "studied"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'They' takes the base verb with no -s: study."
 },
 {
 "q": "A dog ________ a tail.",
@@ -3680,7 +4039,8 @@
 "having",
 "had"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'A dog' is one (it), so 'have' changes to 'has'."
 },
 {
 "q": "Water ________ at 100 degrees Celsius.",
@@ -3690,7 +4050,8 @@
 "boiling",
 "boiled"
 ],
-"answer": 1
+"answer": 1,
+"explain": "This is a science fact. 'Water' is one thing (it), so we add -s: boils."
 },
 {
 "q": "They ________ in a big house near the city.",
@@ -3700,7 +4061,8 @@
 "live",
 "lived"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'They' takes the base verb with no -s: live."
 },
 {
 "q": "She always ________ breakfast before going to work.",
@@ -3710,7 +4072,8 @@
 "eats",
 "ate"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Always' shows a habit. 'She' takes -s: eats."
 },
 {
 "q": "Children ________ playing video games.",
@@ -3720,7 +4083,8 @@
 "liking",
 "liked"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Children' is plural, so no -s: like."
 },
 {
 "q": "My father ________ a blue car.",
@@ -3730,7 +4094,8 @@
 "drives",
 "drove"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'My father' is one person (he), so we add -s: drives."
 },
 {
 "q": "He ________ how to play the guitar very well.",
@@ -3740,7 +4105,8 @@
 "know",
 "knows"
 ],
-"answer": 3
+"answer": 3,
+"explain": "'He' takes -s: knows."
 },
 {
 "q": "We ________ our grandparents every weekend.",
@@ -3750,7 +4116,8 @@
 "visiting",
 "visited"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Every weekend' shows a habit. 'We' takes no -s: visit."
 },
 {
 "q": "The Earth ________ around the sun.",
@@ -3760,7 +4127,8 @@
 "revolves",
 "revolved"
 ],
-"answer": 2
+"answer": 2,
+"explain": "This is a science fact. 'The Earth' is one thing (it), so we add -s: revolves."
 },
 {
 "q": "Ali and Ahmad ________ good friends.",
@@ -3770,7 +4138,8 @@
 "are",
 "be"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Ali and Ahmad are two people (they), so we use 'are'."
 },
 {
 "q": "An honest person never ________.",
@@ -3780,7 +4149,8 @@
 "lying",
 "lied"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Never' shows a habit. 'A person' is one (he/she), so we add -s: lies."
 },
 {
 "q": "She ________ French and Spanish fluently.",
@@ -3790,7 +4160,8 @@
 "speaks",
 "spoke"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'She' takes -s: speaks."
 },
 {
 "q": "Good students ________ to their teachers carefully.",
@@ -3800,7 +4171,8 @@
 "listening",
 "listened"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Good students' is plural, so no -s: listen."
 },
 {
 "q": "My sister ________ a book before going to sleep.",
@@ -3810,7 +4182,8 @@
 "reads",
 "readed"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'My sister' is one person (she), so we add -s: reads."
 },
 {
 "q": "Babies ________ when they are hungry.",
@@ -3820,7 +4193,8 @@
 "cry",
 "cried"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Babies' is plural, so no -s: cry."
 },
 {
 "q": "He ________ to music while working.",
@@ -3830,7 +4204,8 @@
 "listens",
 "listened"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'He' takes -s: listens."
 },
 {
 "q": "Farmers ________ crops in the fields.",
@@ -3840,7 +4215,8 @@
 "growing",
 "grew"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Farmers' is plural, so no -s: grow."
 },
 {
 "q": "The train ________ at 8:00 AM every morning.",
@@ -3850,7 +4226,8 @@
 "leaves",
 "left"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Every morning' shows a timetable. 'The train' is one (it), so: leaves."
 },
 {
 "q": "I ________ what you mean.",
@@ -3860,7 +4237,8 @@
 "understanding",
 "understood"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'I' takes the base verb with no -s: understand."
 },
 {
 "q": "Fire ________ hot.",
@@ -3870,7 +4248,8 @@
 "am",
 "be"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Fire' is one thing (it), so we use 'is'."
 },
 {
 "q": "Flowers ________ in spring.",
@@ -3880,7 +4259,8 @@
 "blooming",
 "bloomed"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Flowers' is plural, so no -s: bloom."
 },
 {
 "q": "She ________ her room every Saturday.",
@@ -3890,7 +4270,8 @@
 "cleans",
 "cleaned"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Every Saturday' shows a habit. 'She' takes -s: cleans."
 },
 {
 "q": "Dogs ________ when they see strangers.",
@@ -3900,7 +4281,8 @@
 "barking",
 "barked"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Dogs' is plural, so no -s: bark."
 },
 {
 "q": "He ________ very hard for his family.",
@@ -3910,7 +4292,8 @@
 "works",
 "worked"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'He' takes -s: works."
 },
 {
 "q": "We ________ breakfast at 7 AM daily.",
@@ -3920,7 +4303,8 @@
 "having",
 "had"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Daily' shows a habit. 'We' takes 'have', not 'has'."
 },
 {
 "q": "The sun ________ us warmth and light.",
@@ -3930,7 +4314,8 @@
 "gives",
 "gave"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'The sun' is one thing (it), so we add -s: gives."
 },
 {
 "q": "Birds ________ nests in tall trees.",
@@ -3940,7 +4325,8 @@
 "building",
 "built"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Birds' is plural, so no -s: build."
 },
 {
 "q": "She ________ coffee every morning.",
@@ -3950,7 +4336,8 @@
 "drinks",
 "drank"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Every morning' shows a habit. 'She' takes -s: drinks."
 },
 {
 "q": "I ________ my homework after dinner.",
@@ -3960,7 +4347,8 @@
 "doing",
 "did"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'I' takes the base verb: do."
 },
 {
 "q": "He ________ tired after a long day at work.",
@@ -3970,7 +4358,8 @@
 "feels",
 "felt"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'He' takes -s: feels."
 },
 {
 "q": "Cats ________ well in the dark.",
@@ -3980,7 +4369,8 @@
 "seeing",
 "saw"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Cats' is plural, so no -s: see."
 },
 {
 "q": "The library ________ at 9 PM on weekdays.",
@@ -3990,7 +4380,8 @@
 "closes",
 "closed"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'On weekdays' shows a timetable. 'The library' is one (it), so: closes."
 },
 {
 "q": "You ________ very smart.",
@@ -4000,7 +4391,8 @@
 "are",
 "be"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'You' always goes with 'are'."
 },
 {
 "q": "She ________ her mother in the kitchen.",
@@ -4010,7 +4402,8 @@
 "helps",
 "helped"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'She' takes -s: helps."
 },
 {
 "q": "They ________ television in the evening.",
@@ -4020,7 +4413,8 @@
 "watching",
 "watched"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'They' takes the base verb with no -s: watch."
 },
 {
 "q": "A chef ________ food in a restaurant.",
@@ -4030,7 +4424,8 @@
 "cooks",
 "cooked"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'A chef' is one person (he/she), so we add -s: cooks."
 },
 {
 "q": "Stars ________ brightly at night.",
@@ -4040,7 +4435,8 @@
 "shining",
 "shone"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Stars' is plural, so no -s: shine."
 },
 {
 "q": "He ________ a shower every morning.",
@@ -4050,7 +4446,8 @@
 "takes",
 "took"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Every morning' shows a habit. 'He' takes -s: takes."
 },
 {
 "q": "We ________ in Malaysia.",
@@ -4060,7 +4457,8 @@
 "living",
 "lived"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'We' takes the base verb with no -s: live."
 },
 {
 "q": "The shop ________ fresh bread daily.",
@@ -4070,7 +4468,8 @@
 "sells",
 "sold"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Daily' shows a habit. 'The shop' is one (it), so we add -s: sells."
 },
 {
 "q": "She always ________ the truth.",
@@ -4080,7 +4479,8 @@
 "tells",
 "told"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Always' shows a habit. 'She' takes -s: tells."
 }
 ],
 "pastTense": [
@@ -4092,7 +4492,8 @@
 "went",
 "going"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Yesterday' shows the past. The past tense of 'go' is 'went'."
 },
 {
 "q": "She ________ a letter last night.",
@@ -4102,7 +4503,8 @@
 "wrote",
 "writing"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Last night' shows the past. The past tense of 'write' is 'wrote'."
 },
 {
 "q": "They ________ football last weekend.",
@@ -4112,7 +4514,8 @@
 "played",
 "playing"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Last weekend' shows the past, so we add -ed: played."
 },
 {
 "q": "My father ________ a new car last month.",
@@ -4122,7 +4525,8 @@
 "bought",
 "buying"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Last month' shows the past. The past tense of 'buy' is 'bought'."
 },
 {
 "q": "The baby ________ all night long.",
@@ -4132,7 +4536,8 @@
 "cried",
 "crying"
 ],
-"answer": 2
+"answer": 2,
+"explain": "This happened in the past. 'Cry' ends in consonant + y, so y changes to i + ed: cried."
 },
 {
 "q": "We ________ a movie yesterday.",
@@ -4142,7 +4547,8 @@
 "watched",
 "watching"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Yesterday' shows the past, so we add -ed: watched."
 },
 {
 "q": "He ________ an apple just now.",
@@ -4152,7 +4558,8 @@
 "ate",
 "eating"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Just now' is in the past. The past tense of 'eat' is 'ate'."
 },
 {
 "q": "It ________ heavily last evening.",
@@ -4162,7 +4569,8 @@
 "rained",
 "raining"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Last evening' shows the past, so we add -ed: rained."
 },
 {
 "q": "Ali ________ his homework an hour ago.",
@@ -4172,7 +4580,8 @@
 "finished",
 "finishing"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'An hour ago' shows the past, so we add -ed: finished."
 },
 {
 "q": "The bird ________ away quickly.",
@@ -4182,7 +4591,8 @@
 "flew",
 "flying"
 ],
-"answer": 2
+"answer": 2,
+"explain": "The bird has already gone. The past tense of 'fly' is 'flew'."
 },
 {
 "q": "She ________ her keys on the table five minutes ago.",
@@ -4192,7 +4602,8 @@
 "left",
 "leaving"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Five minutes ago' shows the past. The past tense of 'leave' is 'left'."
 },
 {
 "q": "They ________ to Japan for their holiday last year.",
@@ -4202,7 +4613,8 @@
 "traveled",
 "travelling"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Last year' shows the past, so we add -ed: traveled."
 },
 {
 "q": "I ________ a strange noise outside my room last night.",
@@ -4212,7 +4624,8 @@
 "heard",
 "hearing"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Last night' shows the past. The past tense of 'hear' is 'heard'."
 },
 {
 "q": "He ________ his bike to school this morning.",
@@ -4222,7 +4635,8 @@
 "rides",
 "riding"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'This morning' is already finished. The past tense of 'ride' is 'rode'."
 },
 {
 "q": "The teacher ________ a difficult question on the board.",
@@ -4232,7 +4646,8 @@
 "written",
 "writing"
 ],
-"answer": 1
+"answer": 1,
+"explain": "This already happened. The past tense of 'write' is 'wrote' ('written' needs 'has' or 'have')."
 },
 {
 "q": "We ________ dinner at an Italian restaurant yesterday.",
@@ -4242,7 +4657,8 @@
 "eaten",
 "eating"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Yesterday' shows the past. The past tense of 'eat' is 'ate'."
 },
 {
 "q": "She ________ her hand to answer the question.",
@@ -4252,7 +4668,8 @@
 "raised",
 "raising"
 ],
-"answer": 2
+"answer": 2,
+"explain": "She already did it. 'Raise' ends in e, so we add -d: raised."
 },
 {
 "q": "My mother ________ a delicious cake for my birthday.",
@@ -4262,7 +4679,8 @@
 "bakes",
 "baking"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The cake was made for a birthday that is over. 'Bake' + d = baked."
 },
 {
 "q": "The thief ________ through the open window.",
@@ -4272,7 +4690,8 @@
 "escaped",
 "escaping"
 ],
-"answer": 2
+"answer": 2,
+"explain": "The thief already got away. 'Escape' + d = escaped."
 },
 {
 "q": "I ________ my best friend at the shopping mall last Sunday.",
@@ -4282,7 +4701,8 @@
 "meets",
 "meeting"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Last Sunday' shows the past. The past tense of 'meet' is 'met'."
 },
 {
 "q": "He ________ a glass of water because he was thirsty.",
@@ -4292,7 +4712,8 @@
 "drunk",
 "drinking"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'He was thirsty' is in the past. The past tense of 'drink' is 'drank'."
 },
 {
 "q": "The sun ________ brightly yesterday.",
@@ -4302,7 +4723,8 @@
 "shone",
 "shining"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Yesterday' shows the past. The past tense of 'shine' is 'shone'."
 },
 {
 "q": "They ________ the house before the guests arrived.",
@@ -4312,7 +4734,8 @@
 "cleans",
 "cleaning"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The guests arrived in the past, so the cleaning was in the past too: cleaned."
 },
 {
 "q": "She ________ her grandmother on the phone last night.",
@@ -4322,7 +4745,8 @@
 "calls",
 "calling"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Last night' shows the past, so we add -ed: called."
 },
 {
 "q": "The cat ________ up the tree to catch a bird.",
@@ -4332,7 +4756,8 @@
 "climbed",
 "climbing"
 ],
-"answer": 2
+"answer": 2,
+"explain": "The cat already climbed, so we add -ed: climbed."
 },
 {
 "q": "I ________ a ghost story before going to sleep.",
@@ -4342,7 +4767,8 @@
 "reading",
 "readed"
 ],
-"answer": 0
+"answer": 0,
+"explain": "The past tense of 'read' is spelt 'read' (but said like 'red'). 'Readed' is not a word."
 },
 {
 "q": "He ________ his wallet in the park yesterday.",
@@ -4352,7 +4778,8 @@
 "loses",
 "losing"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Yesterday' shows the past. The past tense of 'lose' is 'lost'."
 },
 {
 "q": "We ________ the test results last Monday.",
@@ -4362,7 +4789,8 @@
 "receives",
 "receiving"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Last Monday' shows the past. 'Receive' + d = received."
 },
 {
 "q": "She ________ a beautiful song at the talent show.",
@@ -4372,7 +4800,8 @@
 "sung",
 "singing"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The show is over. The past tense of 'sing' is 'sang' ('sung' needs 'has' or 'have')."
 },
 {
 "q": "The baby ________ asleep within minutes.",
@@ -4382,7 +4811,8 @@
 "fallen",
 "falling"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The baby already slept. The past tense of 'fall' is 'fell'."
 },
 {
 "q": "They ________ a new computer last week.",
@@ -4392,7 +4822,8 @@
 "buys",
 "buying"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Last week' shows the past. The past tense of 'buy' is 'bought'."
 },
 {
 "q": "I ________ my umbrella at home, so I got wet.",
@@ -4402,7 +4833,8 @@
 "forgotten",
 "forgetting"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'So I got wet' is in the past. The past tense of 'forget' is 'forgot'."
 },
 {
 "q": "He ________ very tired after running a marathon.",
@@ -4412,7 +4844,8 @@
 "is",
 "are"
 ],
-"answer": 0
+"answer": 0,
+"explain": "This is in the past. 'He' goes with 'was' (they go with 'were')."
 },
 {
 "q": "The students ________ quietly during the examination.",
@@ -4422,7 +4855,8 @@
 "sitting",
 "sits"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The exam is over. The past tense of 'sit' is 'sat'."
 },
 {
 "q": "She ________ her hair short last month.",
@@ -4432,7 +4866,8 @@
 "cutting",
 "cuted"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Last month' shows the past. 'Cut' stays the same in the past: cut."
 },
 {
 "q": "We ________ a lot of interesting places during our trip.",
@@ -4442,7 +4877,8 @@
 "seen",
 "seeing"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The trip is over. The past tense of 'see' is 'saw'."
 },
 {
 "q": "The wind ________ strongly last night.",
@@ -4452,7 +4888,8 @@
 "blown",
 "blowing"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Last night' shows the past. The past tense of 'blow' is 'blew'."
 },
 {
 "q": "He ________ to the radio while driving.",
@@ -4462,7 +4899,8 @@
 "listens",
 "listening"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The drive is over, so we add -ed: listened."
 },
 {
 "q": "They ________ soccer in the rain yesterday.",
@@ -4472,7 +4910,8 @@
 "plays",
 "playing"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Yesterday' shows the past, so we add -ed: played."
 },
 {
 "q": "I ________ a picture of the sunset.",
@@ -4482,7 +4921,8 @@
 "taken",
 "taking"
 ],
-"answer": 1
+"answer": 1,
+"explain": "This already happened. The past tense of 'take' is 'took'."
 },
 {
 "q": "She ________ her room before going out.",
@@ -4492,7 +4932,8 @@
 "tidies",
 "tidying"
 ],
-"answer": 1
+"answer": 1,
+"explain": "She already did it. 'Tidy' ends in consonant + y, so y changes to i + ed: tidied."
 },
 {
 "q": "The phone ________ while I was having a shower.",
@@ -4502,7 +4943,8 @@
 "rung",
 "ringing"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'While I was having a shower' is in the past. The past tense of 'ring' is 'rang'."
 },
 {
 "q": "We ________ a great time at the party.",
@@ -4512,7 +4954,8 @@
 "has",
 "having"
 ],
-"answer": 1
+"answer": 1,
+"explain": "The party is over. The past tense of 'have' is 'had'."
 },
 {
 "q": "He ________ his name at the bottom of the form.",
@@ -4522,7 +4965,8 @@
 "signs",
 "signing"
 ],
-"answer": 1
+"answer": 1,
+"explain": "He already did it, so we add -ed: signed."
 },
 {
 "q": "The dog ________ loudly at the postman.",
@@ -4532,7 +4976,8 @@
 "barks",
 "barking"
 ],
-"answer": 1
+"answer": 1,
+"explain": "This already happened, so we add -ed: barked."
 },
 {
 "q": "She ________ the door because it was noisy outside.",
@@ -4542,7 +4987,8 @@
 "shutting",
 "shuted"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'It was noisy' is in the past. 'Shut' stays the same in the past: shut."
 },
 {
 "q": "I ________ my keys in my pocket all day.",
@@ -4552,7 +4998,8 @@
 "keeps",
 "keeping"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'All day' is over. The past tense of 'keep' is 'kept'."
 },
 {
 "q": "They ________ up early in the morning.",
@@ -4562,7 +5009,8 @@
 "woken",
 "waking"
 ],
-"answer": 1
+"answer": 1,
+"explain": "This already happened. The past tense of 'wake' is 'woke'."
 },
 {
 "q": "He ________ the window to let some fresh air in.",
@@ -4572,7 +5020,8 @@
 "opens",
 "opening"
 ],
-"answer": 1
+"answer": 1,
+"explain": "He already did it, so we add -ed: opened."
 },
 {
 "q": "We ________ English grammar last semester.",
@@ -4582,7 +5031,8 @@
 "learns",
 "learning"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Last semester' shows the past, so we add -ed: learned."
 }
 ],
 "singularPlural": [
@@ -4594,7 +5044,8 @@
 "childes",
 "child"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Child' has a special plural: children."
 },
 {
 "q": "Plural form of 'box' is ________.",
@@ -4604,7 +5055,8 @@
 "boxen",
 "box"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in -x add -es: box → boxes."
 },
 {
 "q": "Singular form of 'teeth' is ________.",
@@ -4614,7 +5066,8 @@
 "toot",
 "teeth"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Teeth' is the plural of 'tooth'. One tooth, many teeth."
 },
 {
 "q": "Plural form of 'baby' is ________.",
@@ -4624,7 +5077,8 @@
 "baby",
 "babes"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in consonant + y change y to -ies: baby → babies."
 },
 {
 "q": "Plural form of 'fish' is usually ________.",
@@ -4634,7 +5088,8 @@
 "fishs",
 "fishen"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Fish' usually stays the same: one fish, many fish."
 },
 {
 "q": "Plural form of 'man' is ________.",
@@ -4644,7 +5099,8 @@
 "menn",
 "man"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Man' has a special plural: men."
 },
 {
 "q": "Plural form of 'tomato' is ________.",
@@ -4654,7 +5110,8 @@
 "tomato",
 "tomatoe"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Many words ending in -o add -es: tomato → tomatoes."
 },
 {
 "q": "Singular form of 'mice' is ________.",
@@ -4664,7 +5121,8 @@
 "mous",
 "mice"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Mice' is the plural of 'mouse'. One mouse, many mice."
 },
 {
 "q": "Plural form of 'bus' is ________.",
@@ -4674,7 +5132,8 @@
 "busies",
 "busi"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in -s add -es: bus → buses."
 },
 {
 "q": "Plural form of 'foot' is ________.",
@@ -4684,7 +5143,8 @@
 "feet",
 "foot"
 ],
-"answer": 2
+"answer": 2,
+"explain": "'Foot' has a special plural: feet."
 },
 {
 "q": "Plural form of 'city' is ________.",
@@ -4694,7 +5154,8 @@
 "cites",
 "city"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Words ending in consonant + y change y to -ies: city → cities."
 },
 {
 "q": "Singular form of 'geese' is ________.",
@@ -4704,7 +5165,8 @@
 "gouse",
 "gees"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Geese' is the plural of 'goose'. One goose, many geese."
 },
 {
 "q": "Plural form of 'leaf' is ________.",
@@ -4714,7 +5176,8 @@
 "leafes",
 "leave"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Many words ending in -f change to -ves: leaf → leaves."
 },
 {
 "q": "Plural form of 'person' is ________.",
@@ -4724,7 +5187,8 @@
 "peoples",
 "person"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Person' has a special plural: people."
 },
 {
 "q": "Singular form of 'women' is ________.",
@@ -4734,7 +5198,8 @@
 "womens",
 "womyn"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Women' is the plural of 'woman'. One woman, many women."
 },
 {
 "q": "Plural form of 'knife' is ________.",
@@ -4744,7 +5209,8 @@
 "knifees",
 "knife"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in -fe change to -ves: knife → knives."
 },
 {
 "q": "Plural form of 'potato' is ________.",
@@ -4754,7 +5220,8 @@
 "potatoe",
 "potati"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Many words ending in -o add -es: potato → potatoes."
 },
 {
 "q": "Plural form of 'sheep' is ________.",
@@ -4764,7 +5231,8 @@
 "sheepen",
 "sheepes"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Sheep' stays the same: one sheep, many sheep."
 },
 {
 "q": "Singular form of 'oxen' is ________.",
@@ -4774,7 +5242,8 @@
 "oxen",
 "oxs"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Oxen' is the plural of 'ox'. One ox, two oxen."
 },
 {
 "q": "Plural form of 'mouse' is ________.",
@@ -4784,7 +5253,8 @@
 "mices",
 "mouse"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Mouse' has a special plural: mice."
 },
 {
 "q": "Plural form of 'country' is ________.",
@@ -4794,7 +5264,8 @@
 "countrie",
 "countris"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in consonant + y change y to -ies: country → countries."
 },
 {
 "q": "Plural form of 'story' is ________.",
@@ -4804,7 +5275,8 @@
 "storeis",
 "store"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Words ending in consonant + y change y to -ies: story → stories."
 },
 {
 "q": "Plural form of 'hero' is ________.",
@@ -4814,7 +5286,8 @@
 "heroies",
 "hero"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Some words ending in -o add -es: hero → heroes."
 },
 {
 "q": "Plural form of 'party' is ________.",
@@ -4824,7 +5297,8 @@
 "partes",
 "parti"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in consonant + y change y to -ies: party → parties."
 },
 {
 "q": "Plural form of 'wolf' is ________.",
@@ -4834,7 +5308,8 @@
 "wolfes",
 "wolvs"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Many words ending in -f change to -ves: wolf → wolves."
 },
 {
 "q": "Plural form of 'half' is ________.",
@@ -4844,7 +5319,8 @@
 "halve",
 "halfes"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Many words ending in -f change to -ves: half → halves."
 },
 {
 "q": "Plural form of 'family' is ________.",
@@ -4854,7 +5330,8 @@
 "familie",
 "famil"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in consonant + y change y to -ies: family → families."
 },
 {
 "q": "Plural form of 'cherry' is ________.",
@@ -4864,7 +5341,8 @@
 "cherryes",
 "cherri"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in consonant + y change y to -ies: cherry → cherries."
 },
 {
 "q": "Plural form of 'watch' is ________.",
@@ -4874,7 +5352,8 @@
 "watchies",
 "watch"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in -ch add -es: watch → watches."
 },
 {
 "q": "Plural form of 'brush' is ________.",
@@ -4884,7 +5363,8 @@
 "brushies",
 "brush"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in -sh add -es: brush → brushes."
 },
 {
 "q": "Plural form of 'dish' is ________.",
@@ -4894,7 +5374,8 @@
 "dishies",
 "dish"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in -sh add -es: dish → dishes."
 },
 {
 "q": "Plural form of 'mango' is ________.",
@@ -4904,7 +5385,8 @@
 "mango",
 "mangoe"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Some words ending in -o add -es: mango → mangoes."
 },
 {
 "q": "Plural form of 'church' is ________.",
@@ -4914,7 +5396,8 @@
 "churchies",
 "church"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in -ch add -es: church → churches."
 },
 {
 "q": "Singular form of 'feet' is ________.",
@@ -4924,7 +5407,8 @@
 "fot",
 "foots"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Feet' is the plural of 'foot'. One foot, two feet."
 },
 {
 "q": "Plural form of 'glass' is ________.",
@@ -4934,7 +5418,8 @@
 "glassies",
 "glass"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in -ss add -es: glass → glasses."
 },
 {
 "q": "Plural form of 'thief' is ________.",
@@ -4944,7 +5429,8 @@
 "thiefes",
 "thivs"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Many words ending in -f change to -ves: thief → thieves."
 },
 {
 "q": "Plural form of 'lady' is ________.",
@@ -4954,7 +5440,8 @@
 "ladyes",
 "ladeis"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in consonant + y change y to -ies: lady → ladies."
 },
 {
 "q": "Singular form of 'teeth' is ________.",
@@ -4964,7 +5451,8 @@
 "toot",
 "teet"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Teeth' is the plural of 'tooth'. One tooth, many teeth."
 },
 {
 "q": "Plural form of 'monkey' is ________.",
@@ -4974,7 +5462,8 @@
 "monkei",
 "monkees"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Words ending in vowel + y just add -s: monkey → monkeys."
 },
 {
 "q": "Plural form of 'key' is ________.",
@@ -4984,7 +5473,8 @@
 "keye",
 "keies"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Words ending in vowel + y just add -s: key → keys."
 },
 {
 "q": "Plural form of 'day' is ________.",
@@ -4994,7 +5484,8 @@
 "dayes",
 "dais"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Words ending in vowel + y just add -s: day → days."
 },
 {
 "q": "Plural form of 'boy' is ________.",
@@ -5004,7 +5495,8 @@
 "boyes",
 "boisi"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Words ending in vowel + y just add -s: boy → boys."
 },
 {
 "q": "Plural form of 'zoo' is ________.",
@@ -5014,7 +5506,8 @@
 "zoi",
 "zous"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Words ending in -oo just add -s: zoo → zoos."
 },
 {
 "q": "Plural form of 'radio' is ________.",
@@ -5024,7 +5517,8 @@
 "radis",
 "radii"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Words ending in vowel + o just add -s: radio → radios."
 },
 {
 "q": "Plural form of 'piano' is ________.",
@@ -5034,7 +5528,8 @@
 "pianis",
 "pianii"
 ],
-"answer": 0
+"answer": 0,
+"explain": "Some words ending in -o just add -s: piano → pianos."
 },
 {
 "q": "Singular form of 'men' is ________.",
@@ -5044,7 +5539,8 @@
 "mann",
 "min"
 ],
-"answer": 0
+"answer": 0,
+"explain": "'Men' is the plural of 'man'. One man, many men."
 },
 {
 "q": "Plural form of 'deer' is ________.",
@@ -5054,7 +5550,8 @@
 "deeren",
 "deeres"
 ],
-"answer": 1
+"answer": 1,
+"explain": "'Deer' stays the same: one deer, many deer."
 }
 ],
 "demonstratives": [
@@ -5066,7 +5563,8 @@
 "These",
 "Those"
 ],
-"answer": 0
+"answer": 0,
+"explain": "One thing near me (in my hand): 'this'."
 },
 {
 "q": "Look at ________ stars high up in the sky.",
@@ -5076,7 +5574,8 @@
 "these",
 "those"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Many things far away (in the sky): 'those'."
 },
 {
 "q": "________ books on this desk belong to me.",
@@ -5086,7 +5585,8 @@
 "These",
 "Those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many things near me (on this desk): 'these'."
 },
 {
 "q": "Is ________ bird far away an eagle?",
@@ -5096,7 +5596,8 @@
 "these",
 "those"
 ],
-"answer": 1
+"answer": 1,
+"explain": "One thing far away: 'that'."
 },
 {
 "q": "________ are my new shoes.",
@@ -5106,7 +5607,8 @@
 "These",
 "Those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many things near me (my new shoes): 'these'."
 },
 {
 "q": "Can you see ________ airplanes flying far away?",
@@ -5116,7 +5618,8 @@
 "these",
 "those"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Many things far away: 'those'."
 },
 {
 "q": "________ is a wonderful day.",
@@ -5126,7 +5629,8 @@
 "These",
 "Those"
 ],
-"answer": 0
+"answer": 0,
+"explain": "We use 'this' for today, the day we are in now."
 },
 {
 "q": "Who left ________ dirty dishes over there?",
@@ -5136,7 +5640,8 @@
 "these",
 "those"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Many things over there (far away): 'those'."
 },
 {
 "q": "Take ________ pencil and write your name.",
@@ -5146,7 +5651,8 @@
 "those",
 "they"
 ],
-"answer": 0
+"answer": 0,
+"explain": "One thing near you: 'this' pencil."
 },
 {
 "q": "________ mountains in the distance are huge.",
@@ -5156,7 +5662,8 @@
 "These",
 "Those"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Many things far away (in the distance): 'those'."
 },
 {
 "q": "________ cat beside me is very friendly.",
@@ -5166,7 +5673,8 @@
 "These",
 "Those"
 ],
-"answer": 0
+"answer": 0,
+"explain": "One thing near me (beside me): 'this'."
 },
 {
 "q": "Who owns ________ car parked across the street?",
@@ -5176,7 +5684,8 @@
 "these",
 "those"
 ],
-"answer": 1
+"answer": 1,
+"explain": "One thing far away (across the street): 'that'."
 },
 {
 "q": "________ flowers in my garden smell lovely.",
@@ -5186,7 +5695,8 @@
 "These",
 "Those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many things near me (in my garden): 'these'."
 },
 {
 "q": "Can you hand me ________ pen right here?",
@@ -5196,7 +5706,8 @@
 "these",
 "those"
 ],
-"answer": 0
+"answer": 0,
+"explain": "One thing near (right here): 'this'."
 },
 {
 "q": "________ clouds over there look dark.",
@@ -5206,7 +5717,8 @@
 "These",
 "Those"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Many things far away (over there): 'those'."
 },
 {
 "q": "I love ________ cookies that I am eating.",
@@ -5216,7 +5728,8 @@
 "these",
 "those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many things near me (I am eating them): 'these'."
 },
 {
 "q": "Do you remember ________ trip we took last year?",
@@ -5226,7 +5739,8 @@
 "these",
 "those"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Something in the past (last year): 'that'."
 },
 {
 "q": "________ shoes that you are wearing look nice.",
@@ -5236,7 +5750,8 @@
 "These",
 "Those"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Many things near you, not near me (you are wearing them): 'those'."
 },
 {
 "q": "Is ________ your jacket hanging on the hook?",
@@ -5246,7 +5761,8 @@
 "these",
 "those"
 ],
-"answer": 1
+"answer": 1,
+"explain": "One thing a little far from me (on the hook): 'that'."
 },
 {
 "q": "________ students in the front row are paying attention.",
@@ -5256,7 +5772,8 @@
 "These",
 "Those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many people near us (in the front row): 'these'."
 },
 {
 "q": "Put ________ boxes over there in the corner.",
@@ -5266,7 +5783,8 @@
 "these",
 "those"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Many things to go over there: 'those'."
 },
 {
 "q": "________ is my favorite song.",
@@ -5276,7 +5794,8 @@
 "These",
 "Those"
 ],
-"answer": 0
+"answer": 0,
+"explain": "One thing happening now, near me: 'this'."
 },
 {
 "q": "Listen to ________ instructions carefully.",
@@ -5286,7 +5805,8 @@
 "these",
 "those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many things we are about to hear: 'these'."
 },
 {
 "q": "________ house on the hill is very old.",
@@ -5296,7 +5816,8 @@
 "These",
 "Those"
 ],
-"answer": 1
+"answer": 1,
+"explain": "One thing far away (on the hill): 'that'."
 },
 {
 "q": "Hold ________ end of the rope for me.",
@@ -5306,7 +5827,8 @@
 "these",
 "those"
 ],
-"answer": 0
+"answer": 0,
+"explain": "One thing near me: 'this' end."
 },
 {
 "q": "________ are the best moments of my life.",
@@ -5316,7 +5838,8 @@
 "These",
 "Those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many things happening now, close to me: 'these'."
 },
 {
 "q": "Do you see ________ bird in that tree?",
@@ -5326,7 +5849,8 @@
 "these",
 "those"
 ],
-"answer": 1
+"answer": 1,
+"explain": "One thing far away (in that tree): 'that'."
 },
 {
 "q": "________ questions on this page are difficult.",
@@ -5336,7 +5860,8 @@
 "These",
 "Those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many things near me (on this page): 'these'."
 },
 {
 "q": "Who wrote ________ amazing book I am reading?",
@@ -5346,7 +5871,8 @@
 "these",
 "those"
 ],
-"answer": 0
+"answer": 0,
+"explain": "One thing near me (I am reading it): 'this'."
 },
 {
 "q": "________ are my keys here in my pocket.",
@@ -5356,7 +5882,8 @@
 "These",
 "Those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many things near me (here in my pocket): 'these'."
 },
 {
 "q": "Could you pass me ________ papers on your desk?",
@@ -5366,7 +5893,8 @@
 "these",
 "those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many things – here the papers are close to the speaker: 'these'."
 },
 {
 "q": "________ was a terrible mistake we made yesterday.",
@@ -5376,7 +5904,8 @@
 "These",
 "Those"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Something in the past (yesterday): 'that'."
 },
 {
 "q": "Are ________ your books across the room?",
@@ -5386,7 +5915,8 @@
 "these",
 "those"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Many things far away (across the room): 'those'."
 },
 {
 "q": "________ coffee in my mug is still hot.",
@@ -5396,7 +5926,8 @@
 "These",
 "Those"
 ],
-"answer": 0
+"answer": 0,
+"explain": "One thing near me (in my mug): 'this'."
 },
 {
 "q": "Look at ________ puppies playing in the yard.",
@@ -5406,7 +5937,8 @@
 "these",
 "those"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Many things far away (in the yard): 'those'."
 },
 {
 "q": "________ cake here tastes delicious.",
@@ -5416,7 +5948,8 @@
 "These",
 "Those"
 ],
-"answer": 0
+"answer": 0,
+"explain": "One thing near me (here): 'this'."
 },
 {
 "q": "I will never forget ________ day we first met.",
@@ -5426,7 +5959,8 @@
 "these",
 "those"
 ],
-"answer": 1
+"answer": 1,
+"explain": "Something in the past (the day we first met): 'that'."
 },
 {
 "q": "________ are my friends standing next to me.",
@@ -5436,7 +5970,8 @@
 "These",
 "Those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many people near me (next to me): 'these'."
 },
 {
 "q": "Take ________ apples and wash them.",
@@ -5446,7 +5981,8 @@
 "these",
 "those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many things near you, to take now: 'these'."
 },
 {
 "q": "________ man standing over there is a famous actor.",
@@ -5456,7 +5992,8 @@
 "These",
 "Those"
 ],
-"answer": 1
+"answer": 1,
+"explain": "One person far away (over there): 'that'."
 },
 {
 "q": "________ tests we took last week were difficult.",
@@ -5466,7 +6003,8 @@
 "These",
 "Those"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Many things in the past (last week): 'those'."
 },
 {
 "q": "Is ________ your phone on the table?",
@@ -5476,7 +6014,8 @@
 "these",
 "those"
 ],
-"answer": 0
+"answer": 0,
+"explain": "One thing near me: 'this' phone."
 },
 {
 "q": "________ are my favorite shoes.",
@@ -5486,7 +6025,8 @@
 "These",
 "Those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many things near me: 'these'."
 },
 {
 "q": "Did you hear ________ loud noise outside?",
@@ -5496,7 +6036,8 @@
 "these",
 "those"
 ],
-"answer": 1
+"answer": 1,
+"explain": "One thing a little away from us (outside): 'that'."
 },
 {
 "q": "________ trees near our house give us shade.",
@@ -5506,7 +6047,8 @@
 "These",
 "Those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many things near us (near our house): 'these'."
 },
 {
 "q": "Who put ________ dirty cups over there?",
@@ -5516,7 +6058,8 @@
 "these",
 "those"
 ],
-"answer": 3
+"answer": 3,
+"explain": "Many things far away (over there): 'those'."
 },
 {
 "q": "________ soup I am tasting needs more salt.",
@@ -5526,7 +6069,8 @@
 "These",
 "Those"
 ],
-"answer": 0
+"answer": 0,
+"explain": "One thing near me (I am tasting it): 'this'."
 },
 {
 "q": "Look at ________ painting on the far wall.",
@@ -5536,7 +6080,8 @@
 "these",
 "those"
 ],
-"answer": 1
+"answer": 1,
+"explain": "One thing far away (on the far wall): 'that'."
 },
 {
 "q": "________ tasks for today are quite simple.",
@@ -5546,7 +6091,8 @@
 "These",
 "Those"
 ],
-"answer": 2
+"answer": 2,
+"explain": "Many things for now (today): 'these'."
 },
 {
 "q": "Can you explain ________ rule to me again?",
@@ -5556,7 +6102,8 @@
 "these",
 "those"
 ],
-"answer": 0
+"answer": 0,
+"explain": "One thing we are talking about now: 'this' rule."
 }
 ]
 },

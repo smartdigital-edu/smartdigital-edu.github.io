@@ -18,6 +18,7 @@ describe('Grammar Hub content (copied 1:1 from the original site)', () => {
         expect(q.options.length, q.q).toBeGreaterThanOrEqual(2);
         expect(q.answer, q.q).toBeGreaterThanOrEqual(0);
         expect(q.answer, q.q).toBeLessThan(q.options.length);
+        expect(typeof q.explain === 'string' && q.explain.length > 10, q.q).toBe(true);
       }
     }
   });

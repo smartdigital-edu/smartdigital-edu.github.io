@@ -120,11 +120,13 @@ export default function ghTopic(host, config, api) {
     const num = h('span'); const total = h('span', {}, String(count)); const sc = h('span', {}, '0');
     const qText = h('div.question-box');
     const opts = h('div.options-grid');
+    const explain = h('div.explain-box', { role: 'status', 'aria-live': 'polite' });
     const next = btn('action-btn', 'Next Question ➔', () => { i++; if (i < qs.length) load(); else results(score); }, { display: 'none' });
-    show(header(topic.toUpperCase(), num, total, sc), qText, opts, h('div.quiz-action-container', {}, next, quitBtn()));
+    show(header(topic.toUpperCase(), num, total, sc), qText, opts, explain, h('div.quiz-action-container', {}, next, quitBtn()));
     function load() {
       canAnswer = true;
       next.style.display = 'none';
+      explain.style.display = 'none';
       const q = qs[i];
       num.textContent = i + 1;
       qText.textContent = q.q;
@@ -136,6 +138,9 @@ export default function ghTopic(host, config, api) {
           if (idx === q.answer) { b.classList.add('correct'); playCorrect(); score++; sc.textContent = score; } else {
             b.classList.add('wrong'); playWrong(); opts.children[q.answer].classList.add('correct');
           }
+          // Explanation (added to the original questions): why the answer is right.
+          explain.replaceChildren(h('strong', {}, idx === q.answer ? '✅ Correct! ' : `❌ The answer is "${q.options[q.answer]}". `), q.explain || '');
+          explain.style.display = 'block';
           next.style.display = 'block';
         };
         return b;
