@@ -46,7 +46,8 @@ export default function puzzleGame(root, config, api) {
     el('div.pz-top', {}, el('h2', '🧩 Puzzle'), progress),
     el('p.pz-instruction', tr('Drag each piece into place, or tap a piece then its matching space.', 'Seret kepingan ke tempatnya, atau tekan kepingan kemudian tekan ruang yang sepadan.')),
     // Picture on the left, pieces on the right (stacked on narrow screens).
-    el('div.pz-play', {}, board, tray), statusEl,
+    // The pieces sit in a side panel with the progress on top (below the picture on phones).
+    el('div.pz-play', {}, board, el('div.pz-side', {}, statusEl, tray)),
     el('div.pz-controls', {}, retry, backBtn(api, () => { stop(); api.navigate(api.back); }, tr('Back to Home 🏠', 'Kembali ke Utama 🏠')))));
   // A click sound on every tap, as in the original (captured before dragging takes over).
   root.addEventListener('pointerdown', (e) => { if (e.isPrimary !== false && e.button === 0) api.sfx.matchGrab(); }, true);

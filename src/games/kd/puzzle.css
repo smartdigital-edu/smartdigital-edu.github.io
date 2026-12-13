@@ -22,11 +22,20 @@
 .pz-pop .pz-stars { font-size: 3rem; }
 .pz-drag { position: fixed; pointer-events: none; z-index: 100005; filter: drop-shadow(0 7px 4px #27143A66); overflow: visible; }
 @media (max-width: 480px) { .pz-tray { gap: 7px; margin: 12px auto; } .kd-puzzle .kd-btn { font-size: .9rem; padding: 10px 16px; } }
-/* Wide screens: the picture on the left, the pieces on the right. */
-.pz-play { display: block; }
+/* Cleaner layout: picture + a side panel (progress pill, then the pieces still to place). */
+.pz-side { background: #F7F1FF; border: 2px solid #EADFFA; border-radius: 20px; padding: 14px; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.pz-side .pz-status { margin: 0; min-height: 0; background: #fff; border-radius: 30px; padding: 9px 14px; text-align: center; color: #6636B5; box-shadow: 0 2px 6px #6E4B9818; }
+.pz-side .pz-tray { margin: 0; max-width: none; }
+.pz-side .pz-tray button { background: #fff; border: 2px solid #E6DAF7; padding: 10px; box-shadow: 0 3px 0 #E6DAF7; }
+.pz-side .pz-tray button:hover { border-color: #C9B0F0; }
+.pz-side .pz-tray button.pz-selected { border-color: #F5A000; background: #FFF6D6; box-shadow: 0 0 0 3px #FFD55C66; }
+/* A placed piece leaves the panel (instead of a faded empty box). */
+.pz-side .pz-tray button:disabled { display: none; }
 @media (min-width: 760px) {
-  .pz-play { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; align-items: center; margin-top: 6px; }
-  .pz-play .pz-board { width: 100%; margin: 0; }
-  .pz-play .pz-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; margin: 0; }
-  .pz-play .pz-tray button { height: clamp(90px, 11vw, 150px); }
+  .pz-play { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 22px; align-items: stretch; margin-top: 6px; }
+  .pz-play .pz-board { width: 100%; margin: 0; align-self: start; }
+  .pz-side { margin-top: 0; }
+  .pz-side .pz-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 12px; }
+  .pz-side .pz-tray button { height: clamp(100px, 11vw, 150px); }
 }
+.kd-puzzle .pz-controls { margin-top: 18px; }
