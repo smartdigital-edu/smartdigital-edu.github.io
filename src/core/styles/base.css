@@ -1064,3 +1064,17 @@ body[data-app] .md-back { color: #fff; }
   body:has(.engine-letterTrace, .engine-beePath, .engine-letterMatch, .engine-appleFind, .screen[class*='engine-kd']) .app-header { position: absolute; left: 0; right: 0; }
   body:has(.engine-letterTrace, .engine-beePath, .engine-letterMatch, .engine-appleFind, .screen[class*='engine-kd']) .app-main { padding-top: 8px; }
 }
+/* Home on computers and sideways tablets: 5 tiles per row (3 rows) sized by the screen height,
+   so the whole home screen fits without scrolling. */
+@media (min-width: 700px) and (orientation: landscape) {
+  .home-designed .module-grid:has(.module-card.pic) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: min(900px, calc((100dvh - 330px) / 3 * 5 + 56px));
+    min-width: 520px;
+  }
+  .home-designed .home-head { margin-bottom: 12px; }
+}
+/* Home on upright tablets: 4 per row, tiles sized by the screen height. */
+@media (min-width: 700px) and (orientation: portrait) {
+  .home-designed .module-grid:has(.module-card.pic) { max-width: min(680px, calc((100dvh - 300px) / 4 * 4 + 42px)); }
+}
