@@ -52,12 +52,54 @@ export function loginScreen() {
     el('span.btn-icon', { 'aria-hidden': 'true' }, '💬'), t('login.contact')));
 
   if (session.app.readsLogin) { show(readsLogin({ email, pass, msg, setMsg, onsubmit })); return; }
+  if (session.app.id === 'kiddora') { show(kiddoraLogin({ email, pass, msg, setMsg, onsubmit })); return; }
   // Grammar Hub keeps the original site's login card.
   if (session.app.classic) { show(classicLogin({ email, pass, msg, setMsg, onsubmit })); return; }
   // Apps with a mascot get the split design: illustrated panel on the left, form on the right.
   const mascot = (session.app.decor || []).find((d) => d.side === 'left');
   if (mascot) { show(splitLogin({ mascot, email, pass, submit, msg, setMsg, onsubmit })); return; }
   show(el('section.screen.auth', {}, form));
+}
+
+/** Kiddora login: cyan card with the round logo and KIDDORA on top, a white curved panel below
+ *  with pill-shaped cyan fields, "Forgot password?" and a cyan "Log in" button. */
+function kiddoraLogin({ email, pass, msg, setMsg, onsubmit }) {
+  const app = session.app;
+  email.className = 'kdl-input'; email.placeholder = 'Email'; email.setAttribute('aria-label', 'Email');
+  pass.className = 'kdl-input'; pass.placeholder = 'Password'; pass.setAttribute('aria-label', 'Password');
+  const eye = el('button.kdl-eye', {
+    type: 'button', 'aria-controls': 'password', 'aria-pressed': 'false', 'aria-label': 'Show password',
+    onclick: () => {
+      const showing = pass.type === 'text';
+      pass.type = showing ? 'password' : 'text';
+      eye.setAttribute('aria-pressed', String(!showing));
+      eye.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      eye.classList.toggle('on', !showing);
+    },
+  });
+  const forgot = el('button.kdl-forgot', {
+    type: 'button',
+    onclick: async () => {
+      if (!email.value.includes('@')) { setMsg(t('login.needEmail')); email.focus(); return; }
+      try {
+        await session.backend.resetPassword(email.value);
+        setMsg(t('login.resetSent', { email: email.value }), 'success');
+      } catch (err) { setMsg(t(authErrorKey(err))); }
+    },
+  }, 'Forgot password?');
+  return el('section.screen.auth.kd-login', {},
+    el('form.kdl-card', { novalidate: true, onsubmit },
+      el('div.kdl-top', {},
+        el('img.kdl-logo', { src: app.home?.logo || `./icons/${app.id}-192.png`, alt: '' }),
+        el('p.kdl-brand', {}, app.name.toUpperCase())),
+      el('div.kdl-body', {},
+        el('h1', { tabindex: '-1' }, 'Log in'),
+        el('div.kdl-field', {}, email, el('span.kdl-icon', { 'aria-hidden': 'true' }, '✉')),
+        el('div.kdl-field', {}, pass, eye),
+        forgot,
+        msg,
+        el('button.kdl-submit', { type: 'submit' }, 'Log in'))),
+    el('a.kdl-help', { href: whatsappLink(`Hi ${app.name}, I need access.`), target: '_blank', rel: 'noopener' }, '💬 Need access? WhatsApp us'));
 }
 
 /** Kiddy Reads login: the storybook look (cream card, green buttons, KiddyReads logo). */
