@@ -11,11 +11,17 @@ import { stopSpeaking, isSoundOn } from '../../core/audio.js';
 import './money.css';
 
 const IMG = 'images/kiddora/kd/money/';
-const MONEY = [
-  [5, 'lima sen', 'five sen'], [10, 'sepuluh sen', 'ten sen'], [20, 'dua puluh sen', 'twenty sen'], [50, 'lima puluh sen', 'fifty sen'],
-  [100, 'satu ringgit', 'one ringgit'], [500, 'lima ringgit', 'five ringgit'], [1000, 'sepuluh ringgit', 'ten ringgit'], [2000, 'dua puluh ringgit', 'twenty ringgit'],
-].map(([value, ms, en]) => ({ value, ms, en, image: `${IMG}${value}.webp` }));
-const VALUES = MONEY.map((m) => m.value);
+const SEN = [[5, 'lima sen', 'five sen'], [10, 'sepuluh sen', 'ten sen'], [20, 'dua puluh sen', 'twenty sen'], [50, 'lima puluh sen', 'fifty sen']];
+// Currencies the child can pick. Malaysia uses the original recorded voice; Brunei uses the
+// device voice (the recordings say "ringgit"). Brunei pictures: owner-supplied (public/…/money/bnd/).
+const CURRENCIES = {
+  myr: { symbol: 'RM', flag: '🇲🇾', ms: 'Ringgit Malaysia', en: 'Malaysian Ringgit', unit: ['ringgit', 'ringgit', 'ringgit'], recorded: true, dir: IMG,
+    notes: [[100, 'satu ringgit', 'one ringgit'], [500, 'lima ringgit', 'five ringgit'], [1000, 'sepuluh ringgit', 'ten ringgit'], [2000, 'dua puluh ringgit', 'twenty ringgit']] },
+  bnd: { symbol: 'B$', flag: '🇧🇳', ms: 'Dolar Brunei', en: 'Brunei Dollar', unit: ['dolar', 'dollar', 'dollars'], recorded: false, dir: `${IMG}bnd/`,
+    notes: [[100, 'satu dolar', 'one dollar'], [500, 'lima dolar', 'five dollars'], [1000, 'sepuluh dolar', 'ten dollars']] },
+};
+const CURRENCY_KEY = 'kiddora:moneyCurrency';
+const moneyFor = (c) => [...SEN, ...CURRENCIES[c].notes].map(([value, ms, en]) => ({ value, ms, en, image: `${CURRENCIES[c].dir}${value}.webp` }));
 const PRODUCTS = [
   ['banana', '🍌', 'Pisang', 'Bananas', 350], ['milk', '🥛', 'Susu', 'Milk', 300], ['apple', '🍎', 'Epal', 'Apple', 120], ['bread', '🍞', 'Roti', 'Bread', 250],
   ['carrot', '🥕', 'Lobak merah', 'Carrots', 180], ['eggs', '🥚', 'Telur', 'Eggs', 500], ['rice', '🍚', 'Beras', 'Rice', 850], ['water', '💧', 'Air mineral', 'Water', 100],
@@ -28,8 +34,8 @@ const MARKUP = `<div id="lme-frame">
   <div id="lme-scene"><div id="lme-customer" role="img"></div><div id="lme-bubble"><p id="lme-question"></p></div><div id="lme-caption"></div></div>
   <div id="lme-counter"><div id="lme-item"><span id="lme-item-emoji" role="img"></span><div id="lme-item-label"><span id="lme-product"></span><strong id="lme-price"></strong></div></div><div id="lme-tray" tabindex="0"><span id="lme-tray-title"></span><strong id="lme-total"></strong><div id="lme-tray-money"></div></div></div>
   <div id="lme-bank"></div><div id="lme-message" aria-live="polite"></div><div id="lme-actions"><button id="lme-clear" type="button"></button><button id="lme-submit" type="button"></button></div>
-  <footer id="lme-top"><button id="lme-home" type="button">⌂</button><div id="lme-meter"><div id="lme-progress-line"><span id="lme-question-label"></span><b id="lme-progress"></b></div><div id="lme-dots"></div></div><button id="lme-lang" type="button">BM</button><button id="lme-listen" type="button"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-5v16l-5-5H4z" fill="currentColor"/><path d="M16 8q5 4 0 8m3-11q8 7 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="lme-mute" type="button">♫</button><button id="lme-pause" type="button">Ⅱ</button></footer>
-  <div id="lme-modal" hidden><div id="lme-modal-card"><div id="lme-stars">🌟</div><h2 id="lme-modal-title"></h2><p id="lme-modal-copy"></p><button id="lme-modal-main" type="button"></button><button id="lme-modal-home" class="secondary" type="button"></button></div></div>
+  <footer id="lme-top"><button id="lme-home" type="button">⌂</button><div id="lme-meter"><div id="lme-progress-line"><span id="lme-question-label"></span><b id="lme-progress"></b></div><div id="lme-dots"></div></div><button id="lme-cur" type="button">RM</button><button id="lme-lang" type="button">BM</button><button id="lme-listen" type="button"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-5v16l-5-5H4z" fill="currentColor"/><path d="M16 8q5 4 0 8m3-11q8 7 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="lme-mute" type="button">♫</button><button id="lme-pause" type="button">Ⅱ</button></footer>
+  <div id="lme-modal" hidden><div id="lme-modal-card"><div id="lme-stars">🌟</div><h2 id="lme-modal-title"></h2><p id="lme-modal-copy"></p><div id="lme-currencies" hidden></div><button id="lme-modal-main" type="button"></button><button id="lme-modal-home" class="secondary" type="button"></button></div></div>
  </div>`;
 
 export default function moneyGame(host, config, api) {
@@ -37,6 +43,10 @@ export default function moneyGame(host, config, api) {
   let questions = [], index = 0, paid = [], locked = false, paused = false, muted = false, timer = 0, due = 0, remaining = 0, nextAction = null;
   let drag = null, modalKind = '', sessionDone = false, alive = true;
   const missed = new Set();
+  let currency = 'myr';
+  try { currency = CURRENCIES[localStorage.getItem(CURRENCY_KEY)] ? localStorage.getItem(CURRENCY_KEY) : ''; } catch { currency = ''; }
+  let MONEY = moneyFor(currency || 'myr'), VALUES = MONEY.map((m) => m.value);
+  const cur = () => CURRENCIES[currency || 'myr'];
   const root = document.createElement('div');
   root.id = 'lme'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Little Money Explorer');
   root.innerHTML = MARKUP;
@@ -44,7 +54,10 @@ export default function moneyGame(host, config, api) {
   const $ = (id) => root.querySelector(`#lme-${id}`);
   const ms = () => lang === 'ms';
   const t = (a, b) => (ms() ? a : b);
-  const amount = (n) => `RM${(n / 100).toFixed(2)}`;
+  const amount = (n) => `${cur().symbol}${(n / 100).toFixed(2)}`;
+  // Spoken form for the device voice: "5 dollars 50 sen" rather than "B$5.50".
+  const spoken = (n) => { const d = Math.floor(n / 100), c = n % 100, u = cur().unit; const word = ms() ? u[0] : d === 1 ? u[1] : u[2];
+    return [d ? `${d} ${word}` : '', c ? `${c} sen` : ''].filter(Boolean).join(' ') || `0 ${word}`; };
   const total = () => paid.reduce((s, v) => s + v, 0);
   const current = () => questions[index];
   root.style.setProperty('--lme-bg', cssUrl(`${IMG}background.webp`));
@@ -57,6 +70,7 @@ export default function moneyGame(host, config, api) {
   function say(key, text) {
     cancelVoice();
     if (muted || paused || !alive || !isSoundOn()) return;
+    if (!cur().recorded && /^(find|pay)-/.test(key)) { api.speak(spokenText(), { lang, rate: 0.88 }); return; }
     audio.src = `audio/kiddora/money/${lang}-${key}.mp3`;
     audio.play().catch(() => { if (alive && !muted && !paused) api.speak(text, { lang, rate: 0.88 }); });
   }
@@ -65,9 +79,14 @@ export default function moneyGame(host, config, api) {
     const q = current(); if (!q) return '';
     if (q.type === 'find') {
       const m = MONEY.find((x) => x.value === q.value);
-      return t(`Yang mana satu ${q.value < 100 ? `${q.value} sen` : `RM${q.value / 100}`}?`, `Which one is ${m.en}?`);
+      return t(`Yang mana satu ${q.value < 100 ? `${q.value} sen` : `${cur().symbol}${q.value / 100}`}?`, `Which one is ${m.en}?`);
     }
     return t(`Saya nak beli ${q.product[2].toLowerCase()}. Tolong bayar tepat ${amount(q.value)}.`, `I would like ${q.product[3].toLowerCase()}. Pay exactly ${amount(q.value)}, please!`);
+  }
+  function spokenText() {
+    const q = current(); if (!q) return '';
+    if (q.type === 'find') { const m = MONEY.find((x) => x.value === q.value); return t(`Yang mana satu ${m.ms}?`, `Which one is ${m.en}?`); }
+    return t(`Saya nak beli ${q.product[2].toLowerCase()}. Tolong bayar tepat ${spoken(q.value)}.`, `I would like ${q.product[3].toLowerCase()}. Pay exactly ${spoken(q.value)}, please!`);
   }
   const listen = () => { const q = current(); if (q && !sessionDone) say(q.id, questionText()); };
   function stopTimer() { clearTimeout(timer); timer = 0; nextAction = null; }
@@ -83,6 +102,8 @@ export default function moneyGame(host, config, api) {
     root.lang = lang;
     $('question-label').textContent = t('SOALAN', 'QUESTION');
     $('lang').textContent = ms() ? 'EN' : 'BM';
+    $('cur').textContent = cur().symbol;
+    $('cur').setAttribute('aria-label', t('Tukar mata wang', 'Change currency'));
     $('lang').setAttribute('aria-label', t('Tukar ke English', 'Switch to Bahasa Melayu'));
     $('listen').setAttribute('aria-label', t('Dengar soalan', 'Listen to the question'));
     $('home').setAttribute('aria-label', t('Kembali ke menu utama', 'Back to Home'));
@@ -200,6 +221,21 @@ export default function moneyGame(host, config, api) {
   function modal(kind, focus = true) {
     modalKind = kind;
     $('modal').hidden = false;
+    $('currencies').hidden = kind !== 'currency';
+    if (kind === 'currency') {
+      $('stars').textContent = '💰';
+      $('modal-title').textContent = t('Pilih mata wang', 'Choose your money');
+      $('modal-copy').textContent = t('Wang negara mana kita guna hari ini?', 'Which country\'s money shall we use today?');
+      $('modal-main').hidden = true; $('modal-home').hidden = true;
+      $('currencies').replaceChildren(...Object.entries(CURRENCIES).map(([code, c]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = `lme-cur-opt${code === currency ? ' on' : ''}`;
+        b.innerHTML = `<img src="${c.dir}100.webp" alt=""><b>${c.flag} ${c.symbol}</b><span>${ms() ? c.ms : c.en}</span>`;
+        b.onclick = () => pickCurrency(code);
+        return b;
+      }));
+      if (focus) $('currencies').querySelector('button')?.focus();
+      return;
+    }
     $('modal-main').hidden = kind === 'correct' || kind === 'done';
     $('modal-home').hidden = true;
     $('stars').textContent = kind === 'correct' ? '🌟' : kind === 'done' ? '🏆' : '⏸';
@@ -215,6 +251,16 @@ export default function moneyGame(host, config, api) {
     const items = questions.map((q) => ({ q: q.type === 'find' ? `Which one is ${MONEY.find((m) => m.value === q.value).en}?` : `Pay ${amount(q.value)} for ${q.product[3].toLowerCase()}`, a: amount(q.value), ok: !missed.has(q.id) }));
     schedule(() => { cancelVoice(); api.finish({ correct: items.filter((i) => i.ok).length, total: 10, items }); }, 2200);
   }
+  function pickCurrency(code) {
+    click(); currency = code;
+    try { localStorage.setItem(CURRENCY_KEY, code); } catch { /* private mode */ }
+    MONEY = moneyFor(code); VALUES = MONEY.map((m) => m.value);
+    paused = false; modalKind = ''; $('modal').hidden = true; start();
+  }
+  function chooseCurrency() {
+    if (!alive || (sessionDone && modalKind === 'done')) return;
+    stopTimer(); clearDrag(); cancelVoice(); paused = true; labels(); modal('currency');
+  }
   function pause() {
     if (!alive || sessionDone || paused) return;
     clearDrag(); paused = true;
@@ -226,6 +272,7 @@ export default function moneyGame(host, config, api) {
     if (nextAction) { const fn = nextAction; schedule(fn, remaining); modal('correct', false); } else listen();
   }
   function start() {
+    if (!currency) { chooseCurrency(); return; }
     stopTimer(); cancelVoice(); clearDrag(); missed.clear();
     questions = shuffle([
       ...shuffle(VALUES).slice(0, 5).map((v) => ({ id: `find-${v}`, type: 'find', value: v, options: shuffle([v, ...shuffle(VALUES.filter((n) => n !== v)).slice(0, 2)]) })),
@@ -240,9 +287,10 @@ export default function moneyGame(host, config, api) {
   $('home').onclick = leave;
   $('listen').onclick = listen;
   $('pause').onclick = pause;
+  $('cur').onclick = chooseCurrency;
   $('mute').onclick = () => { muted = !muted; if (muted) cancelVoice(); labels(); if (!muted) listen(); };
   $('modal-main').onclick = resume;
-  $('lang').onclick = () => { lang = ms() ? 'en' : 'ms'; cancelVoice(); labels(); if (!paused && !locked) listen(); };
+  $('lang').onclick = () => { lang = ms() ? 'en' : 'ms'; cancelVoice(); labels(); if (modalKind === 'currency') modal('currency', false); else if (!paused && !locked) listen(); };
   $('clear').onclick = () => { if (locked || paused) return; paid = []; click(); updatePaid(); $('message').textContent = t('Kotak dikosongkan.', 'Payment box cleared.'); };
   $('submit').onclick = () => {
     if (locked || paused || current()?.type !== 'pay') return;
@@ -272,7 +320,7 @@ export default function moneyGame(host, config, api) {
   const onVis = () => { if (document.hidden) onBlur(); };
   window.addEventListener('blur', onBlur);
   document.addEventListener('visibilitychange', onVis);
-  root.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); if (paused) resume(); else pause(); } });
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); if (modalKind === 'currency') return; if (paused) resume(); else pause(); } });
   start();
   return () => { alive = false; stopTimer(); clearDrag(); cancelVoice(); window.removeEventListener('blur', onBlur); document.removeEventListener('visibilitychange', onVis); };
 }
