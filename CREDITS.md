@@ -37,3 +37,4 @@
 
 If you add your own images or recordings, list them here with their source and licence.
 | Kiddora learner avatars (6 monsters) | `public/images/kiddora/avatars/` | Owner-supplied picture (Dec 2026) |
+| Little Money Explorer – Brunei coins and notes (B$) | `public/images/kiddora/kd/money/bnd/` | Owner-supplied picture (Dec 2026) |

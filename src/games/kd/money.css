@@ -179,3 +179,18 @@
  #lme-product{white-space:normal;overflow:visible;text-overflow:clip;text-align:center}
  #lme-item-emoji img{width:clamp(56px,8vh,80px);height:clamp(56px,8vh,80px)}
 }
+/* Currency choice (RM / B$): footer button + picker cards in the pop-up */
+#lme-cur{font-weight:800;font-size:15px}
+#lme-currencies{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+#lme-modal-card #lme-currencies button.lme-cur-opt{margin:0;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;color:#1d2b5c;border:3px solid #cfe0ff;box-shadow:0 4px 0 #b9cdf3}
+#lme-modal-card #lme-currencies button.lme-cur-opt.on{border-color:var(--yellow);box-shadow:0 4px 0 #e0b400}
+#lme-currencies img{width:100%;max-width:170px;height:auto;border-radius:6px}
+#lme-currencies b{font-size:20px}
+#lme-currencies span{font-size:13px;font-weight:700;color:#4a5a86}
+/* Phones: the extra currency button needs room, so slim the footer buttons and keep just "1/10" */
+@media (max-width: 480px){
+ #lme-top{gap:4px;padding-left:8px;padding-right:8px}
+ #lme-top button{min-width:40px;padding:4px 5px}
+ #lme-question-label{display:none}
+ #lme-meter{min-width:44px}
+}
