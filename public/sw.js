@@ -21,13 +21,50 @@ const SHELL = ['./', './index.html'];
 // carry an Origin header that precache requests don't, so ignore Vary on lookup.
 const MATCH = { ignoreVary: true };
 
+// List of [url, content hash] for this version, kept in the cache so the next version can
+// tell which files are unchanged.
+const META = './__precache.json';
+// Downloads at once: enough to be quick, few enough to leave the network free for the app itself.
+const PARALLEL = 4;
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE)
-      // cache: 'reload' skips the browser's HTTP cache, so a new version never stores an old file.
-      .then((cache) => cache.addAll([...new Set([...SHELL, ...PRECACHE])].map((u) => new Request(u, { cache: 'reload' }))))
-      .then(() => self.skipWaiting()),
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    // The previous version's copies of this app (newest last), with the hash each file had.
+    const old = [];
+    for (const key of await caches.keys()) {
+      if (key === CACHE || !key.startsWith(PREFIX) || !/^[0-9a-f]{10}$/.test(key.slice(PREFIX.length))) continue;
+      const c = await caches.open(key);
+      const meta = await c.match(META);
+      if (meta) { try { old.push({ c, hashes: new Map(await meta.json()) }); } catch { /* broken list: ignore */ } }
+    }
+    // cache: 'reload' skips the browser's HTTP cache, so a new version never stores an old file.
+    const fetchInto = async (url) => {
+      const res = await fetch(new Request(url, { cache: 'reload' }));
+      if (!res.ok) throw new Error(`precache ${url}: ${res.status}`);
+      await cache.put(url, res);
+    };
+    // The start page and app code first, so the app itself is ready as early as possible.
+    await Promise.all(SHELL.map(fetchInto));
+    const queue = PRECACHE.filter(([url]) => !SHELL.includes(url));
+    const worker = async () => {
+      for (let item = queue.shift(); item; item = queue.shift()) {
+        const [url, h] = item;
+        // Unchanged since the last version: copy it over instead of downloading it again.
+        let copied = false;
+        for (const o of old) {
+          if (h && o.hashes.get(url) === h) {
+            const res = await o.c.match(url, MATCH);
+            if (res) { await cache.put(url, res); copied = true; break; }
+          }
+        }
+        if (!copied) await fetchInto(url);
+      }
+    };
+    await Promise.all(Array.from({ length: PARALLEL }, worker));
+    await cache.put(META, new Response(JSON.stringify(PRECACHE), { headers: { 'Content-Type': 'application/json' } }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
@@ -56,16 +93,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Pages: network first so updates show up, but on a slow connection (opening the app on mobile
+  // data) don't keep the child waiting: after 2.5 s use the saved copy instead.
   if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req).then((res) => {
+    event.respondWith((async () => {
+      const network = fetch(req).then((res) => {
         if (res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put('./index.html', copy));
         }
         return res;
-      }).catch(async () => (await caches.match('./index.html', MATCH)) || Response.error()),
-    );
+      });
+      const saved = () => caches.match('./index.html', MATCH);
+      const slow = new Promise((resolve) => setTimeout(resolve, 2500)).then(saved);
+      try {
+        return (await Promise.race([network, slow.then((r) => r || network)])) || Response.error();
+      } catch {
+        return (await saved()) || Response.error();
+      }
+    })());
     return;
   }
 

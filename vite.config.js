@@ -55,14 +55,21 @@ export default defineConfig(({ mode }) => {
           if (app === 'kiddyreads') files.push('images/kiddora/activities/kiddy-reads.webp');
           // Version from file names AND contents: a picture or the manifest replaced under the same
           // name (e.g. a new logo, the app renamed) still gets a fresh cache on the next visit.
+          // Each file also gets its own short content hash, so after an update the app re-downloads
+          // only the files that changed and copies the rest from its previous offline copy.
           const hash = createHash('sha256');
-          for (const f of files) { hash.update(f + '\n'); try { hash.update(readFileSync(join(dir, f))); } catch { /* listed but not on disk */ } }
+          const entries = files.map((f) => {
+            let h = '';
+            try { h = createHash('sha256').update(readFileSync(join(dir, f))).digest('hex').slice(0, 10); } catch { /* listed but not on disk */ }
+            hash.update(`${f}\n${h}\n`);
+            return [`./${f}`, h];
+          });
           const version = hash.digest('hex').slice(0, 10);
           const swPath = join(dir, 'sw.js');
           const sw = readFileSync(swPath, 'utf8')
             .replace("const APP = 'dev';", `const APP = ${JSON.stringify(stage ? `${app}-${stage}` : app)};`)
             .replace("const VERSION = 'dev';", `const VERSION = ${JSON.stringify(version)};`)
-            .replace('const PRECACHE = [];', `const PRECACHE = ${JSON.stringify(files.map((f) => `./${f}`))};`);
+            .replace('const PRECACHE = [];', `const PRECACHE = ${JSON.stringify(entries)};`);
           if (!sw.includes(`const VERSION = "${version}"`)) throw new Error('sw-precache: placeholders not found in sw.js');
           writeFileSync(swPath, sw);
           // Kiddora's Malay voice clips (~23 MB) belong to Kiddora only.
