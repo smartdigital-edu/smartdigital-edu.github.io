@@ -13,13 +13,13 @@ import './money.css';
 const IMG = 'images/kiddora/kd/money/';
 const SEN = [[5, 'lima sen', 'five sen'], [10, 'sepuluh sen', 'ten sen'], [20, 'dua puluh sen', 'twenty sen'], [50, 'lima puluh sen', 'fifty sen']];
 // Currencies the child can pick. Malaysia uses the original recorded voice; Brunei uses the device
-// voice, saying "dollar" in English and "ringgit" in Malay as Bruneians do.
+// voice, saying "dollar" in English and "dolar" in Malay (as on the notes).
 // Brunei pictures: owner-supplied (public/…/money/bnd/).
 const CURRENCIES = {
   myr: { symbol: 'RM', flag: '🇲🇾', ms: 'Ringgit Malaysia', en: 'Malaysian Ringgit', unit: ['ringgit', 'ringgit', 'ringgit'], recorded: true, dir: IMG,
     notes: [[100, 'satu ringgit', 'one ringgit'], [500, 'lima ringgit', 'five ringgit'], [1000, 'sepuluh ringgit', 'ten ringgit'], [2000, 'dua puluh ringgit', 'twenty ringgit']] },
-  bnd: { symbol: 'B$', flag: '🇧🇳', ms: 'Ringgit Brunei', en: 'Brunei Dollar', unit: ['ringgit', 'dollar', 'dollars'], recorded: false, dir: `${IMG}bnd/`,
-    notes: [[100, 'satu ringgit', 'one dollar'], [500, 'lima ringgit', 'five dollars'], [1000, 'sepuluh ringgit', 'ten dollars']] },
+  bnd: { symbol: 'B$', flag: '🇧🇳', ms: 'Dolar Brunei', en: 'Brunei Dollar', unit: ['dolar', 'dollar', 'dollars'], recorded: false, dir: `${IMG}bnd/`,
+    notes: [[100, 'satu dolar', 'one dollar'], [500, 'lima dolar', 'five dollars'], [1000, 'sepuluh dolar', 'ten dollars']] },
 };
 const CURRENCY_KEY = 'kiddora:moneyCurrency';
 const moneyFor = (c) => [...SEN, ...CURRENCIES[c].notes].map(([value, ms, en]) => ({ value, ms, en, image: `${CURRENCIES[c].dir}${value}.webp` }));
