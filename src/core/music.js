@@ -1,13 +1,36 @@
 /**
  * Kiddora background music – the same looping tune and volume (0.2) as the original Kiddora site.
  * It plays on every screen once someone is signed in, follows the header's 🔊/🔇 button, and
- * stops on the login screen. Browsers only allow sound after a tap, so it starts on the first tap.
+ * stops on the login screen. The button mutes only the music, never the voice or game sounds. Browsers only allow sound after a tap, so it starts on the first tap.
  *
  * Like the original, each sign-in (and each time the app is opened while signed in) first plays the
  * "KIDDORA" intro (audio/kiddora/intro.mp3, copied from the old site); the music starts when it ends.
  */
-import { isSoundOn, onSoundChange, onNextTap } from './audio.js';
+import { isSoundOn, setSound, onSoundChange, onNextTap } from './audio.js';
 import { session } from './session.js';
+import { store } from './storage.js';
+
+/*
+ * The header's 🔊/🔇 button in Kiddora turns only the song (intro + music) on or off;
+ * the voice and the game sounds always stay on. Saved per device.
+ */
+let musicOn = store.get('music', null);
+if (musicOn === null) {
+  // Before this, the button muted everything. Someone who had muted it wanted the song off:
+  // keep the song off, but give them back the voice and game sounds.
+  musicOn = isSoundOn();
+  store.set('music', musicOn);
+  if (typeof __APP__ === 'undefined' || __APP__ === 'kiddora') { if (!isSoundOn()) setSound(true); }
+}
+const musicListeners = new Set();
+export const isMusicOn = () => musicOn;
+export function setMusic(on) {
+  musicOn = !!on;
+  store.set('music', musicOn);
+  syncMusic();
+  musicListeners.forEach((fn) => fn(musicOn));
+}
+export const onMusicChange = (fn) => { musicListeners.add(fn); return () => musicListeners.delete(fn); };
 
 let player = null;
 let waiting = null; // cancels the pending "start on next tap"
@@ -15,7 +38,7 @@ let intro = null;          // the intro <audio>
 let introFor = null;       // the signed-in user the intro has been played (or skipped) for
 let introPlaying = false;
 
-const wanted = () => !!(session.app?.kids && session.user && isSoundOn());
+const wanted = () => !!(session.app?.kids && session.user && musicOn);
 
 function ensurePlayer() {
   if (!player) {
@@ -53,7 +76,7 @@ export function syncMusic() {
   if (!session.user) introFor = null; // signing in again plays the intro again
   if (!wanted()) {
     waiting?.(); waiting = null;
-    stopIntro(); // turning the sound off skips the intro
+    stopIntro(); // turning the music off skips the intro
     if (player && !player.paused) player.pause();
     return;
   }
