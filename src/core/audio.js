@@ -181,8 +181,12 @@ function pump() {
   if (cur) cancelCurrent();
   const wait = 150 - (Date.now() - lastCancelAt);
   if (wait > 0) { pumpTimer = setTimeout(pump, wait); return; }
+  // Nothing of ours is playing, yet the browser still says it is busy: its speech queue is
+  // stuck (Chrome on a Mac does this after a while; then every word stays silent until reload).
+  // Clear it first.
+  if (!cur && (s.speaking || s.pending)) { lastCancelAt = Date.now(); s.cancel(); pumpTimer = setTimeout(pump, 150); return; }
 
-  const { text, lang, rate, pitch, onStart, resolve } = queued;
+  const { text, lang, rate, pitch, onStart, resolve, retried } = queued;
   queued = null;
   if (!voices.length) loadVoices();
   const u = new SpeechSynthesisUtterance(text);
@@ -210,8 +214,18 @@ function pump() {
   u.onerror = finish;
   if (s.paused) s.resume();
   s.speak(u);
-  // If it never starts, stop waiting on it (but don't cancel: that jams Chrome).
-  setTimeout(() => { if (!c.started) finish(); }, 2500);
+  // If it never starts, the browser's speech is stuck: clear it and say the words once more
+  // (unless something newer is already waiting), so the voice comes back without a reload.
+  setTimeout(() => {
+    if (c.started || c.done) return;
+    c.done = true;
+    if (cur === c) cur = null;
+    lastCancelAt = Date.now();
+    s.cancel();
+    if (!queued && !retried) queued = { text, lang, rate, pitch, onStart, resolve, retried: true };
+    else resolve();
+    pumpTimer = setTimeout(pump, 150);
+  }, 2000);
   // Safety: some browsers never fire onend.
   setTimeout(finish, 2500 + Math.min(8000, 900 + text.length * 90));
 }

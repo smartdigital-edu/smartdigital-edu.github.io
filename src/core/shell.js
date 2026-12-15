@@ -8,7 +8,7 @@ import { isSoundOn, setSound, onSoundChange, stopSpeaking } from './audio.js';
 import { session } from './session.js';
 import { whatsappLink, DEMO_MODE, STAGE } from './config.js';
 import { navigate, resolve } from './router.js';
-import { syncMusic } from './music.js';
+import { syncMusic, isMusicOn, setMusic, onMusicChange } from './music.js';
 
 let outlet;
 let header;
@@ -56,6 +56,7 @@ export function mountShell(root) {
   renderHeader();
   onLangChange(() => { renderHeader(); resolve(); });
   onSoundChange(renderHeader);
+  onMusicChange(renderHeader);
 }
 
 export function renderHeader() {
@@ -76,12 +77,20 @@ export function renderHeader() {
       el('img', { src: `./icons/${app.id}-192.png`, alt: '', width: 36, height: 36 }),
       el('span.logo-text', app.name)),
     el('div.header-actions', {},
-      el('button.icon-btn', {
-        'aria-label': isSoundOn() ? t('nav.soundOff') : t('nav.soundOn'),
-        'aria-pressed': String(isSoundOn()),
-        title: isSoundOn() ? t('nav.soundOff') : t('nav.soundOn'),
-        onclick: () => setSound(!isSoundOn()),
-      }, isSoundOn() ? '🔊' : '🔇'),
+      // Kiddora (has music): the button is for the song only. Other apps: all sound.
+      app.kids
+        ? el('button.icon-btn', {
+          'aria-label': isMusicOn() ? t('nav.musicOff') : t('nav.musicOn'),
+          'aria-pressed': String(isMusicOn()),
+          title: isMusicOn() ? t('nav.musicOff') : t('nav.musicOn'),
+          onclick: () => setMusic(!isMusicOn()),
+        }, isMusicOn() ? '🔊' : '🔇')
+        : el('button.icon-btn', {
+          'aria-label': isSoundOn() ? t('nav.soundOff') : t('nav.soundOn'),
+          'aria-pressed': String(isSoundOn()),
+          title: isSoundOn() ? t('nav.soundOff') : t('nav.soundOn'),
+          onclick: () => setSound(!isSoundOn()),
+        }, isSoundOn() ? '🔊' : '🔇'),
       app.bilingual
         ? el('button.icon-btn.lang-btn', {
           'aria-label': `${getLang() === 'en' ? 'BM' : 'EN'} – ${t('nav.language')}`,
