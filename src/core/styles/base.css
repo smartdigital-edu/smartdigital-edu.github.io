@@ -621,7 +621,7 @@ body[data-app='kiddora'] :is(.card, .dialog, .app-header, .app-menu, .stage, .ga
   --bg: #fff8ec; /* trays, piles and examples inside white surfaces stay light */
 }
 body[data-app='kiddora'] :is(.card, .dialog, .app-menu, .stage, .profile-card) :is(.muted, .empty) { color: var(--muted); }
-body[data-app='kiddora'] :is(.card, .dialog, .app-menu, .stage) a,
+body[data-app='kiddora'] :is(.card, .dialog, .app-menu, .stage) a:not(.btn),
 body[data-app='kiddora'] :is(.card, .dialog, .app-menu, .stage) .link-btn { color: var(--primary); }
 body[data-app='kiddora'] :is(.card, .dialog, .stage) .btn.ghost { color: var(--text); border-color: var(--border); }
 body[data-app='kiddora'] .profile-card.add { color: var(--on-bg); border-color: rgba(255, 255, 255, .55); }
