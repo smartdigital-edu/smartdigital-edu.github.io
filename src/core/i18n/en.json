@@ -1,5 +1,7 @@
 {
   "app.loading": "Loading…",
+  "app.noConnection": "Can't connect right now. You are still logged in. Check your internet and tap Try again.",
+  "app.retry": "Try again",
   "app.ready": "Getting the activity ready…",
   "app.stageBanner": "TEST SITE: for checking changes only. Data here is separate from the live app.",
   "app.demoBanner": "Demo mode: Firebase is not configured, so data is saved on this device only.",

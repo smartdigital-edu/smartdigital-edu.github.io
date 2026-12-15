@@ -55,11 +55,26 @@ export async function boot(appConfig) {
   // After a fast start the background check may find the active learner was removed elsewhere.
   session.recheckDone = ({ lostProfile }) => { if (lostProfile && !appConfig.start) navigate('/profiles', { replace: true }); };
 
+  // Ask the browser to keep this app's saved data (the login among it) instead of clearing it
+  // when the phone runs low on space. Quietly ignored where not supported.
+  navigator.storage?.persist?.().catch(() => {});
+
   let started = false;
-  session.backend.onAuth(async (user) => {
+  const onUser = async (user) => {
     let status;
     try { status = await establish(user); } catch (e) {
       console.error(e);
+      if (user) {
+        // Still logged in, only the internet is slow or off: never ask for the password again,
+        // show "try again" (and retry by itself when the connection comes back).
+        const retry = () => { window.removeEventListener('online', retry); onUser(user); };
+        window.addEventListener('online', retry);
+        show(el('section.screen.boot-loading', { role: 'alert' },
+          el('img.boot-logo', { src: appConfig.home?.logo || `./icons/${appConfig.id}-192.png`, alt: '' }),
+          el('p', t('app.noConnection')),
+          el('button.btn.primary', { type: 'button', onclick: retry }, t('app.retry'))));
+        return;
+      }
       status = 'signed-out';
       setLoginMessage(t('login.network'));
     }
@@ -71,5 +86,6 @@ export async function boot(appConfig) {
     if (status === 'ok' && currentPath() === '/login') navigate(appConfig.start ? '/home' : '/profiles');
     else if (status !== 'ok') navigate('/login', { replace: true });
     else resolve();
-  });
+  };
+  session.backend.onAuth(onUser);
 }

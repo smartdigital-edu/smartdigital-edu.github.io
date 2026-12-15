@@ -1,5 +1,7 @@
 {
   "app.loading": "Memuatkan…",
+  "app.noConnection": "Tidak dapat menyambung sekarang. Anda masih log masuk. Semak internet anda dan tekan Cuba lagi.",
+  "app.retry": "Cuba lagi",
   "app.ready": "Menyediakan aktiviti…",
   "app.stageBanner": "LAMAN UJIAN: untuk menyemak perubahan sahaja. Data di sini berasingan daripada aplikasi sebenar.",
   "app.demoBanner": "Mod demo: Firebase belum disediakan, jadi data disimpan pada peranti ini sahaja.",
