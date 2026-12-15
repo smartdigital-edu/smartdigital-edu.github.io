@@ -27,6 +27,8 @@ export default function jobsGame(root, config, api) {
   const click = () => api.sfx.matchGrab();
   const toMenu = () => api.navigate(api.back);
   const say = (j, rate = 0.75) => api.speak(name(j), { rate, pitch: 1 });
+  // The question, said aloud: "Which one is the waiter?" / "Yang mana satu pelayan?"
+  const ask = (j) => api.speak(local(`Which one is the ${j.en.toLowerCase()}?`, `Yang mana satu ${j.bm.toLowerCase()}?`), { rate: 0.8, pitch: 1 });
   let alive = true;
   let pop = null;
   const later = (fn, t) => setTimeout(() => { if (alive && root.isConnected) fn(); }, t);
@@ -82,7 +84,7 @@ export default function jobsGame(root, config, api) {
       const options = shuffle([target, ...shuffle(jobs.filter((x) => x !== target)).slice(0, choose ? 3 : 2)]);
       if (choose) {
         c.append(el('div.jobs-prompt', {}, el('span', name(target)),
-          el('button.jobs-audio-btn', { type: 'button', title: 'Listen / Dengar', 'aria-label': `${local('Listen to ', 'Dengar ')}${name(target)}`, onclick: () => say(target, 0.4) }, '🔊')));
+          el('button.jobs-audio-btn', { type: 'button', title: 'Listen / Dengar', 'aria-label': `${local('Listen to ', 'Dengar ')}${name(target)}`, onclick: () => ask(target) }, '🔊')));
         options.forEach((choice) => {
           const b = el('button.jobs-pick', { type: 'button', 'aria-label': name(choice) }, el('img', { src: choice.img, alt: name(choice), draggable: 'false' }));
           b.onclick = () => answer(c, target, choice, b);
@@ -127,6 +129,7 @@ export default function jobsGame(root, config, api) {
       answered = 0;
       status.textContent = choose ? `${local('Question ', 'Soalan ')}${set + 1}/10` : `Set ${set + 1}/${totalSets} · ${perSet} ${local('questions', 'soalan')}`;
       grid.replaceChildren(...order.slice(set * perSet, (set + 1) * perSet).map(card));
+      if (choose) ask(order[set]);
     }
     render();
   }
