@@ -1,0 +1,66 @@
+/* Memory Game (Cari Pasangan): setup cards and the flip-card board. Fits one screen, no scrolling. */
+.kd-memory { width: min(760px, 100%); margin-top: 20px; padding: 16px 14px 10px; }
+.mg-head { font-size: 26px; color: #6A3FD0; }
+.mg-label { font: 700 18px Quicksand, sans-serif; color: #fff; margin: 16px 0 8px; text-shadow: 0 2px 6px rgba(0, 0, 0, .45); }
+
+/* Setup: themes and levels */
+.mg-themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.mg-theme { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px 12px; background: #fff;
+  border: 4px solid #E4DAFF; border-radius: 22px; cursor: pointer; font: 700 15px Quicksand, sans-serif; color: #2C3E50;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .1); transition: transform .12s, border-color .12s; }
+.mg-theme img { width: min(120px, 22vw); aspect-ratio: 1; object-fit: contain; }
+.mg-theme[aria-pressed='true'] { border-color: #8E5CF0; background: #F4EEFF; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(142, 92, 240, .35); }
+.mg-levels { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.mg-level { display: flex; flex-direction: column; align-items: center; min-width: 120px; padding: 10px 14px; background: #fff;
+  border: 4px solid #E4DAFF; border-radius: 18px; cursor: pointer; font-family: Quicksand, sans-serif; color: #2C3E50; }
+.mg-level b { font: 400 19px 'Fredoka One', cursive; }
+.mg-level small { font-weight: 700; font-size: 13px; margin-top: 2px; }
+.mg-level[aria-pressed='true'] { border-color: #8E5CF0; background: #F4EEFF; }
+.mg-theme:focus-visible, .mg-level:focus-visible, .mg-card:focus-visible { outline: 4px solid #FF9800; outline-offset: 3px; }
+.mg-actions { display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.mg-start { font-size: 1.2rem; padding: 14px 34px; }
+
+/* Board */
+.mg-top { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.mg-top .mg-head { margin: 0; }
+.mg-pill { margin: 4px 0 10px; }
+/* Card size: fills the width but never taller than the space left under the header. */
+.mg-grid { --gap: 10px; --size: min(calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)),
+  calc((100dvh - 290px - (var(--rows) - 1) * var(--gap)) / var(--rows) / 1.15), 150px);
+  display: grid; grid-template-columns: repeat(var(--cols), var(--size)); gap: var(--gap); justify-content: center; }
+.mg-card { width: 100%; container-type: inline-size; aspect-ratio: 1 / 1.15; padding: 0; border: 0; background: none; cursor: pointer; perspective: 800px; }
+.mg-inner { position: relative; display: block; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
+.mg-card.open .mg-inner, .mg-card.matched .mg-inner { transform: rotateY(180deg); }
+.mg-back, .mg-front { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 16px; backface-visibility: hidden;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .12), 0 8px 16px rgba(0, 0, 0, .12); }
+.mg-back { background: radial-gradient(circle at 30% 25%, #B892FF, #7B4FE0 70%); border: 4px solid #fff; color: #fff;
+  font: 400 45cqw 'Fredoka One', cursive; text-shadow: 0 3px 0 #5B33B8; }
+.mg-front { background: #fff; border: 4px solid #E4DAFF; transform: rotateY(180deg); overflow: hidden; }
+.mg-front img { width: 86%; height: 86%; object-fit: contain; }
+.mg-card.matched .mg-front { border-color: #7ED957; box-shadow: 0 0 0 4px rgba(126, 217, 87, .45), 0 8px 16px rgba(0, 0, 0, .12); }
+.mg-card.matched .mg-front::after { content: '✓'; position: absolute; top: 4px; right: 6px; width: 24px; height: 24px; border-radius: 50%;
+  background: #7ED957; color: #fff; font: 700 15px/24px Arial, sans-serif; }
+.mg-card.matched { animation: mgBounce .5s ease; }
+.mg-card.miss .mg-front { border-color: #FF8A80; }
+.mg-card.miss { animation: mgShake .45s ease; }
+@keyframes mgBounce { 40% { transform: scale(1.1); } }
+@keyframes mgShake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* "Well done!" */
+.mg-pop { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, .3); z-index: 50; animation: kdFadeIn .3s; }
+.mg-pop-card { background: #fff; border-radius: 26px; padding: 22px 30px; border: 5px solid #8E5CF0; max-width: 90vw; }
+.mg-pop-stars { font-size: 40px; }
+.mg-pop-card h3 { font: 400 32px 'Fredoka One', cursive; color: #6A3FD0; margin: 6px 0; }
+.mg-pop-card p { font-weight: 700; margin: 0; }
+
+@media (max-width: 520px) {
+  .kd-memory { margin-top: 8px; padding: 10px 8px; }
+  .mg-head { font-size: 22px; }
+  .mg-grid { --gap: 7px; --size: min(calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)),
+    calc((100dvh - 250px - (var(--rows) - 1) * var(--gap)) / var(--rows) / 1.15), 150px); }
+  .mg-level { min-width: 92px; padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-inner { transition: none; }
+  .mg-card.matched, .mg-card.miss { animation: none; }
+}
