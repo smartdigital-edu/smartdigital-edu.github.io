@@ -178,11 +178,6 @@ export default {
       direct: 'play',
     },
     {
-      id: 'memory', tint: '#8E5CF0', image: 'images/kiddora/modules/memory.webp', title: m('Memory Game', 'Cari Pasangan'), emoji: '🃏', color: '#D9C6FF',
-      activities: [act('play', m('Memory Game', 'Cari Pasangan'), '🃏', 'kdMemory', (ctx) => ({ age: ctx.profile?.level }), pic('memory', '#8E5CF0'))],
-      direct: 'play',
-    },
-    {
       id: 'emergency', tint: '#2BB3A3', image: 'images/kiddora/modules/emergency.webp', title: m('Emergency Hero', 'Wira Kecemasan'), emoji: '🚑', color: '#7ED6C4',
       activities: [act('play', m('Emergency Hero', 'Wira Kecemasan'), '🚑', 'kdEmergency', () => ({}), pic('emergency-hero', '#2BB3A3'))],
       direct: 'play',

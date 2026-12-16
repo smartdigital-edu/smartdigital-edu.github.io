@@ -29,7 +29,6 @@ const ENGINES = {
   kdColouring: () => import('./kd/colouring.js'),
   kdSpace: () => import('./kd/space.js'),
   kdPuzzle: () => import('./kd/puzzle.js'),
-  kdMemory: () => import('./kd/memory.js'),
   kdEmergency: () => import('./kd/emergency.js'),
   kdMoney: () => import('./kd/money.js'),
   // Kiddy Reads app's storybooks (a name without 'kd' keeps Kiddora's navy game look off).
