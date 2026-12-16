@@ -21,7 +21,7 @@ PAGES = ROOT / 'public/audio/kiddora/reads/ms'
 WORDS = ROOT / 'public/audio/kiddora/reads/ms-words'
 CACHE = SRC / 'cache.json'
 # "Yasmin ceria": normal speed, a little brighter (chosen by the owner, Dec 2026).
-VOICE, RATE, PITCH = 'ms-MY-YasminNeural', '+0%', '+10Hz'
+VOICE, RATE, PITCH = 'ms-MY-YasminNeural', '-12%', '+5Hz'
 # Names the voice would read letter by letter like an abbreviation (P-I-P): spelled for the voice only,
 # the screen keeps the real spelling. Found with --check (words that take too long to say).
 SAY = {'Pip': 'Pipp', 'Tia': 'Tiya'}
