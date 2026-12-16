@@ -25,8 +25,23 @@ export async function promptInstall() {
 /** Register the service worker (production builds only). */
 export function registerSW() {
   if (!('serviceWorker' in navigator) || import.meta.env.DEV) return;
-  const register = () => navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('SW registration failed', e));
+  const register = () => navigator.serviceWorker.register('./sw.js')
+    // Resume saving the big offline files (storybooks, recorded voice) if a previous visit was cut short.
+    .then(() => navigator.serviceWorker.ready).then((r) => r.active?.postMessage('media-fill'))
+    .catch((e) => console.warn('SW registration failed', e));
   // boot() runs after dynamic imports, so 'load' has usually already fired.
   if (document.readyState === 'complete') register();
   else window.addEventListener('load', register, { once: true });
+}
+
+/**
+ * Progress of the background offline save: cb({ done, total }) now and whenever it moves on.
+ * Returns a function that stops listening. Does nothing in dev or without a service worker.
+ */
+export function onOfflineProgress(cb) {
+  if (!('serviceWorker' in navigator) || import.meta.env.DEV) return () => {};
+  const onMsg = (e) => { if (e.data?.type === 'media') cb({ done: e.data.done, total: e.data.total }); };
+  navigator.serviceWorker.addEventListener('message', onMsg);
+  navigator.serviceWorker.ready.then((r) => r.active?.postMessage('media-status')).catch(() => {});
+  return () => navigator.serviceWorker.removeEventListener('message', onMsg);
 }

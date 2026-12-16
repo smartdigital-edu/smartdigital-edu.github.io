@@ -41,3 +41,27 @@
   .kd-reads nav { gap: 8px; }
   .kd-reads nav button { padding: 12px; }
 }
+
+/* EN / BM switch in the header */
+.kd-reads .kr-lang { margin-left: auto; display: inline-flex; background: #fff; border: 2px solid #C8DCCA; border-radius: 999px; padding: 3px; gap: 2px; }
+.kd-reads .kr-lang button { min-width: 48px; min-height: 40px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-weight: 800; color: #3d5a45; cursor: pointer; }
+.kd-reads .kr-lang button[aria-pressed="true"] { background: #2f8f5b; color: #fff; }
+.kd-reads .kr-lang button:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
+.kd-reads .kr-book { position: relative; }
+.kd-reads .kr-en-tag { position: absolute; top: 8px; left: 8px; background: rgba(255, 255, 255, .92); color: #3d5a45; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+@media (max-width: 520px) {
+  .kd-reads header { flex-wrap: wrap; gap: 10px; }
+  .kd-reads header img { width: 48px; height: 48px; }
+  .kd-reads .kr-lang { margin-left: auto; }
+  .kd-reads .kr-lang button { min-width: 42px; min-height: 38px; }
+}
+@media (max-width: 400px) {
+  .kd-reads header > div:not(.kr-lang) { flex: 1 1 0; min-width: 0; }
+  .kd-reads header p { display: none; }
+}
+@media (max-width: 400px) {
+  .kd-reads header h1 { font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* Background offline save status in the library */
+.kr-offline { margin: -4px 0 10px; font-size: 14px; font-weight: 700; color: #2e7d5b; text-align: center; }

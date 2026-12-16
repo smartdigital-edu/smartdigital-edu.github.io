@@ -46,11 +46,22 @@ export default defineConfig(({ mode }) => {
           for (const kind of ['images', 'audio']) {
             try { files.push(...walk(join(dir, kind, app)).map((f) => f.slice(dir.length + 1).split('\\').join('/'))); } catch { /* none for this app */ }
           }
-          // Kiddy Reads' 50 storybooks (~51 MB of pages, narration and word sounds) are not downloaded up front:
-          // each page is cached the first time it is opened, so a book read once also works offline.
+          // Big media are not part of the install (which must finish quickly): Kiddy Reads' 50 storybooks
+          // (pages, EN + BM narration, word sounds) and Kiddora's recorded Malay voice. They go in a
+          // separate "media" list that the service worker saves in the background after the app is
+          // installed, resuming where it stopped, so everything ends up working offline.
           for (let i = files.length - 1; i >= 0; i--) if (/^(images|audio)\/kiddora\/(kd\/)?reads\//.test(files[i])) files.splice(i, 1);
-          // Kiddora's recorded Malay voice: the phrase list works offline; each clip is cached the first time it plays.
-          if (app === 'kiddora') files.push('audio/kiddora-voice/index.json');
+          const media = [];
+          const rel = (f) => f.slice(dir.length + 1).split('\\').join('/');
+          if (app === 'kiddyreads') {
+            for (const d of [['images', 'kiddora', 'kd', 'reads'], ['audio', 'kiddora', 'reads']]) {
+              try { media.push(...walk(join(dir, ...d)).map(rel).filter((f) => /\.(mp3|webp|png|jpe?g)$/.test(f))); } catch { /* none */ }
+            }
+          }
+          if (app === 'kiddora') {
+            files.push('audio/kiddora-voice/index.json');
+            try { media.push(...walk(join(dir, 'audio', 'kiddora-voice')).map(rel).filter((f) => f.endsWith('.mp3'))); } catch { /* no voice */ }
+          }
           // Kiddy Reads' own logo (its storybook files live under images|audio/kiddora/.../reads/).
           if (app === 'kiddyreads') files.push('images/kiddora/activities/kiddy-reads.webp');
           // Version from file names AND contents: a picture or the manifest replaced under the same
@@ -65,11 +76,13 @@ export default defineConfig(({ mode }) => {
             return [`./${f}`, h];
           });
           const version = hash.digest('hex').slice(0, 10);
+          const mediaEntries = media.sort().map((f) => [`./${f}`, createHash('sha256').update(readFileSync(join(dir, f))).digest('hex').slice(0, 10)]);
           const swPath = join(dir, 'sw.js');
           const sw = readFileSync(swPath, 'utf8')
             .replace("const APP = 'dev';", `const APP = ${JSON.stringify(stage ? `${app}-${stage}` : app)};`)
             .replace("const VERSION = 'dev';", `const VERSION = ${JSON.stringify(version)};`)
-            .replace('const PRECACHE = [];', `const PRECACHE = ${JSON.stringify(entries)};`);
+            .replace('const PRECACHE = [];', `const PRECACHE = ${JSON.stringify(entries)};`)
+            .replace('const MEDIA = [];', `const MEDIA = ${JSON.stringify(mediaEntries)};`);
           if (!sw.includes(`const VERSION = "${version}"`)) throw new Error('sw-precache: placeholders not found in sw.js');
           writeFileSync(swPath, sw);
           // Kiddora's Malay voice clips (~23 MB) belong to Kiddora only.
