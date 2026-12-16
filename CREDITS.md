@@ -38,4 +38,4 @@
 If you add your own images or recordings, list them here with their source and licence.
 | Kiddora learner avatars (6 monsters) | `public/images/kiddora/avatars/` | Owner-supplied picture (Dec 2026) |
 | Little Money Explorer – Brunei coins and notes (B$) | `public/images/kiddora/kd/money/bnd/` | Owner-supplied picture (Dec 2026) |
-| Kiddy Reads – Malay narration and word sounds | `public/audio/kiddora/reads/ms/`, `public/audio/kiddora/reads/ms-words/` | Computer voice (Microsoft ms-MY-YasminNeural via edge-tts), made by `scripts/reads-ms/build.py` from our own Malay translation (Dec 2026) |
+| Kiddy Reads – Malay narration and word sounds | `public/audio/kiddora/reads/ms/`, `public/audio/kiddora/reads/ms-words/` | Computer voice (Microsoft ms-MY-YasminNeural, slightly brighter, via edge-tts), made by `scripts/reads-ms/build.py` from our own Malay translation (Dec 2026) |

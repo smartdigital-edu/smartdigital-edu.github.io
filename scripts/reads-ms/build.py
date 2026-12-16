@@ -20,7 +20,17 @@ OUT_JSON = ROOT / 'src/games/kd/readsBooksMs.json'
 PAGES = ROOT / 'public/audio/kiddora/reads/ms'
 WORDS = ROOT / 'public/audio/kiddora/reads/ms-words'
 CACHE = SRC / 'cache.json'
-VOICE, RATE = 'ms-MY-YasminNeural', '-8%'
+# "Yasmin ceria": normal speed, a little brighter (chosen by the owner, Dec 2026).
+VOICE, RATE, PITCH = 'ms-MY-YasminNeural', '+0%', '+10Hz'
+# Names the voice would read letter by letter like an abbreviation (P-I-P): spelled for the voice only,
+# the screen keeps the real spelling. Found with --check (words that take too long to say).
+SAY = {'Pip': 'Pipp'}
+
+
+def spoken(text):
+    for real, say in SAY.items():
+        text = re.sub(rf'\b{real}\b', say, text)
+    return text
 
 
 def parse():
@@ -59,13 +69,13 @@ async def speak(text, path, sem):
         for attempt in range(4):
             try:
                 marks = []
-                c = edge_tts.Communicate(text, VOICE, rate=RATE, boundary='WordBoundary')
+                c = edge_tts.Communicate(spoken(text), VOICE, rate=RATE, pitch=PITCH, boundary='WordBoundary')
                 data = bytearray()
                 async for ch in c.stream():
                     if ch['type'] == 'audio':
                         data += ch['data']
                     elif ch['type'] == 'WordBoundary':
-                        marks.append((round(ch['offset'] / 10000), ch['text']))
+                        marks.append((round(ch['offset'] / 10000), ch['text'], round(ch['duration'] / 10000)))
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(bytes(data))
                 return marks
@@ -79,7 +89,7 @@ def align(tokens, marks):
     """Start time (ms) for each whitespace token, matched in order to the voice's word marks."""
     times, j, last = [], 0, 100
     for tok in tokens:
-        want = norm(tok).strip("'-")
+        want = norm(spoken(tok)).strip("'-")
         if not want:
             times.append(last); continue
         got, k, t0 = '', j, None
@@ -115,10 +125,11 @@ async def main():
             entry['timings'].append(None)
             for t in tokens:
                 if (w := word_file(t)):
-                    words.setdefault(w, norm(t).strip("'-"))
+                    bare = re.sub(r"^[^\w]+|[^\w]+$", '', t)
+                    words.setdefault(w, bare if bare in SAY else norm(t).strip("'-"))
             key = f"{b['id']:02d}-{p + 1:02d}"
             path = PAGES / f'{key}.mp3'
-            h = hashlib.sha1(f'{VOICE}|{RATE}|{plain}'.encode()).hexdigest()[:12]
+            h = hashlib.sha1(f'{VOICE}|{RATE}|{PITCH}|{spoken(plain)}'.encode()).hexdigest()[:12]
             if cache.get(key, {}).get('hash') == h and path.exists():
                 entry['timings'][p] = align(tokens, cache[key]['marks'])
             else:
@@ -133,6 +144,12 @@ async def main():
         entry['timings'][p] = align(tokens, marks)
     await asyncio.gather(*(page_job(*j) for j in jobs))
 
+    # Word sounds are remade when the voice settings change.
+    wkey = f'{VOICE}|{RATE}|{PITCH}|{json.dumps(SAY, sort_keys=True)}'
+    if cache.get('_words') != wkey:
+        for old in WORDS.glob('*.mp3'):
+            old.unlink()
+        cache['_words'] = wkey
     word_jobs = [(w, text) for w, text in words.items() if not (WORDS / f'{w}.mp3').exists()]
     print(f'{len(word_jobs)} word sounds to make')
     await asyncio.gather(*(speak(text, WORDS / f'{w}.mp3', sem) for w, text in word_jobs))
@@ -144,5 +161,21 @@ async def main():
     print('done; pages with a timing count mismatch:', misses)
 
 
+def check():
+    """List words the voice says suspiciously slowly for their length (likely read letter by letter)."""
+    cache = json.loads(CACHE.read_text())
+    seen = {}
+    for key, v in cache.items():
+        if key.startswith('_'):
+            continue
+        for m in v['marks']:
+            if len(m) > 2:
+                w = norm(m[1]).strip("'-")
+                if 2 <= len(w) <= 5 and m[2] / len(w) > 150:
+                    seen.setdefault(w, []).append((key, m[2]))
+    for w, hits in sorted(seen.items(), key=lambda x: -max(h[1] for h in x[1])):
+        print(f'{w:12} {len(hits):3}x  longest {max(h[1] for h in hits)} ms  e.g. {hits[0][0]}')
+
+
 if __name__ == '__main__':
-    asyncio.run(main())
+    check() if '--check' in sys.argv else asyncio.run(main())
