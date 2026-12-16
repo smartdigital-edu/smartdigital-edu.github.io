@@ -1006,12 +1006,12 @@ body[data-app='kiddora']:not(:has(.kd-login)) .app-main { padding-top: 23px; }
    Sideways: blue top-right (behind the sound button), green on the left, pink lower right.
    Upright: purple top-left (behind the menu button), blue upper right, green left, pink lower right. */
 .home-monster.peek-purple { top: 0; left: 0; height: min(204px, 25vw); --from: translate(-100%, 0); }
-.home-monster.peek-blue { top: 0; right: 7px; height: min(279px, 35.5vh, 26vw); --from: translate(0, -100%); animation-delay: .05s; }
+.home-monster.peek-blue { top: 1vh; right: 0; height: min(330px, 40vh, 30vw); --from: translate(0, -100%); animation-delay: .05s; }
 .home-monster.peek-green { left: 0; top: 36.4vh; height: min(46.3vh, 34vw); --from: translate(-100%, 0); animation-delay: .1s; }
 .home-monster.peek-pink { right: 0; top: 57.3vh; height: min(42.7vh, 32vw); --from: translate(100%, 0); animation-delay: .15s; }
 @media (orientation: landscape) { .home-monster.peek-purple { display: none; } }
 @media (orientation: portrait) {
-  .home-monster.peek-blue { top: 13.3vh; right: 0; height: min(23vh, 30vw); translate: 24% 0; }
+  .home-monster.peek-blue { top: 14.8vh; right: 0; height: min(22.8vh, 32vw); }
   .home-monster.peek-green { top: 48.5vh; height: min(26vh, 36vw); translate: -22% 0; }
   .home-monster.peek-pink { top: 61vh; height: min(24vh, 34vw); translate: 20% 0; }
 }
