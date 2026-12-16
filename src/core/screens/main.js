@@ -34,7 +34,7 @@ export function homeScreen() {
 function designedHome(app, p) {
   const h = app.home;
   show(el('section.screen.home.home-designed', {},
-    h.monsters.map((mo) => el(`img.home-monster.${mo.corner}`, { src: mo.src, alt: '', 'aria-hidden': 'true', draggable: 'false' })),
+    (h.peek || h.monsters).map((mo) => el(`img.home-monster.${mo.cls || mo.corner}`, { src: mo.src, alt: '', 'aria-hidden': 'true', draggable: 'false' })),
     el('div.home-head', {},
       el('img.home-logo', { src: h.logo, alt: app.name, width: 78, height: 78, draggable: 'false' }),
       el('h1.home-hi', { tabindex: '-1' }, tx(h.hello).replace('{name}', p.name), ' ', el('span.wave', { 'aria-hidden': 'true' }, '👋')),
