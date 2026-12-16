@@ -12,6 +12,7 @@ import booksEn from './readsBooks.json';
 import booksMs from './readsBooksMs.json';
 import { stopSpeaking } from '../../core/audio.js';
 import { store } from '../../core/storage.js';
+import { onOfflineProgress } from '../../core/install.js';
 import './reads.css';
 
 const MS = new Map(booksMs.map((b) => [b.id, b]));
@@ -23,6 +24,7 @@ const TEXT = {
     hint: 'Listen to the story. Tap Listen to hear it again.', reading: 'Reading… Tap Listen to restart this page.',
     noAudio: 'Audio could not play. Please tap Listen to retry.', blocked: 'Playback was blocked or the audio could not load. Tap Listen to start reading.',
     wordHint: 'Tap Listen to hear this word in the sentence.', wordLoading: 'Loading word audio…', wordMore: 'Tap another word to listen.',
+    saving: (p) => `📥 Saving books for offline… ${p}%`, saved: '✅ All books saved: they work without internet',
     doneTitle: '🌟 All done!', doneText: 'You finished the story. Well done!', doneBtn: 'Back to books', doneLabel: 'All done',
   },
   ms: {
@@ -32,6 +34,7 @@ const TEXT = {
     hint: 'Dengar cerita ini. Tekan Dengar untuk mendengarnya lagi.', reading: 'Sedang membaca… Tekan Dengar untuk mula semula.',
     noAudio: 'Audio tidak dapat dimainkan. Tekan Dengar untuk cuba lagi.', blocked: 'Audio disekat atau tidak dapat dimuatkan. Tekan Dengar untuk mula membaca.',
     wordHint: 'Tekan Dengar untuk mendengar perkataan ini dalam ayat.', wordLoading: 'Memuatkan bunyi perkataan…', wordMore: 'Tekan perkataan lain untuk mendengar.',
+    saving: (p) => `📥 Menyimpan buku untuk luar talian… ${p}%`, saved: '✅ Semua buku disimpan: boleh dibaca tanpa internet',
     doneTitle: '🌟 Syabas!', doneText: 'Kamu sudah habis membaca cerita ini. Bagus!', doneBtn: 'Kembali ke buku', doneLabel: 'Selesai',
   },
 };
@@ -55,7 +58,7 @@ export default function readsGame(root, config, api) {
   wrap.className = 'kd-reads';
   wrap.innerHTML = `<header><img src="images/kiddora/activities/kiddy-reads.webp" alt="KiddyReads"><div><h1>KiddyReads</h1><p class="kr-tagline"></p></div>
 <div class="kr-lang" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ms" lang="ms">BM</button></div></header>
-<main><section class="kr-library"><input class="kr-search" type="search"><p class="kr-total"></p><div class="kr-grid"></div></section>
+<main><section class="kr-library"><input class="kr-search" type="search"><p class="kr-total"></p><p class="kr-offline" hidden></p><div class="kr-grid"></div></section>
 <section class="kr-reader" hidden><div class="kr-toolbar"><button class="kr-back"></button><h2 class="kr-title"></h2><span class="kr-count"></span></div><article class="kr-page"><img class="kr-scene" alt=""><p class="kr-text"></p></article><nav><button class="kr-prev"></button><button class="kr-listen"></button><button class="kr-next"></button></nav><p class="kr-status" role="status" aria-live="polite"></p></section>
 </main><div class="kr-finish" hidden role="dialog" aria-modal="true"><div><h2 class="kr-done-title"></h2><p class="kr-done-text"></p><button class="kr-done"></button></div></div>`;
   root.replaceChildren(wrap);
@@ -73,7 +76,19 @@ export default function readsGame(root, config, api) {
     $('done-title').textContent = t.doneTitle; $('done-text').textContent = t.doneText; $('done').textContent = t.doneBtn;
     $('finish').setAttribute('aria-label', t.doneLabel);
     wrap.querySelectorAll('.kr-lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    showOffline();
   }
+
+  // Background save of all books for offline use (see public/sw.js).
+  let offline = null;
+  function showOffline() {
+    const el = $('offline');
+    if (!el) return;
+    if (!offline || !offline.total) { el.hidden = true; return; }
+    el.hidden = false;
+    el.textContent = offline.done >= offline.total ? T().saved : T().saving(Math.floor((offline.done / offline.total) * 100));
+  }
+  const stopOffline = onOfflineProgress((p) => { offline = p; showOffline(); });
   function setLang(next) {
     if (next === lang) return;
     lang = next; store.set('readsLang', lang); labels(); renderGrid();
@@ -207,5 +222,5 @@ export default function readsGame(root, config, api) {
   document.addEventListener('visibilitychange', onVis);
   labels();
   renderGrid();
-  return () => { alive = false; stop(); player.removeAttribute('src'); document.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); };
+  return () => { alive = false; stopOffline(); stop(); player.removeAttribute('src'); document.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); };
 }

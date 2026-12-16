@@ -62,3 +62,6 @@
 @media (max-width: 400px) {
   .kd-reads header h1 { font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* Background offline save status in the library */
+.kr-offline { margin: -4px 0 10px; font-size: 14px; font-weight: 700; color: #2e7d5b; text-align: center; }
