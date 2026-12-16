@@ -48,8 +48,6 @@ export default {
     logo: 'images/kiddora/home/logo-badge.webp',
     hello: m('Hi {name}!', 'Hai {name}!'),
     pick: m('Pick a fun module below to start learning!', 'Pilih modul yang seronok di bawah untuk mula belajar!'),
-    /** Home only: four monsters peeking in from the edges (purple only when the screen is upright). */
-    peek: ['purple', 'blue', 'green', 'pink'].map((c) => ({ src: `images/kiddora/home/peek-${c}.webp`, cls: `peek-${c}` })),
     monsters: [
       { src: 'images/kiddora/home/monster-top.webp', corner: 'top-right' },
       { src: 'images/kiddora/home/monster-left.webp', corner: 'bottom-left' },

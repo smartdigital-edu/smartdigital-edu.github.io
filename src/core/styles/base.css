@@ -1002,19 +1002,6 @@ body[data-app='kiddora']:not(:has(.kd-login)) .app-main { padding-top: 23px; }
 .home-monster.top-right { top: 0; right: 0; height: min(14.9vh, 22vw); --from: translate(0, -100%); }
 .home-monster.bottom-left { left: 0; bottom: 0; height: min(47.2vh, 34vw); --from: translate(-100%, 0); animation-delay: .1s; }
 .home-monster.bottom-right { right: 0; bottom: 0; height: min(21.9vh, 30vw); --from: translate(0, 100%); animation-delay: .2s; }
-/* Home: four monsters peeking in from the edges, placed as in the owner's iPad design.
-   Sideways: blue top-right (behind the sound button), green on the left, pink lower right.
-   Upright: purple top-left (behind the menu button), blue upper right, green left, pink lower right. */
-.home-monster.peek-purple { top: 0; left: 0; height: min(204px, 25vw); --from: translate(-100%, 0); }
-.home-monster.peek-blue { top: 0; right: 7px; height: min(279px, 35.5vh, 26vw); --from: translate(0, -100%); animation-delay: .05s; }
-.home-monster.peek-green { left: 0; top: 36.4vh; height: min(46.3vh, 34vw); --from: translate(-100%, 0); animation-delay: .1s; }
-.home-monster.peek-pink { right: 0; top: 57.3vh; height: min(42.7vh, 32vw); --from: translate(100%, 0); animation-delay: .15s; }
-@media (orientation: landscape) { .home-monster.peek-purple { display: none; } }
-@media (orientation: portrait) {
-  .home-monster.peek-blue { top: 13.3vh; right: 0; height: min(23vh, 30vw); translate: 24% 0; }
-  .home-monster.peek-green { top: 48.5vh; height: min(26vh, 36vw); translate: -22% 0; }
-  .home-monster.peek-pink { top: 61vh; height: min(24vh, 34vw); translate: 20% 0; }
-}
 @keyframes monsterIn { from { transform: var(--from); } }
 @media (prefers-reduced-motion: reduce) { .home-monster { animation: none; } }
 @media (max-width: 640px) {
@@ -1086,16 +1073,6 @@ body[data-app] .md-back { color: #fff; }
     min-width: 520px;
   }
   .home-designed .home-head { margin-bottom: 12px; }
-}
-/* Home on phones turned sideways (short screens): no logo badge and smaller tiles, so it still fits. */
-@media (orientation: landscape) and (max-height: 520px) {
-  .home-designed .home-logo { display: none; }
-  .home-designed .home-head { margin-bottom: 6px; }
-  .home-designed .module-grid:has(.module-card.pic) { min-width: 0; max-width: calc((100dvh - 225px) / 3 * 5 + 40px); gap: 8px; }
-}
-/* Home on upright phones: 3 per row (5 rows), tiles sized by the screen height so nothing scrolls. */
-@media (max-width: 699px) and (orientation: portrait) {
-  .home-designed .module-grid:has(.module-card.pic) { max-width: min(100%, calc((100dvh - 330px) / 5 * 3 + 20px)); }
 }
 /* Home on upright tablets: 4 per row, tiles sized by the screen height. */
 @media (min-width: 700px) and (orientation: portrait) {
