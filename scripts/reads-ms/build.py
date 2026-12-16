@@ -24,7 +24,7 @@ CACHE = SRC / 'cache.json'
 VOICE, RATE, PITCH = 'ms-MY-YasminNeural', '+0%', '+10Hz'
 # Names the voice would read letter by letter like an abbreviation (P-I-P): spelled for the voice only,
 # the screen keeps the real spelling. Found with --check (words that take too long to say).
-SAY = {'Pip': 'Pipp'}
+SAY = {'Pip': 'Pipp', 'Tia': 'Tiya'}
 
 
 def spoken(text):
