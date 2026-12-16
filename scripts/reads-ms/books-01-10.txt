@@ -1,0 +1,172 @@
+# Kiddy Reads – Malay text, books 1–10. *word* = key word (shown bold, as in English).
+# Build: scripts/reads-ms/build.py  (writes src/games/kd/readsBooksMs.json and the Malay voice files)
+
+## 1 Anak Kucing yang Hilang
+1. Mia ada seekor *kucing* *kecil* bernama Pip.
+2. Pada suatu pagi, Pip tiada di atas *katilnya.*
+3. *“Pip,* kamu di mana?” panggil Mia.
+4. Mia mencari di bawah *sofa.*
+5. Dia mencari di belakang *pintu.*
+6. Dia jumpa *bola* Pip, tetapi Pip tiada.
+7. Kemudian dia terdengar bunyi *meow* yang *perlahan.*
+8. Bunyi itu datang dari *bakul* *pakaian.*
+9. Mia mengangkat sehelai *tuala* *biru.*
+10. Dua *telinga* *kecil* muncul.
+11. Pip berasa hangat dan *mengantuk.*
+12. Dia meregangkan kakinya dan *menguap.*
+13. Mia meletakkan *tuala* *biru* itu di dalam katil Pip.
+14. Pip *tidur* *bergulung* di atas tuala itu.
+15. Pagi esoknya, Mia tahu di mana hendak *mencari.*
+
+## 2 Bot pada Hari Hujan
+1. Hujan *turun* sepanjang pagi.
+2. Apabila hujan berhenti, Sam memakai *butnya.*
+3. Dia jumpa satu *lopak* *besar* dekat pagar.
+4. Sam melipat sehelai *kertas* menjadi bot.
+5. Dia meletakkan botnya di atas *air.*
+6. *Angin* bertiup dan menolak bot itu jauh.
+7. Bot itu tersangkut pada sebatang *ranting.*
+8. Sam cuba mencapainya, tetapi tangannya *terlalu* *pendek.*
+9. Kakaknya, Lily, jumpa sebatang *kayu* *panjang.*
+10. *“Cuba* *guna* *ini,”* kata Lily.
+11. Sam *mengangkat* ranting itu dengan kayu.
+12. Bot itu *terapung* *semula.*
+13. Lily membuat sebuah *bot* untuk dirinya.
+14. Dua bot itu belayar *bersebelahan.*
+15. “Sekarang kita *masing-masing* ada bot!” kata Sam.
+
+## 3 Biji Benih yang Kecil
+1. Ayah memberi Hana sebiji *benih* *kecil.*
+2. “Bolehkah benih ini tumbuh menjadi *bunga?”* tanya Hana.
+3. “Mari kita *lihat,”* kata Ayah.
+4. Hana mengisi pasu kecil dengan *tanah.*
+5. Dia menanam *benih* itu di dalam tanah.
+6. Dia menyiram sedikit *air.*
+7. Kemudian dia meletakkan pasu itu dekat *tingkap.*
+8. Keesokan harinya, dia nampak *tanah* *sahaja.*
+9. Hana menunggu dan memastikan tanah itu sentiasa *lembap.*
+10. Pada suatu pagi, sebatang *pucuk* *hijau* keluar.
+11. Tidak lama kemudian, pucuk itu ada dua helai *daun* *kecil.*
+12. Hana memindahkan pasu itu ke *tempat* *yang* *cerah* di luar.
+13. Satu *kudup* kecil tumbuh di bahagian atas.
+14. Suatu hari, kudup itu kembang menjadi *bunga* *kuning.*
+15. “Ayah, mari tengok apa yang *benih* *kecil* kita buat!” panggil Hana.
+
+## 4 Layang-layang Merah
+1. Leo membawa *layang-layang* *merahnya* ke taman.
+2. Dia berlari, tetapi layang-layang itu terseret di atas *rumput.*
+3. “Tunggu *angin* bertiup,” kata Ibu.
+4. Leo terasa *angin* *sepoi-sepoi* di mukanya.
+5. Ibu memegang *layang-layang* itu tinggi sementara Leo berlari.
+6. Ibu melepaskannya, dan layang-layang itu *terbang* *tinggi.*
+7. *Angin* *kencang* menarik tali itu dari tangan Leo.
+8. Layang-layang itu tersangkut pada *dahan* *yang* *rendah.*
+9. Leo berlari ke *pokok* itu.
+10. Dahan itu betul-betul *di* *atas* *kepalanya.*
+11. Ibu *mengambil* layang-layang itu dari dahan.
+12. “Mahu *cuba* *lagi?”* tanya Ibu.
+13. Kali ini, Leo memegang pemegangnya dengan *kedua-dua* *tangan.*
+14. Layang-layang merah itu *menari* di langit.
+15. Leo tersenyum lebar melihat *ekornya* *yang* *panjang* melambai ditiup angin.
+
+## 5 Mangga Terakhir
+1. Asha nampak sebiji *mangga* *masak* di atas meja.
+2. “Yang ini *saya* *punya!”* katanya.
+3. *Adik* *lelakinya,* Ravi, mendongak.
+4. Ravi pun suka makan *mangga.*
+5. Asha mengambil *mangga* itu.
+6. Dia teringat Ravi *berkongsi* snek dengannya semalam.
+7. “Kamu mahu *sedikit?”* tanya Asha.
+8. Ravi memberi Asha *senyuman* *lebar.*
+9. Ayah memotong mangga itu kepada *enam* *keping.*
+10. Asha meletakkan *tiga* *keping* di atas pinggan Ravi.
+11. Dia meletakkan *tiga* *keping* di atas pinggannya sendiri.
+12. Ravi menggigit *besar.*
+13. *Jus* mangga menitis ke dagunya.
+14. Asha menghulurkan sehelai *napkin,* dan mereka berdua ketawa.
+15. “Lain kali, kita simpan sekeping untuk *Ayah,”* kata Ravi.
+
+## 6 Topi untuk Itik
+1. Itik jumpa sebuah *topi* *merah* dekat kolam.
+2. Dia memakai topi itu di *kepalanya.*
+3. Topi itu melurut menutup *matanya.*
+4. Itik menanggalkannya sebelum dia terlanggar *batu.*
+5. “Topi ini *terlalu* *besar* untuk saya,” katanya.
+6. *Katak* pula mencuba topi itu.
+7. Katak sangat kecil sehingga dia muat *di* *dalam* topi itu.
+8. *Arnab* juga mencubanya.
+9. *Telinganya* *yang* *panjang* menolak topi itu jatuh.
+10. Ketika itu, *Beruang* berjalan ke kolam.
+11. “Ada sesiapa nampak *topi* *merah* saya?” tanya Beruang.
+12. Itik *mengangkat* topi itu.
+13. Beruang memakainya, dan topi itu *muat* *elok.*
+14. Beruang membuat topi kecil untuk Itik daripada sehelai *daun.*
+15. Itik memakai *topi* *barunya* sepanjang jalan pulang.
+
+## 7 Bekas Makanan yang Kosong
+1. Pada waktu makan, Nora membuka *bekas* *makanannya.*
+2. *Sandwicnya* tiada.
+3. Dia tertinggal sandwic itu di atas *meja* *dapur.*
+4. Perut Nora berbunyi *kuat.*
+5. Kawannya, *Ben,* terdengar bunyi itu.
+6. “Kamu *terlupa* bawa bekal?” tanya Ben.
+7. Nora *mengangguk.*
+8. Mereka pergi memberitahu *cikgu* mereka.
+9. Cikgu membantu Nora mendapatkan sandwic dari *dapur* *sekolah.*
+10. Ben menyimpan *tempat* *duduk* untuk Nora.
+11. Mereka duduk *bersama-sama* dan makan.
+12. Selepas sekolah, Nora bercerita kepada Ayah tentang *sandwicnya.*
+13. Ayah membantunya menulis nota, *“Bawa* *bekal* *saya!”*
+14. Mereka meletakkan nota itu dekat *pintu.*
+15. Pagi esoknya, Nora memasukkan *bekas* *makanannya* ke dalam beg.
+
+## 8 Lampu Malam
+1. Ella naik ke katil dan memadamkan *lampunya.*
+2. Biliknya *gelap* *dan* *sunyi.*
+3. Kemudian dia nampak satu *bentuk* *tinggi* dekat pintu.
+4. “Ayah, boleh *datang* *sini?”* panggil Ella.
+5. Ayah masuk membawa *lampu* *suluh* kecil.
+6. Ayah menyuluh ke arah *pintu.*
+7. Ella nampak *kotnya* tergantung pada penyangkut.
+8. “Oh, itu *kot* *saya* rupanya!” kata Ella.
+9. Ayah mengangkat *tangannya* di depan lampu suluh.
+10. Satu tangan besar muncul di *dinding.*
+11. Ella mengangkat dua jari untuk membuat *telinga* *arnab.*
+12. *Bayang* *arnabnya* melompat di dinding.
+13. Ayah memasang sebuah *lampu* *malam* kecil.
+14. Ella menggantung kotnya di dalam *almari.*
+15. Dia *berselimut* di atas katil sambil teringat arnabnya.
+
+## 9 Bas ke Pantai
+1. Adam dan Nenek menunggu *bas.*
+2. Adam membawa sebuah *baldi* untuk ke pantai.
+3. Nenek melihat papan tanda, dan mereka menaiki *Bas* *5.*
+4. Adam duduk di tepi *tingkap.*
+5. Dia nampak kedai, rumah dan *pokok* *yang* *tinggi.*
+6. Bas berhenti dekat sebuah *kolam* *biru* yang besar.
+7. “Kita sudah *sampai?”* tanya Adam.
+8. “Kita turun apabila nampak *laut,”* kata Nenek.
+9. Tidak lama kemudian, Adam nampak *ombak* dan pasir yang panjang.
+10. Nenek menekan *loceng.*
+11. Bas berhenti, dan mereka *turun* bersama-sama.
+12. Adam mengisi baldinya dengan *pasir* *basah.*
+13. Dia menterbalikkan baldi itu untuk membuat *menara.*
+14. Nenek membuat *menara* *kedua* di sebelahnya.
+15. Apabila ombak menghanyutkan kedua-dua menara, mereka membina *dua* *lagi.*
+
+## 10 Kad untuk Atuk
+1. Hari ini *hari* *jadi* Atuk.
+2. Sofia mahu membuat sekeping *kad* untuk Atuk.
+3. Dia melipat sehelai *kertas* *kuning.*
+4. Dia melukis Atuk dan dirinya menaiki *basikal* *merah.*
+5. Kemudian dia melukis kek dengan *enam* *batang* *lilin.*
+6. Krayonnya tergelincir dan meninggalkan *garisan* *biru* pada kek.
+7. *“Alamak!”* kata Sofia.
+8. Dia melihat *garisan* itu sekejap.
+9. Kemudian dia menambah titik-titik supaya menjadi *aising* *biru.*
+10. Di dalam kad, dia menulis, *“Selamat* *hari* *jadi,* Atuk!”
+11. Apabila Atuk datang, Sofia memberikan *kad* itu kepadanya.
+12. Atuk menunjuk ke arah *basikal* *merah* dan tersenyum.
+13. “Kamu ingat kita berbasikal ke *taman?”* tanya Atuk.
+14. “Ingat, dan kita boleh pergi *lagi!”* kata Sofia.
+15. Selepas makan sepotong kek, Atuk mengeluarkan *basikal.*
