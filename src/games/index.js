@@ -34,6 +34,8 @@ const ENGINES = {
   // Kiddy Reads app's storybooks (a name without 'kd' keeps Kiddora's navy game look off).
   storybooks: () => import('./kd/reads.js'),
   ghTopic: () => import('./gh/topic.js'),
+  // Bijak Math app: the whole original app in one engine.
+  bijakmath: () => import('./bm/app.js'),
   kdSpellItRight: () => import('./kd/spellItRight.js'),
   kdChoo: () => import('./kd/choo.js'),
   kdSukuKata: () => import('./kd/sukuKata.js'),

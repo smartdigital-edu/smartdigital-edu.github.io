@@ -2,7 +2,7 @@
 #
 # One Pages site serves production AND staging:
 #   /                      landing page          (from main)
-#   /kiddora/, /grammarhub/, /kiddyreads/  PRODUCTION apps     (from main, Firebase: kiddora-grammarhub)
+#   /kiddora/, /grammarhub/, /kiddyreads/, /bijakmath/  PRODUCTION apps     (from main, Firebase: kiddora-grammarhub)
 #   /staging/...           STAGING copy          (from dev,  Firebase: kiddora-grammarhub-dev)
 # A push to either branch runs the tests for that branch, then rebuilds BOTH
 # branches and publishes them together (Pages hosts one site per repo).

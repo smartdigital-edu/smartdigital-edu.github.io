@@ -21,6 +21,15 @@ export const APPS = {
     bg: '#FFF9EB',
     lang: 'en',
   },
+  bijakmath: {
+    id: 'bijakmath',
+    name: 'Bijak Math',
+    title: 'Bijak Math - Sekolah Rendah KSSR',
+    description: 'Latihan Matematik KSSR Tahun 1–6: 67 topik, 1,655 soalan dalam Bahasa Melayu dan English.',
+    theme: '#1A237E',
+    bg: '#1A237E',
+    lang: 'ms',
+  },
   grammarhub: {
     id: 'grammarhub',
     name: 'Grammar Hub',
