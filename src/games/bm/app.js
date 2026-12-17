@@ -14,6 +14,8 @@ import { store } from '../../core/storage.js';
 import { buildAttempt } from '../../core/scoring.js';
 import { navigate } from '../../core/router.js';
 import { T, lang, setLang, frame, LOGO, playClickSound, playCorrectSound, playWrongSound } from './common.js';
+import { visual } from './visuals.js';
+import { answerArea, answerText } from './answers.js';
 
 const COUNTS = [5, 10, 15, 20];
 
@@ -186,27 +188,32 @@ export default function start(root) {
       },
     }, el('span', {}, T('next_q_btn')), ' ➔');
     const scoreNode = el('span', {}, String(quiz.score));
-    const buttons = q.options.map((text, i) => el('button.bm-option-btn', { type: 'button', onclick: () => choose(i) }, text));
-    const markDone = () => {
-      buttons.forEach((b) => { b.disabled = true; });
-      const { picked } = quiz.answered;
-      if (picked === q.answer) buttons[picked].classList.add('correct');
-      else { buttons[picked].classList.add('wrong'); buttons[q.answer].classList.add('correct'); }
+    const feedback = el('div.bm-feedback', { role: 'status' });
+    const showFeedback = () => {
+      const { ok } = quiz.answered;
+      feedback.className = `bm-feedback ${ok ? 'ok' : 'no'}`;
+      clear(feedback).append(ok ? T('correct_msg') : el('span', {}, `❌ ${T('wrong_msg')} `, el('strong', {}, answerText(q))));
       next.style.display = 'inline-block';
     };
-    function choose(i) {
+    /** Every answer type ends here once: right or wrong, sound, score. */
+    const done = (ok, extra = {}) => {
       if (quiz.answered != null) return;
-      quiz.answered = { picked: i };
-      if (i === q.answer) { quiz.score++; scoreNode.textContent = String(quiz.score); playCorrectSound(); } else playWrongSound();
-      markDone();
-    }
+      quiz.answered = { ok, ...extra };
+      if (ok) { quiz.score++; scoreNode.textContent = String(quiz.score); playCorrectSound(); } else playWrongSound();
+      area.lock?.();
+      if (q.type !== 'mc') showFeedback();
+      else next.style.display = 'inline-block';
+    };
+    const area = answerArea(q, done);
     render(
       el('div.bm-quiz-header', {},
         el('span', {}, topicName(activeYear, quiz.topicId)),
         el('span', {}, el('span', {}, T('quiz_q_label')), `: ${quiz.idx + 1}/${quiz.list.length}`),
         el('span', {}, el('span', {}, T('quiz_score_label')), ': ', scoreNode)),
-      el('div.bm-question-box', { 'aria-live': 'polite' }, q.q),
-      el('div.bm-options-grid', {}, buttons),
+      el('div.bm-question-box', { 'aria-live': 'polite' }, q.text ?? q.q),
+      q.visual ? visual(q.visual) : null,
+      area.node,
+      feedback,
       el('div.bm-quiz-action-container', {},
         next,
         el('button.bm-action-btn.home-btn', {
@@ -214,7 +221,7 @@ export default function start(root) {
           onclick: () => { playClickSound(); if (confirm(T('quit_confirm'))) go('home'); },
         }, T('menu_btn'))),
     );
-    if (quiz.answered != null) markDone();
+    if (quiz.answered != null) { area.lock?.(quiz.answered); if (q.type !== 'mc') showFeedback(); else next.style.display = 'inline-block'; }
   }
 
   async function finishQuiz() {
