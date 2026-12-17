@@ -112,6 +112,17 @@ export default function start(root) {
     go('year');
   }
 
+  /** A tile's inside: the emoji at the end of a label becomes a big icon on top. */
+  function tile(label, num) {
+    const m = label.match(/^(.*?)\s*(\p{Extended_Pictographic}\uFE0F?)\s*$/u);
+    const text = m ? m[1] : label; const icon = m ? m[2] : '';
+    return [
+      num ? el('span.bm-tile-num', {}, String(num)) : el('span.bm-tile-icon', { 'aria-hidden': 'true' }, icon),
+      el('span.bm-tile-label', {}, num ? `${text.replace(/\s*\d+$/, '')}` : text),
+      num && icon ? el('span.bm-tile-badge', { 'aria-hidden': 'true' }, icon) : null,
+    ];
+  }
+
   /* ---------- Tahun 1–6 ---------- */
   function renderYear() {
     render(
@@ -125,7 +136,7 @@ export default function start(root) {
           store.set(yearKey(), y);
           go('home');
         },
-      }, T(`year_${y}`)))),
+      }, tile(T(`year_${y}`), y)))),
       el('br'),
       el('button.bm-action-btn.home-btn', { type: 'button', onclick: () => { playClickSound(); go('profiles'); } }, T('switch_prof_btn')),
     );
@@ -151,7 +162,7 @@ export default function start(root) {
           quiz = { topicId: tp.id };
           go('count');
         },
-      }, lang() === 'ms' ? tp.nameMs : tp.nameEn))),
+      }, tile(lang() === 'ms' ? tp.nameMs : tp.nameEn)))),
     );
   }
 

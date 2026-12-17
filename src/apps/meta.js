@@ -23,11 +23,11 @@ export const APPS = {
   },
   bijakmath: {
     id: 'bijakmath',
-    name: 'Bijak Math',
-    title: 'Bijak Math - Sekolah Rendah KSSR',
+    name: 'Minda Math',
+    title: 'Minda Math - Sekolah Rendah KSSR',
     description: 'Latihan Matematik KSSR Tahun 1–6: 67 topik, 1,655 soalan dalam Bahasa Melayu dan English.',
-    theme: '#1A237E',
-    bg: '#1A237E',
+    theme: '#1D5FD1',
+    bg: '#E8F4FF',
     lang: 'ms',
   },
   grammarhub: {

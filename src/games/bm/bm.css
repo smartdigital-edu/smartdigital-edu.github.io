@@ -332,3 +332,104 @@ body[data-app="bijakmath"] .play-stage { margin: 0; padding: 0; max-width: none;
 .bm-answered:has(.bm-how:not([hidden])) .bm-input-area, .bm-answered:has(.bm-how:not([hidden])) .bm-setclock, .bm-answered:has(.bm-how:not([hidden])) .bm-shade, .bm-answered:has(.bm-how:not([hidden])) .bm-order, .bm-answered:has(.bm-how:not([hidden])) .bm-coins { margin-bottom: 6px; }
 .bm-answered:has(.bm-how:not([hidden])) .bm-setclock-face { zoom: .75; }
 @media (max-height: 800px) { .bm-answered:has(.bm-how:not([hidden])) .bm-visual { zoom: .62; } }
+
+/* ================= Minda Math look (2026-12-17) =================
+   Robot-blue and sunny-yellow theme to match the Minda Math logo: a blue gradient side menu,
+   a soft sky tint over the background, and tiles with a big icon for years and topics. */
+body[data-app="bijakmath"] {
+  --mm-blue: #1D5FD1; --mm-blue-dark: #0E3A8A; --mm-sky: #E8F4FF; --mm-yellow: #FFC928; --mm-cyan: #22D3EE;
+  --sidebar-bg: linear-gradient(180deg, #2B74F0 0%, #1D5FD1 45%, #0E3A8A 100%);
+  --primary-blue: #1D5FD1;
+  background: linear-gradient(rgba(232, 244, 255, 0.55), rgba(232, 244, 255, 0.55)), var(--bm-bg) no-repeat center center fixed;
+  background-size: cover;
+}
+.bm-sidebar { background: var(--sidebar-bg); backdrop-filter: none; box-shadow: 6px 0 24px rgba(14, 58, 138, 0.25); }
+.bm-sidebar-logo { width: 150px; height: 150px; background: none; border: 0; padding: 0; border-radius: 0; overflow: visible; animation: bm-float 3s infinite ease-in-out; margin-bottom: 4px; }
+.bm-sidebar-logo img { object-fit: contain; border-radius: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25)); }
+.bm-sidebar-title { font-size: 1.5rem; color: #fff; text-shadow: 0 2px 0 var(--mm-blue-dark); letter-spacing: .5px; }
+.bm-sidebar-subtitle { color: #CFE3FF; font-weight: 700; margin-bottom: 18px; }
+.bm-nav-item { background: rgba(255,255,255,0.10); }
+.bm-nav-item:hover, .bm-nav-item.active { background-color: var(--mm-yellow); color: var(--mm-blue-dark); transform: translateX(4px); }
+.bm-nav-item.lang-btn { background-color: rgba(255,255,255,0.22); }
+.bm-nav-item.lang-btn:hover { background-color: rgba(255,255,255,0.32); }
+.bm-mobile-toggle { background: var(--mm-blue); box-shadow: 0 4px 0 var(--mm-blue-dark); border-radius: 12px; }
+@keyframes bm-float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
+
+.bm-container { border: 0; border-radius: 28px; box-shadow: 0 0 0 4px #fff, 0 0 0 9px var(--mm-blue), 0 18px 40px rgba(14,58,138,0.35); background: rgba(255,255,255,0.97); }
+.bm-container::before { content: ''; position: absolute; left: 50%; top: -9px; transform: translateX(-50%); width: 120px; height: 9px; border-radius: 0 0 10px 10px; background: var(--mm-yellow); }
+.bm-app h2 { color: var(--mm-blue-dark); }
+
+/* Login: logo on top */
+.bm-login-logo { display: block; width: 130px; height: 130px; object-fit: contain; margin: -6px auto 2px; animation: bm-float 3s infinite ease-in-out; filter: drop-shadow(0 6px 10px rgba(14,58,138,0.25)); }
+.bm-login-title { color: var(--mm-blue) !important; }
+.bm-login .bm-sidebar-logo { display: none; }
+
+/* Home header */
+.bm-home-app-logo { width: 86px; height: 86px; border: 0; box-shadow: none; border-radius: 0; object-fit: contain; animation: bm-float 3s infinite ease-in-out; }
+.bm-home-intro-title { color: var(--mm-blue) !important; }
+.bm-active-profile-badge { background: var(--mm-sky) !important; border-color: #9CC3FF !important; }
+
+/* Tiles: big icon on top, label under it */
+.bm-year-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.bm-year-btn, .bm-topic-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: relative; border-radius: 20px; line-height: 1.15; }
+.bm-year-btn { padding: 16px 10px 14px; background: linear-gradient(160deg, #3D8BFF, var(--mm-blue)); box-shadow: 0 6px 0 var(--mm-blue-dark); }
+.bm-year-btn:hover { background: linear-gradient(160deg, #5A9DFF, #2B6FE0); transform: translateY(-3px); }
+.bm-year-btn:nth-child(2) { background: linear-gradient(160deg, #FFB347, #FF7A2F); box-shadow: 0 6px 0 #C2410C; }
+.bm-year-btn:nth-child(3) { background: linear-gradient(160deg, #34D399, #10B981); box-shadow: 0 6px 0 #047857; }
+.bm-year-btn:nth-child(4) { background: linear-gradient(160deg, #C084FC, #9333EA); box-shadow: 0 6px 0 #6B21A8; }
+.bm-year-btn:nth-child(5) { background: linear-gradient(160deg, #F472B6, #E11D74); box-shadow: 0 6px 0 #9D174D; }
+.bm-year-btn:nth-child(6) { background: linear-gradient(160deg, #22D3EE, #0891B2); box-shadow: 0 6px 0 #155E75; }
+.bm-tile-num { font-family: 'Fredoka One', cursive; font-size: 2.4rem; line-height: 1; text-shadow: 0 3px 0 rgba(0,0,0,0.18); }
+.bm-tile-label { font-size: .95rem; font-weight: 700; }
+.bm-tile-badge { position: absolute; top: 6px; right: 8px; font-size: 1.1rem; }
+.bm-tile-icon { font-size: 1.7rem; line-height: 1; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.12)); }
+
+.bm-topic-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.bm-topic-btn { padding: 12px 8px; min-height: 84px; font-size: .95rem; }
+.bm-topic-btn:nth-child(6n-5) { background: linear-gradient(160deg, #3D8BFF, #1D5FD1); box-shadow: 0 5px 0 #0E3A8A; color: #fff; }
+.bm-topic-btn:nth-child(6n-4) { background: linear-gradient(160deg, #FFB347, #FF7A2F); box-shadow: 0 5px 0 #C2410C; color: #fff; }
+.bm-topic-btn:nth-child(6n-3) { background: linear-gradient(160deg, #FFE066, #FFC928); box-shadow: 0 5px 0 #D69E00; color: #5B3A00; }
+.bm-topic-btn:nth-child(6n-2) { background: linear-gradient(160deg, #34D399, #10B981); box-shadow: 0 5px 0 #047857; color: #fff; }
+.bm-topic-btn:nth-child(6n-1) { background: linear-gradient(160deg, #C084FC, #9333EA); box-shadow: 0 5px 0 #6B21A8; color: #fff; }
+.bm-topic-btn:nth-child(6n) { background: linear-gradient(160deg, #F472B6, #E11D74); box-shadow: 0 5px 0 #9D174D; color: #fff; }
+
+/* Count and quiz */
+.bm-count-btn { background: linear-gradient(160deg, #3D8BFF, var(--mm-blue)); box-shadow: 0 5px 0 var(--mm-blue-dark); border-radius: 18px; }
+.bm-count-btn:hover { background: linear-gradient(160deg, #5A9DFF, #2B6FE0); }
+.bm-quiz-header { background: var(--mm-sky); color: var(--mm-blue-dark); border: 2px solid #CFE3FF; }
+.bm-question-box { background: #F5F9FF; border: 2px dashed #CFE3FF; }
+.bm-option-btn:hover { border-color: var(--mm-blue); background-color: var(--mm-sky); }
+.bm-option-btn.correct { background-color: #10B981 !important; border-color: #047857 !important; }
+
+@media (max-width: 768px) {
+  .bm-sidebar-logo { width: 120px; height: 120px; }
+  .bm-year-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .bm-tile-num { font-size: 2rem; }
+  .bm-topic-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .bm-topic-btn { min-height: 64px; padding: 8px 6px; font-size: .88rem; gap: 2px; }
+  .bm-tile-icon { font-size: 1.35rem; }
+  .bm-login-logo { width: 104px; height: 104px; }
+  .bm-home-app-logo { width: 64px; height: 64px; }
+  .bm-container { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--mm-blue), 0 12px 28px rgba(14,58,138,0.3); }
+}
+@media (prefers-reduced-motion: reduce) { .bm-login-logo, .bm-home-app-logo { animation: none; } }
+/* Tahun with many topics (13–15): more columns so the page still fits without scrolling */
+.bm-topic-grid:has(> :nth-child(13)) { grid-template-columns: repeat(4, 1fr); }
+.bm-topic-grid:has(> :nth-child(13)) .bm-topic-btn { min-height: 76px; }
+@media (max-height: 820px) and (min-width: 769px) {
+  .bm-topic-btn { min-height: 72px; padding: 9px 6px; }
+  .bm-home-header { margin-bottom: 8px; }
+  .bm-home-app-logo { width: 70px; height: 70px; }
+}
+@media (max-width: 768px) {
+  .bm-topic-grid:has(> :nth-child(11)) { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .bm-topic-grid:has(> :nth-child(11)) .bm-topic-btn { min-height: 62px; font-size: .78rem; padding: 6px 4px; }
+  .bm-home-header .bm-home-intro-subtitle { font-size: .82rem; }
+}
+@media (max-width: 768px) and (max-height: 780px) {
+  .bm-home-app-logo { width: 52px; height: 52px; margin-bottom: 2px; }
+  .bm-home-intro-title { font-size: 1.35rem !important; }
+  .bm-active-profile-badge { padding: 6px 8px !important; margin: 6px auto !important; }
+  .bm-topic-grid { margin-top: 8px; }
+  .bm-topic-btn { min-height: 58px; }
+}

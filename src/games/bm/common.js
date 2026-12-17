@@ -10,7 +10,7 @@ import { setLang as setCoreLang } from '../../core/i18n/index.js';
 
 export const TEXT = {
   ms: {
-    app_title: 'Bijak Math - Sekolah Rendah KSSR',
+    app_title: 'Minda Math - Sekolah Rendah KSSR',
     nav_home: '📚 Halaman Utama',
     nav_profile: '👤 Profil Pelajar',
     nav_scores: '🏆 Rekod Skor',
@@ -90,7 +90,7 @@ export const TEXT = {
     shade_hint: 'Tekan bahagian rajah untuk mewarnakannya.',
   },
   en: {
-    app_title: 'Smart Math - Primary School KSSR',
+    app_title: 'Minda Math - Primary School KSSR',
     nav_home: '📚 Home Page',
     nav_profile: '👤 Student Profile',
     nav_scores: '🏆 Score Records',
@@ -236,8 +236,8 @@ export const LOGO = 'images/bijakmath/logo.webp';
  */
 export function frame({ menu = null }, ...content) {
   const sidebar = el('div.bm-sidebar', {},
-    el('div.bm-sidebar-logo', {}, el('img', { src: LOGO, alt: 'Logo Bijak Math' })),
-    el('div.bm-sidebar-title', {}, 'Bijak Math'),
+    el('div.bm-sidebar-logo', {}, el('img', { src: LOGO, alt: 'Logo Minda Math' })),
+    el('div.bm-sidebar-title', {}, 'Minda Math'),
     el('div.bm-sidebar-subtitle', {}, 'Sekolah Rendah KSSR'),
     menu ? el('ul.bm-nav-menu', {}, menu.map((m) => el(`li.bm-nav-item${m.cls ? `.${m.cls}` : ''}${m.active ? '.active' : ''}`, {
       role: 'button', tabindex: '0',
