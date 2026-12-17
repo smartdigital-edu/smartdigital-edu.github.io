@@ -1,0 +1,210 @@
+## t4_bahagi
+0 @/ 648 8
+1 @/ 936 9
+2 @/ 1224 6
+3 @/ 1680 7
+4 @/ 2496 8
+5 @/ 3780 9
+6 @/ 5040 7
+7 @/ 8400 40
+8 @/ 9600 30
+9 @/ 7200 80
+10 @? 5184 ÷ _ = 72
+11 @? _ ÷ 25 = 320
+12 "Disusun sama banyak" bermaksud bahagi. || "Arranged equally" means divide. ; @/ 3840 16
+13 "Sama banyak ke dalam" bermaksud bahagi. || "Equally into" means divide. ; @/ 5760 24
+14 "Diagihkan sama rata" bermaksud bahagi. || "Shared equally" means divide. ; @/ 9450 45
+15 @/ 12600 60
+16 Semak setiap ayat dengan darab: 903 × 8 = 7 224. || Check each sentence with times: 903 × 8 = 7 224. ; 7 224 ÷ 8 = 903 betul. || 7 224 ÷ 8 = 903 is correct.
+17 "Sama setiap hari" bermaksud bahagi. || "The same each day" means divide. ; @/ 14400 30
+18 "Dibahagikan sama rata" bermaksud bahagi. || "Shared equally" means divide. ; @/ 2160 9
+19 Berapa kumpulan 50 dalam 18 000? || How many groups of 50 in 18 000? ; @/ 18000 50
+## t4_darab
+0 @x 245 6
+1 @x 328 7
+2 @x 456 8
+3 @x 629 5
+4 @x 842 9
+5 @x 1245 4
+6 @x 2136 3
+7 @x 1425 12
+8 @x 235 24
+9 @x 318 15
+10 @x 425 32
+11 @x 1208 25
+12 "Setiap kotak" bermaksud darab. || "Each box" means multiply. ; @x 125 24
+13 "Setiap bas" bermaksud darab. || "Each bus" means multiply. ; @x 48 35
+14 "Setiap baris" bermaksud darab. || "Each row" means multiply. ; @x 215 18
+15 @x 640 50
+16 Kira setiap ayat: 326 × 14 = 4 564. || Work out each sentence: 326 × 14 = 4 564. ; @x 326 14
+17 @x 1500 20
+18 "Setiap hari, dalam 30 hari" bermaksud darab. || "Every day, for 30 days" means multiply. ; @x 175 30
+19 "Setiap dulang" bermaksud darab. || "Each tray" means multiply. ; @x 325 40
+## t4_masa_waktu
+0 1 jam = 60 minit || 1 hour = 60 minutes ; 3 × 60 = 180 minit || 3 × 60 = 180 minutes ; 180 + 25 = 205 minit || 180 + 25 = 205 minutes
+1 Bahagi dengan 60. || Divide by 60. ; 240 ÷ 60 = 4 jam || 240 ÷ 60 = 4 hours
+2 8:35 + 25 minit = 9:00 || 8:35 + 25 minutes = 9:00 ; 45 − 25 = 20 minit lagi → 9:20 pagi || 45 − 25 = 20 more minutes → 9:20 am
+3 4:50 + 10 minit = 5:00 || 4:50 + 10 minutes = 5:00 ; 30 − 10 = 20 minit lagi → 5:20 petang || 30 − 10 = 20 more minutes → 5:20 pm
+4 11:45 + 15 minit = 12:00 || 11:45 + 15 minutes = 12:00 ; 25 − 15 = 10 minit lagi → 12:10 tengah hari || 25 − 15 = 10 more minutes → 12:10 noon
+5 7:40 → 8:40 = 1 jam || 7:40 → 8:40 = 1 hour ; 8:40 → 9:10 = 30 minit || 8:40 → 9:10 = 30 minutes ; Jumlah: 1 jam 30 minit || Total: 1 hour 30 minutes
+6 2:15 → 3:15 = 1 jam || 2:15 → 3:15 = 1 hour ; 3:15 → 4:05 = 50 minit || 3:15 → 4:05 = 50 minutes ; Jumlah: 1 jam 50 minit || Total: 1 hour 50 minutes
+7 Malam: tambah 12 pada jam. || pm: add 12 to the hour. ; 9 + 12 = 21 → 21:30
+8 Pagi: jam kekal, tambah 0 di depan. || am: keep the hour, put a 0 in front. ; 6:45 pagi → 06:45 || 6:45 am → 06:45
+9 Jam lebih daripada 12: tolak 12. || Hour more than 12: take away 12. ; 15 − 12 = 3 → 3:20 petang || 15 − 12 = 3 → 3:20 pm
+10 Jam lebih daripada 12: tolak 12. || Hour more than 12: take away 12. ; 23 − 12 = 11 → 11:15 malam || 23 − 12 = 11 → 11:15 pm
+11 8:25 → 10:25 = 2 jam || 8:25 → 10:25 = 2 hours ; 10:25 → 10:55 = 30 minit || 10:25 → 10:55 = 30 minutes ; Jumlah: 2 jam 30 minit || Total: 2 hours 30 minutes
+12 5:15 + 1 jam = 6:15 || 5:15 + 1 hour = 6:15 ; 6:15 + 45 minit: 15 + 45 = 60 minit = 1 jam || 6:15 + 45 minutes: 15 + 45 = 60 minutes = 1 hour ; Jadi 7:00 malam || So 7:00 pm
+13 1 jam = 60 minit || 1 hour = 60 minutes ; 5 × 60 = 300 minit || 5 × 60 = 300 minutes
+14 1 minit = 60 saat || 1 minute = 60 seconds ; 2 × 60 = 120 saat || 2 × 60 = 120 seconds
+15 7:10 + 1 jam = 8:10 || 7:10 + 1 hour = 8:10 ; 8:10 + 35 minit: 10 + 35 = 45 → 8:45 malam || 8:10 + 35 minutes: 10 + 35 = 45 → 8:45 pm
+16 9:00 → 11:00 = 2 jam || 9:00 → 11:00 = 2 hours ; 11:00 → 11:30 = 30 minit || 11:00 → 11:30 = 30 minutes ; Jumlah: 2 jam 30 minit || Total: 2 hours 30 minutes
+17 1 jam = 60 minit, jadi 2 jam = 2 × 60 = 120 minit. || 1 hour = 60 minutes, so 2 hours = 2 × 60 = 120 minutes.
+18 1:50 + 2 jam = 3:50 || 1:50 + 2 hours = 3:50 ; 3:50 + 25 minit: 50 + 25 = 75 minit = 1 jam 15 minit || 3:50 + 25 minutes: 50 + 25 = 75 minutes = 1 hour 15 minutes ; Jadi 4:15 petang || So 4:15 pm
+19 9:30 malam → 12:00 tengah malam = 2 jam 30 minit || 9:30 pm → 12:00 midnight = 2 hours 30 minutes ; 12:00 → 6:00 pagi = 6 jam || 12:00 → 6:00 am = 6 hours ; 2 jam 30 minit + 6 jam = 8 jam 30 minit || 2 h 30 min + 6 h = 8 hours 30 minutes
+## t4_nombor_bulat
+0 568 214: 5 ratus ribu, 6 puluh ribu, 8 ribu, 2 ratus, 1 puluh, 4 sa || 568 214: 5 hundred thousands, 6 ten thousands, 8 thousands, 2 hundreds, 1 ten, 4 ones ; Digit 6 di tempat puluh ribu. || The 6 is in the ten thousands place.
+1 483 721: 8 di tempat puluh ribu. || 483 721: the 8 is in the ten thousands place. ; Nilai digit 8 = 8 × 10 000 = 80 000 || Value of the 8 = 8 × 10 000 = 80 000
+2 Enam ratus tujuh puluh lapan ribu = 678 000 || Six hundred and seventy-eight thousand = 678 000 ; Tiga ratus sembilan belas = 319 || Three hundred and nineteen = 319 ; 678 000 + 319 = 678 319
+3 904 215 = 904 ribu + 215 || 904 215 = 904 thousand + 215 ; Sembilan ratus empat ribu dua ratus lima belas || Nine hundred and four thousand two hundred and fifteen
+4 705 482 = 7 ratus ribu + 0 puluh ribu + 5 ribu + 4 ratus + 8 puluh + 2 sa || 705 482 = 7 hundred thousands + 0 ten thousands + 5 thousands + 4 hundreds + 8 tens + 2 ones ; 700 000 + 5 000 + 400 + 80 + 2
+5 Bandingkan digit ratus ribu dahulu, kemudian puluh ribu. || Compare the hundred thousands first, then the ten thousands. ; Paling besar: 599 124 || Biggest: 599 124
+6 Bandingkan dari kiri: ratus ribu, puluh ribu, ribu, ratus … || Compare from the left: hundred thousands, ten thousands, thousands, hundreds … ; 214 356 < 214 365 < 214 536 < 215 346
+7 Bandingkan dari kiri: ratus ribu, puluh ribu, ribu … || Compare from the left: hundred thousands, ten thousands, thousands … ; 731 520 > 731 250 > 713 520 > 703 521
+8 Lihat digit ribu: 8. 5 atau lebih → bundar ke atas. || Look at the thousands digit: 8. 5 or more → round up. ; 248 735 → 250 000
+9 Lihat digit puluh ribu: 8. 5 atau lebih → bundar ke atas. || Look at the ten thousands digit: 8. 5 or more → round up. ; 683 249 → 700 000
+10 Pola bertambah 5 000: 125 000, 130 000, 135 000 || The pattern goes up by 5 000: 125 000, 130 000, 135 000 ; 135 000 + 5 000 = 140 000
+11 559 999 ada 55 puluh ribu, 560 000 ada 56. || 559 999 has 55 ten thousands, 560 000 has 56. ; 559 999 < 560 000
+12 Nombor selepas = tambah 1. || The number after = add 1. ; 899 999 + 1 = 900 000
+13 Nombor sebelum = tolak 1. || The number before = take away 1. ; 500 000 − 1 = 499 999
+14 456 789 dan 456 879: sama hingga ribu (456). || 456 789 and 456 879: the same up to the thousands (456). ; Ratus: 7 < 8, jadi 456 789 < 456 879 || Hundreds: 7 < 8, so 456 789 < 456 879
+15 400 000 + 20 000 + 800 + 50 + 6 = 420 856
+16 918 364: 9 ratus ribu, 1 puluh ribu, 8 ribu … || 918 364: 9 hundred thousands, 1 ten thousand, 8 thousands … ; Digit tempat ribu ialah 8. || The thousands digit is 8.
+17 Beza = besar − kecil || Difference = big − small ; @- 654321 123456
+18 800 001 ada 8 ratus ribu, 799 999 ada 7. || 800 001 has 8 hundred thousands, 799 999 has 7. ; 800 001 > 799 999
+19 345 999, 346 000, 346 001 ; Di antara 345 999 dan 346 001 ialah 346 000. || Between 345 999 and 346 001 is 346 000.
+## t4_pecahan
+0 8 bahagian → penyebut 8. Diwarnakan 3 → pengangka 3. || 8 parts → bottom 8. Coloured 3 → top 3. ; 3/8
+1 Pecahan wajar: pengangka lebih kecil daripada penyebut. || Proper fraction: the top is smaller than the bottom. ; 4 < 5 → 4/5 wajar || 4 < 5 → 4/5 is proper
+2 Pecahan tak wajar: pengangka lebih besar daripada penyebut. || Improper fraction: the top is bigger than the bottom. ; 7 > 4 → 7/4 tak wajar || 7 > 4 → 7/4 is improper
+3 Bahagi pengangka dengan penyebut. || Divide the top by the bottom. ; 8 ÷ 4 = 2
+4 Bahagi: 7 ÷ 3 = 2 baki 1 || Divide: 7 ÷ 3 = 2 remainder 1 ; Nombor bulat 2, baki 1 jadi pengangka: 2 ¹⁄₃ || Whole number 2, remainder 1 becomes the top: 2 ¹⁄₃
+5 Darab nombor bulat dengan penyebut: 3 × 5 = 15 || Multiply the whole number by the bottom: 3 × 5 = 15 ; Tambah pengangka: 15 + 1 = 16 → 16/5 || Add the top: 15 + 1 = 16 → 16/5
+6 Darab atas dan bawah dengan 2. || Multiply top and bottom by 2. ; 1/2 = (1×2)/(2×2) = 2/4
+7 Darab atas dan bawah dengan 2. || Multiply top and bottom by 2. ; 3/5 = (3×2)/(5×2) = 6/10
+8 Penyebut sama (5), bandingkan pengangka: 3 > 2. || Same bottom (5), compare the tops: 3 > 2. ; 3/5 lebih besar daripada 2/5 || 3/5 is bigger than 2/5
+9 Penyebut sama (8), cari pengangka paling kecil: 3. || Same bottom (8), find the smallest top: 3. ; 3/8 < 5/8 < 6/8 < 7/8
+10 Tukar ke suku: 1/4, 1/2 = 2/4, 3/4, 1 = 4/4 || Change to quarters: 1/4, 1/2 = 2/4, 3/4, 1 = 4/4 ; 1/4 < 1/2 < 3/4 < 1
+11 Penyebut sama: tambah pengangka sahaja. || Same bottom: add only the tops. ; 2 + 3 = 5 → 5/7
+12 Penyebut sama: tolak pengangka sahaja. || Same bottom: subtract only the tops. ; 5 − 2 = 3 → 3/9
+13 Satu kek = 8/8. Makan 3/8. || One cake = 8/8. Ate 3/8. ; 8/8 − 3/8 = 5/8
+14 10 bahagian → penyebut 10. Makan 4 → pengangka 4. || 10 parts → bottom 10. Ate 4 → top 4. ; 4/10
+15 Penyebut sama: tambah pengangka sahaja. || Same bottom: add only the tops. ; 1 + 4 = 5 → 5/6
+16 Penyebut sama: tolak pengangka sahaja. || Same bottom: subtract only the tops. ; 7 − 5 = 2 → 2/8
+17 Penyebut sama: tambah pengangka: 2 + 1 = 3. || Same bottom: add the tops: 2 + 1 = 3. ; 2/5 + 1/5 = 3/5
+18 Penyebut = nombor bawah. || Denominator = the bottom number. ; 9/12 → 12
+19 Pengangka sama dengan penyebut = satu penuh. || Top equals bottom = one whole. ; 5/5 = 1
+## t4_perpuluhan
+0 45.78: 7 di tempat pertama selepas titik. || 45.78: the 7 is in the first place after the point. ; Tempat pertama = persepuluh. || The first place = tenths.
+1 23.54: 5 di tempat persepuluh. || 23.54: the 5 is in the tenths place. ; 5 × 0.1 = 0.5
+2 6.4 → enam, perpuluhan, empat || 6.4 → six, point, four ; 6.4 = Enam perpuluhan empat || 6.4 = Six point four
+3 3 + 0.8 = 3.8
+4 Bandingkan nombor bulat dahulu, kemudian persepuluh. || Compare the whole numbers first, then the tenths. ; Paling besar: 5.42 || Biggest: 5.42
+5 Bandingkan nombor bulat dahulu, kemudian persepuluh. || Compare the whole numbers first, then the tenths. ; Paling kecil: 7.03 || Smallest: 7.03
+6 Nombor bulat sama (2). Bandingkan persepuluh, kemudian perseratus. || Same whole number (2). Compare tenths, then hundredths. ; 2.34 < 2.43 < 2.54 < 2.64
+7 Lihat digit perseratus: 6. 5 atau lebih → bundar ke atas. || Look at the hundredths digit: 6. 5 or more → round up. ; 8.46 → 8.5
+8 Lihat digit persepuluh: 8. 5 atau lebih → bundar ke atas. || Look at the tenths digit: 8. 5 or more → round up. ; 12.84 → 13
+9 @+ 4.25 2.34
+10 @- 9.80 4.25
+11 @x 3.6 4
+12 @/ 8.4 2
+13 Baki = asal − dipotong || Left = at first − cut off ; @- 5.8 2.3
+14 Jumlah = epal + oren || Total = apples + oranges ; @+ 2.5 1.8
+15 Baki = asal − diminum || Left = at first − drunk ; @- 1.5 0.7
+16 Kira setiap ayat: 7.25 + 1.35 = 8.60. || Work out each sentence: 7.25 + 1.35 = 8.60. ; @+ 7.25 1.35
+17 Pola bertambah 0.5: 2.5, 3.0, 3.5 || The pattern goes up by 0.5: 2.5, 3.0, 3.5 ; 3.5 + 0.5 = 4.0
+18 0.75 = 75 perseratus || 0.75 = 75 hundredths ; 0.75 = 75/100
+19 6.49 < 6.50 < 6.51 ; Jawapan: 6.50 || Answer: 6.50
+## t4_tambah
+0 @+ 245678 123456
+1 @+ 468215 231684
+2 @+ 725410 154389
+3 @+ 356742 241258
+4 @+ 809125 90875
+5 @+ 638429 215360
+6 @+ 432567 198765
+7 @+ 157843 542156
+8 @+ 623154 176846
+9 @+ 385249 204751
+10 @+ 245000 186000 79000
+11 @+ 128456 237891 132109
+12 @? 368745 + _ = 700000
+13 @? _ + 245680 = 600000
+14 "Diterima" bermaksud bertambah, jadi tambah. || "Received" means more, so add. ; @+ 235468 124375
+15 Jumlah = Kilang A + Kilang B || Total = Factory A + Factory B ; @+ 425630 214290
+16 "Menerima lagi" bermaksud tambah. || "Receives more" means add. ; @+ 185450 214875
+17 @+ 560128 128452 211420
+18 Kira setiap ayat: 456 789 + 123 111 = 579 900. || Work out each sentence: 456 789 + 123 111 = 579 900. ; @+ 456789 123111
+19 Jumlah = lelaki + perempuan + murid baharu || Total = boys + girls + new pupils ; @+ 1245 1368 387
+## t4_tolak
+0 @- 685432 243218
+1 @- 900000 356789
+2 @- 742865 218347
+3 @- 561240 185630
+4 @- 804562 294158
+5 @- 700000 258429
+6 @- 536781 124693
+7 @- 630250 218945
+8 @- 999999 456789
+9 @- 850430 349215
+10 @? 623785 − _ = 412560
+11 @? _ − 235680 = 412320
+12 Masih ada = semua − dipinjam || Still there = all − borrowed ; @- 685420 243175
+13 Masih tinggal = semua − dihantar || Still left = all − sent ; @- 950000 428650
+14 Baki = asal − dijual || Left = at first − sold ; @- 735680 218945
+15 "Beza" bermaksud nombor besar − nombor kecil. || "Difference" means big number − small number. ; @- 845620 328475
+16 Kira setiap ayat: 724 815 − 213 604 = 511 211. || Work out each sentence: 724 815 − 213 604 = 511 211. ; @- 724815 213604
+17 Tidak menyertai = semua − menyertai || Did not go = all − went ; @- 2860 485
+18 Baki = dituai − dijual || Left = picked − sold ; @- 8250 3685
+19 Baki = wang ada − harga || Change = money you have − price ; @rm- 9850 4675
+## t4_ukuran_sukatan
+0 Jalan raya sangat panjang → kilometer (km). || A road is very long → kilometres (km).
+1 1 km = 1 000 m || 1 km = 1 000 m ; 4 × 1 000 = 4 000 m
+2 3 m = 300 cm ; 300 + 25 = 325 cm
+3 8 m = 800 cm, 2 m 75 cm = 275 cm ; 800 − 275 = 525 cm ; 525 cm = 5 m 25 cm
+4 Tukar ke unit sama: 1 km = 1 000 m. || Change to the same unit: 1 km = 1 000 m. ; 1 km paling panjang. || 1 km is the longest.
+5 Lori sangat berat → tan. || A lorry is very heavy → tonnes.
+6 1 kg = 1 000 g || 1 kg = 1 000 g ; 5 × 1 000 = 5 000 g
+7 Dua karung: 25 kg × 2 || Two sacks: 25 kg × 2 ; 25 × 2 = 50 kg
+8 4 bungkus: 2 kg × 4 || 4 packs: 2 kg × 4 ; 2 × 4 = 8 kg
+9 1 L = 1 000 mℓ, jadi bahagi dengan 1 000. || 1 L = 1 000 mℓ, so divide by 1 000. ; 7 500 ÷ 1 000 = 7.5 L
+10 Baki = asal − digunakan || Left = at first − used ; 12 L − 5 L = 7 L
+11 1 L = 1 000 mℓ || 1 L = 1 000 mℓ ; 2 × 1 000 = 2 000 mℓ
+12 "Ditambah lagi" bermaksud tambah. || "Added more" means plus. ; 18 L + 7 L = 25 L
+13 Tukar ke gram untuk banding: 1 kg = 1 000 g. || Change to grams to compare: 1 kg = 1 000 g. ; 1 kg paling berat. || 1 kg is the heaviest.
+14 Tukar ke gram untuk banding. || Change to grams to compare. ; 250 g paling ringan. || 250 g is the lightest.
+15 m: 6 + 3 = 9, cm: 40 + 55 = 95 || m: 6 + 3 = 9, cm: 40 + 55 = 95 ; 9 m 95 cm
+16 kg: 4 + 2 = 6, g: 500 + 750 = 1 250 g || kg: 4 + 2 = 6, g: 500 + 750 = 1 250 g ; 1 250 g = 1 kg 250 g ; 6 kg + 1 kg 250 g = 7 kg 250 g
+17 1 L = 1 000 mℓ
+18 Baki = asal − dikeluarkan || Left = at first − taken out ; 35 L − 12 L = 23 L
+19 Jumlah = pagi + petang || Total = morning + evening ; 2 km + 3 km = 5 km
+## t4_wang
+0 Baki = wang dibayar − harga || Change = money paid − price ; @rm- 50.00 28.50
+1 @rm+ 45.80 32.40
+2 Jumlah = beras + minyak || Total = rice + oil ; @rm+ 42.90 35.60
+3 Baki = wang ada − harga || Change = money you have − price ; @rm- 120.00 68.90
+4 8 batang: darab harga dengan 8. || 8 pencils: multiply the price by 8. ; RM2.50 × 8 = RM20.00
+5 12 buku: darab harga dengan 12. || 12 books: multiply the price by 12. ; RM15 × 12 = RM180
+6 @rm+ 125.40 234.60
+7 @rm/ 540 9
+8 Jumlah = basikal + topi keledar || Total = bicycle + helmet ; @rm+ 850.00 125.00
+9 Belanja: RM48.70 + RM15.30 = RM64.00 || Spent: RM48.70 + RM15.30 = RM64.00 ; Baki: RM95.00 − RM64.00 = RM31.00 || Left: RM95.00 − RM64.00 = RM31.00
+10 @rm+ 215.80 184.20
+11 Jumlah = Isnin + Selasa || Total = Monday + Tuesday ; @rm+ 2350.00 1875.00
+12 Baki = wang ada − harga || Change = money you have − price ; @rm- 500.00 285.50
+13 Jumlah = barang dapur + buah-buahan || Total = groceries + fruit ; @rm+ 135.60 78.40
+14 25 tiket: darab harga dengan 25. || 25 tickets: multiply the price by 25. ; @rmx 18 25
+15 "Dibahagikan sama rata" bermaksud bahagi. || "Shared equally" means divide. ; @rm/ 960 12
+16 Kira setiap ayat: RM45.60 + RM24.40 = RM70.00. || Work out each sentence: RM45.60 + RM24.40 = RM70.00. ; @rm+ 45.60 24.40
+17 35 helai: darab harga dengan 35. || 35 shirts: multiply the price by 35. ; @rmx 48 35
+18 Jumlah = komputer + pencetak || Total = computer + printer ; @rm+ 2450.00 650.00
+19 Belanja: RM725.00 + RM55.00 = RM780.00 || Spent: RM725.00 + RM55.00 = RM780.00 ; Baki: RM1 000.00 − RM780.00 = RM220.00 || Left: RM1 000.00 − RM780.00 = RM220.00

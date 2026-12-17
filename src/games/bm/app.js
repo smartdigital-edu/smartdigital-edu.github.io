@@ -112,6 +112,17 @@ export default function start(root) {
     go('year');
   }
 
+  /** A tile's inside: the emoji at the end of a label becomes a big icon on top. */
+  function tile(label, num) {
+    const m = label.match(/^(.*?)\s*(\p{Extended_Pictographic}\uFE0F?)\s*$/u);
+    const text = m ? m[1] : label; const icon = m ? m[2] : '';
+    return [
+      num ? el('span.bm-tile-num', {}, String(num)) : el('span.bm-tile-icon', { 'aria-hidden': 'true' }, icon),
+      el('span.bm-tile-label', {}, num ? `${text.replace(/\s*\d+$/, '')}` : text),
+      num && icon ? el('span.bm-tile-badge', { 'aria-hidden': 'true' }, icon) : null,
+    ];
+  }
+
   /* ---------- Tahun 1–6 ---------- */
   function renderYear() {
     render(
@@ -125,7 +136,7 @@ export default function start(root) {
           store.set(yearKey(), y);
           go('home');
         },
-      }, T(`year_${y}`)))),
+      }, tile(T(`year_${y}`), y)))),
       el('br'),
       el('button.bm-action-btn.home-btn', { type: 'button', onclick: () => { playClickSound(); go('profiles'); } }, T('switch_prof_btn')),
     );
@@ -151,7 +162,7 @@ export default function start(root) {
           quiz = { topicId: tp.id };
           go('count');
         },
-      }, lang() === 'ms' ? tp.nameMs : tp.nameEn))),
+      }, tile(lang() === 'ms' ? tp.nameMs : tp.nameEn)))),
     );
   }
 
@@ -189,12 +200,24 @@ export default function start(root) {
     }, el('span', {}, T('next_q_btn')), ' ➔');
     const scoreNode = el('span', {}, String(quiz.score));
     const feedback = el('div.bm-feedback', { role: 'status' });
+    const howBox = el('div.bm-how', { hidden: true });
     const showFeedback = () => {
       const { ok } = quiz.answered;
       feedback.className = `bm-feedback ${ok ? 'ok' : 'no'}`;
       clear(feedback).append(ok ? T('correct_msg') : el('span', {}, `❌ ${T('wrong_msg')} `, el('strong', {}, answerText(q))));
       next.style.display = 'inline-block';
     };
+    /** After answering (right or wrong): the working steps, and the card drops the keypad etc. */
+    const showHow = () => {
+      card()?.classList.add('bm-answered');
+      if (!q.how?.length) return;
+      // The right / wrong line sits on top of the steps, in one box.
+      if (feedback.textContent) { howBox.classList.add(quiz.answered.ok ? 'ok' : 'no'); howBox.append(feedback); }
+      howBox.append(el('div.bm-how-title', {}, T('how_title')), el('ol', {}, q.how.map((step) => el('li', {}, step))));
+      howBox.hidden = false;
+      requestAnimationFrame(() => next.scrollIntoView?.({ block: 'nearest' }));
+    };
+    const card = () => howBox.closest('.bm-card');
     /** Every answer type ends here once: right or wrong, sound, score. */
     const done = (ok, extra = {}) => {
       if (quiz.answered != null) return;
@@ -203,6 +226,7 @@ export default function start(root) {
       area.lock?.();
       if (q.type !== 'mc') showFeedback();
       else next.style.display = 'inline-block';
+      showHow();
     };
     const area = answerArea(q, done);
     render(
@@ -214,6 +238,7 @@ export default function start(root) {
       q.visual ? visual(q.visual) : null,
       area.node,
       feedback,
+      howBox,
       el('div.bm-quiz-action-container', {},
         next,
         el('button.bm-action-btn.home-btn', {
@@ -221,7 +246,7 @@ export default function start(root) {
           onclick: () => { playClickSound(); if (confirm(T('quit_confirm'))) go('home'); },
         }, T('menu_btn'))),
     );
-    if (quiz.answered != null) { area.lock?.(quiz.answered); if (q.type !== 'mc') showFeedback(); else next.style.display = 'inline-block'; }
+    if (quiz.answered != null) { area.lock?.(quiz.answered); if (q.type !== 'mc') showFeedback(); else next.style.display = 'inline-block'; showHow(); }
   }
 
   async function finishQuiz() {

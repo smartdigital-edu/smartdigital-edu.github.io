@@ -10,7 +10,7 @@ import { setLang as setCoreLang } from '../../core/i18n/index.js';
 
 export const TEXT = {
   ms: {
-    app_title: 'Bijak Math - Sekolah Rendah KSSR',
+    app_title: 'Minda Math - Sekolah Rendah KSSR',
     nav_home: '📚 Halaman Utama',
     nav_profile: '👤 Profil Pelajar',
     nav_scores: '🏆 Rekod Skor',
@@ -76,6 +76,7 @@ export const TEXT = {
     lang_other: 'English',
     year_1: 'Tahun 1 🎒', year_2: 'Tahun 2 ✏️', year_3: 'Tahun 3 📐', year_4: 'Tahun 4 🧮', year_5: 'Tahun 5 📈', year_6: 'Tahun 6 🎓',
     check_btn: 'Semak ✔',
+    how_title: '🧮 Cara kira',
     clear_btn: 'Padam 🧽',
     correct_msg: 'Betul! Syabas! 🎉',
     wrong_msg: 'Jawapan yang betul:',
@@ -89,7 +90,7 @@ export const TEXT = {
     shade_hint: 'Tekan bahagian rajah untuk mewarnakannya.',
   },
   en: {
-    app_title: 'Smart Math - Primary School KSSR',
+    app_title: 'Minda Math - Primary School KSSR',
     nav_home: '📚 Home Page',
     nav_profile: '👤 Student Profile',
     nav_scores: '🏆 Score Records',
@@ -155,6 +156,7 @@ export const TEXT = {
     lang_other: 'Bahasa Melayu',
     year_1: 'Year 1 🎒', year_2: 'Year 2 ✏️', year_3: 'Year 3 📐', year_4: 'Year 4 🧮', year_5: 'Year 5 📈', year_6: 'Year 6 🎓',
     check_btn: 'Check ✔',
+    how_title: '🧮 How to work it out',
     clear_btn: 'Clear 🧽',
     correct_msg: 'Correct! Well done! 🎉',
     wrong_msg: 'The right answer:',
@@ -234,8 +236,8 @@ export const LOGO = 'images/bijakmath/logo.webp';
  */
 export function frame({ menu = null }, ...content) {
   const sidebar = el('div.bm-sidebar', {},
-    el('div.bm-sidebar-logo', {}, el('img', { src: LOGO, alt: 'Logo Bijak Math' })),
-    el('div.bm-sidebar-title', {}, 'Bijak Math'),
+    el('div.bm-sidebar-logo', {}, el('img', { src: LOGO, alt: 'Logo Minda Math' })),
+    el('div.bm-sidebar-title', {}, 'Minda Math'),
     el('div.bm-sidebar-subtitle', {}, 'Sekolah Rendah KSSR'),
     menu ? el('ul.bm-nav-menu', {}, menu.map((m) => el(`li.bm-nav-item${m.cls ? `.${m.cls}` : ''}${m.active ? '.active' : ''}`, {
       role: 'button', tabindex: '0',
