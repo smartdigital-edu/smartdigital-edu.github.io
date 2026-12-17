@@ -9,6 +9,7 @@ import { APPS } from './src/apps/meta.js';
  *   APP=kiddora vite build      -> dist/kiddora
  *   APP=grammarhub vite build   -> dist/grammarhub
  *   APP=kiddyreads vite build   -> dist/kiddyreads
+ *   APP=bijakmath vite build    -> dist/bijakmath
  * `base: './'` keeps every URL relative so the output works under any
  * GitHub Pages sub-path (e.g. /KIDDORA/ or /Grammarhub./).
  */
@@ -97,6 +98,10 @@ export default defineConfig(({ mode }) => {
             for (const e of readdirSync(join(dir, 'images', 'kiddora'))) if (!['kd', 'activities'].includes(e)) rmSync(join(dir, 'images', 'kiddora', e), { recursive: true, force: true });
             for (const e of readdirSync(join(dir, 'audio', 'kiddora'))) if (e !== 'reads') rmSync(join(dir, 'audio', 'kiddora', e), { recursive: true, force: true });
             rmSync(join(dir, 'images', 'grammarhub'), { recursive: true, force: true });
+          }
+          // Bijak Math has only its own logo and background (images/bijakmath).
+          if (app === 'bijakmath') {
+            for (const d of [['images', 'kiddora'], ['images', 'grammarhub'], ['audio', 'kiddora']]) rmSync(join(dir, ...d), { recursive: true, force: true });
           }
         },
       },

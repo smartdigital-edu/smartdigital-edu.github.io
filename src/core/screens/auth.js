@@ -51,6 +51,8 @@ export function loginScreen() {
   el('a.btn.whatsapp', { href: whatsappLink(`Hi ${session.app.name}, I need access.`), target: '_blank', rel: 'noopener' },
     el('span.btn-icon', { 'aria-hidden': 'true' }, '💬'), t('login.contact')));
 
+  // An app can bring its own login page (Bijak Math: a copy of its original card).
+  if (session.app.loginScreen) { show(session.app.loginScreen({ email, pass, msg, setMsg, onsubmit, submit })); return; }
   if (session.app.readsLogin) { show(readsLogin({ email, pass, msg, setMsg, onsubmit })); return; }
   if (session.app.id === 'kiddora') { show(kiddoraLogin({ email, pass, msg, setMsg, onsubmit })); return; }
   // Grammar Hub keeps the original site's login card.
