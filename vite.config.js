@@ -99,9 +99,12 @@ export default defineConfig(({ mode }) => {
             writeFileSync(join(old, 'sw.js'), `// ${meta.name} moved to ${to}: remove the old copy and send open pages there.
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil((async () => {
+  await self.clients.claim();
   for (const k of await caches.keys()) if (k.startsWith(${JSON.stringify(oldPrefix)})) await caches.delete(k);
+  const target = new URL(${JSON.stringify(to)}, self.registration.scope).href;
+  // Move open pages first (a worker can only navigate pages it controls), then remove itself.
+  for (const c of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) await c.navigate(target + new URL(c.url).hash).catch(() => {});
   await self.registration.unregister();
-  for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(new URL(${JSON.stringify(to)}, self.registration.scope).href + new URL(c.url).hash);
 })()));
 self.addEventListener('fetch', (event) => { if (event.request.mode === 'navigate') event.respondWith(Response.redirect(new URL(${JSON.stringify(to)}, self.registration.scope).href, 302)); });
 `);
