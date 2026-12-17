@@ -1,0 +1,246 @@
+## t1_masa_waktu
+0 Isnin, Selasa, Rabu, Khamis, Jumaat, Sabtu, Ahad || Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday ; Kira: ada 7 hari. || Count them: 7 days.
+1 Susunan hari: Ahad, Isnin, Selasa, … || Order of days: Sunday, Monday, Tuesday, … ; Selepas Isnin ialah Selasa. || After Monday comes Tuesday.
+2 Susunan hari: … Rabu, Khamis, Jumaat … || Order of days: … Wednesday, Thursday, Friday … ; Sebelum Jumaat ialah Khamis. || Before Friday comes Thursday.
+3 Januari, Februari, Mac, … hingga Disember. || January, February, March, … to December. ; Kira: ada 12 bulan. || Count them: 12 months.
+4 Susunan bulan: Februari, Mac, April … || Order of months: February, March, April … ; Selepas Mac ialah April. || After March comes April.
+5 Susunan bulan: … September, Oktober … || Order of months: … September, October … ; Sebelum Oktober ialah September. || Before October comes September.
+6 Jarum pendek pada 3, jarum panjang pada 12. || Short hand on 3, long hand on 12. ; 3:00 dibaca "pukul tiga". || 3:00 is read "three o'clock".
+7 Jarum pendek pada 8, jarum panjang pada 12. || Short hand on 8, long hand on 12. ; 8:00 dibaca "pukul lapan". || 8:00 is read "eight o'clock".
+8 12:00 → jarum pendek dan panjang sama-sama pada 12. || 12:00 → both hands point to 12. ; Dibaca "pukul dua belas". || Read as "twelve o'clock".
+9 Minggu bermula dengan Ahad: Ahad, Isnin, Selasa … || The week starts with Sunday: Sunday, Monday, Tuesday … ; Hari pertama ialah Ahad. || The first day is Sunday.
+10 Susunan hari: … Rabu, Khamis … || Order of days: … Wednesday, Thursday … ; Selepas Rabu ialah Khamis. || After Wednesday comes Thursday.
+11 Susunan hari: … Sabtu, Ahad … || Order of days: … Saturday, Sunday … ; Sebelum Ahad ialah Sabtu. || Before Sunday comes Saturday.
+12 Tahun bermula dengan Januari. || The year starts with January. ; Bulan pertama ialah Januari. || The first month is January.
+13 Tahun berakhir dengan Disember. || The year ends with December. ; Bulan terakhir (ke-12) ialah Disember. || The last (12th) month is December.
+14 Esok = hari selepas hari ini. || Tomorrow = the day after today. ; Selepas Selasa ialah Rabu. || After Tuesday comes Wednesday.
+15 Semalam = hari sebelum hari ini. || Yesterday = the day before today. ; Sebelum Sabtu ialah Jumaat. || Before Saturday comes Friday.
+16 Pagi = selepas matahari terbit hingga sebelum tengah hari. || Morning (am) = after sunrise, before noon. ; 8:00 pagi ialah waktu pagi. || 8:00 am is in the morning.
+17 Malam = selepas matahari terbenam. || Night (pm) = after sunset. ; 8:00 malam ialah waktu malam. || 8:00 pm is at night.
+18 Jam berputar 2 kali sehari: 12 + 12. || The clock goes round twice a day: 12 + 12. ; 12 + 12 = 24 jam || 12 + 12 = 24 hours
+19 Sejam kemudian = tambah 1 jam. || One hour later = add 1 hour. ; 6:00 + 1 jam = 7:00 || 6:00 + 1 hour = 7:00
+20 Jarum pendek bergerak perlahan dan menunjukkan jam. || The short hand moves slowly and shows the hour.
+21 Jarum panjang bergerak lebih laju dan menunjukkan minit. || The long hand moves faster and shows the minutes.
+22 Jarum panjang buat satu pusingan penuh dalam 1 jam. || The long hand goes round once in 1 hour. ; 12 angka × 5 minit = 60 minit || 12 numbers × 5 minutes = 60 minutes
+23 Susunan bulan: … April, Mei, Jun … || Order of months: … April, May, June … ; Selepas Mei ialah Jun. || After May comes June.
+24 Susunan bulan: … Julai, Ogos … || Order of months: … July, August … ; Sebelum Ogos ialah Julai. || Before August comes July.
+25 Kira: Januari (1), Februari (2), Mac (3), April (4), Mei (5), Jun (6), Julai (7), Ogos (8) || Count: January (1), February (2), March (3), April (4), May (5), June (6), July (7), August (8) ; Bulan kelapan ialah Ogos. || The eighth month is August.
+26 November → Disember → Januari || November → December → January ; Di antara November dan Januari ialah Disember. || Between November and January is December.
+27 Esok = hari selepas hari ini. || Tomorrow = the day after today. ; Selepas Khamis ialah Jumaat. || After Thursday comes Friday.
+28 Semalam = hari sebelum hari ini. || Yesterday = the day before today. ; Sebelum Isnin ialah Ahad. || Before Monday comes Sunday.
+29 Selasa → Rabu → Khamis || Tuesday → Wednesday → Thursday ; Di antara Selasa dan Khamis ialah Rabu. || Between Tuesday and Thursday is Wednesday.
+30 Sejam yang lalu = tolak 1 jam. || One hour ago = take away 1 hour. ; 9:00 − 1 jam = 8:00 || 9:00 − 1 hour = 8:00
+31 Jarum pendek pada 5 → jam 5. || Short hand on 5 → 5 o'clock. ; Jarum panjang pada 12 → tepat. Jadi pukul lima. || Long hand on 12 → exactly. So five o'clock.
+32 Waktu malam ialah masa untuk berehat. || Night time is for resting. ; Kita tidur pada waktu malam. || We sleep at night.
+33 Waktu pagi kita bangun dan bersiap. || In the morning we wake up and get ready. ; Kita bersarapan pada waktu pagi. || We have breakfast in the morning.
+34 Tengah hari ialah pertengahan hari. || Noon is the middle of the day. ; 12:00 tengah hari || 12:00 noon
+35 Januari (1), Februari (2) || January (1), February (2) ; Bulan kedua ialah Februari. || The second month is February.
+36 Januari (1), Februari (2), Mac (3), April (4), Mei (5), Jun (6) || January (1), February (2), March (3), April (4), May (5), June (6) ; Bulan keenam ialah Jun. || The sixth month is June.
+37 Kira 2 hari selepas Jumaat: Sabtu (1), Ahad (2). || Count 2 days after Friday: Saturday (1), Sunday (2). ; Jawapan: Ahad || Answer: Sunday
+38 Kira 2 hari sebelum Rabu: Selasa (1), Isnin (2). || Count 2 days before Wednesday: Tuesday (1), Monday (2). ; Jawapan: Isnin || Answer: Monday
+39 Jarum panjang pada 12 bermaksud 0 minit. || The long hand on 12 means 0 minutes. ; Jadi ia menunjukkan jam tepat. || So it shows the exact hour.
+## t1_nombor_bulat
+0 Nombor selepas = tambah 1. || The number after = add 1. ; 27 + 1 = 28
+1 Nombor sebelum = tolak 1. || The number before = take away 1. ; 45 − 1 = 44
+2 Bandingkan digit puluh dahulu: nombor dengan puluh paling besar ialah terbesar. || Compare the tens digit first: the most tens is the biggest. ; Terbesar: 85 || Biggest: 85
+3 Bandingkan digit puluh dahulu: nombor dengan puluh paling kecil ialah terkecil. || Compare the tens digit first: the fewest tens is the smallest. ; Terkecil: 13 || Smallest: 13
+4 64 = 6 puluh + 4 sa || 64 = 6 tens + 4 ones ; Digit puluh ialah 6. || The tens digit is 6.
+5 92 = 9 puluh + 2 sa || 92 = 9 tens + 2 ones ; Digit sa ialah 2, nilainya 2. || The ones digit is 2, its value is 2.
+6 Lebih besar daripada 71 = 72, 73, … || Bigger than 71 = 72, 73, … ; 72 > 71
+7 Lebih kecil daripada 39 = 38, 37, … || Smaller than 39 = 38, 37, … ; 38 < 39
+8 55, 56, 57 ; Di antara 55 dan 57 ialah 56. || Between 55 and 57 is 56.
+9 Menaik = dari kecil ke besar. || Ascending = from small to big. ; 22 < 23 < 24
+10 Menurun = dari besar ke kecil. || Descending = from big to small. ; 19 > 18 > 17
+11 lapan puluh = 80, tiga = 3 || eighty = 80, three = 3 ; 80 + 3 = 83
+12 Nombor genap berakhir dengan 0, 2, 4, 6 atau 8. || Even numbers end in 0, 2, 4, 6 or 8. ; 74 berakhir dengan 4, jadi genap. || 74 ends in 4, so it is even.
+13 Nombor ganjil berakhir dengan 1, 3, 5, 7 atau 9. || Odd numbers end in 1, 3, 5, 7 or 9. ; 49 berakhir dengan 9, jadi ganjil. || 49 ends in 9, so it is odd.
+14 Nombor sebelum = tolak 1. || The number before = take away 1. ; 100 − 1 = 99
+15 Nombor selepas = tambah 1. || The number after = add 1. ; 89 + 1 = 90
+16 Bandingkan digit puluh dahulu, kemudian digit sa. || Compare the tens first, then the ones. ; Lebih besar: 64 || Bigger: 64
+17 Bandingkan digit puluh dahulu, kemudian digit sa. || Compare the tens first, then the ones. ; Lebih kecil: 59 || Smaller: 59
+18 70 = 7 puluh + 0 sa || 70 = 7 tens + 0 ones ; Ada 7 puluh. || There are 7 tens.
+19 Pola bertambah 1: 61, 62, 63, 64, 65 || The pattern goes up by 1: 61, 62, 63, 64, 65 ; 62 + 1 = 63
+20 Nombor selepas = tambah 1. || The number after = add 1. ; 49 + 1 = 50
+21 Nombor sebelum = tolak 1. || The number before = take away 1. ; 80 − 1 = 79
+22 75 = 7 puluh + 5 sa || 75 = 7 tens + 5 ones ; Digit 7 di tempat puluh. || The 7 is in the tens place.
+23 38 = 3 puluh + 8 sa || 38 = 3 tens + 8 ones ; Nilai digit 3 = 3 × 10 = 30 || Value of the 3 = 3 × 10 = 30
+24 enam puluh = 60, tujuh = 7 || sixty = 60, seven = 7 ; 60 + 7 = 67
+25 94 = 90 + 4 ; 90 = sembilan puluh, 4 = empat → sembilan puluh empat || 90 = ninety, 4 = four → ninety-four
+26 Nombor genap berakhir dengan 0, 2, 4, 6 atau 8. || Even numbers end in 0, 2, 4, 6 or 8. ; 42 berakhir dengan 2, jadi genap. || 42 ends in 2, so it is even.
+27 Nombor ganjil berakhir dengan 1, 3, 5, 7 atau 9. || Odd numbers end in 1, 3, 5, 7 or 9. ; 55 berakhir dengan 5, jadi ganjil. || 55 ends in 5, so it is odd.
+28 88, 89, 90 ; Di antara 88 dan 90 ialah 89. || Between 88 and 90 is 89.
+29 Lebih besar daripada 85 = 86, 87, … || Bigger than 85 = 86, 87, … ; 86 > 85
+30 Lebih kecil daripada 20 = 19, 18, … || Smaller than 20 = 19, 18, … ; 19 < 20
+31 Cari digit puluh paling kecil. || Find the smallest tens digit. ; Paling kecil: 14 || Smallest: 14
+32 Cari digit puluh paling besar. || Find the biggest tens digit. ; Paling besar: 98 || Biggest: 98
+33 Menaik = dari kecil ke besar. || Ascending = from small to big. ; 45 < 46 < 47
+34 Menurun = dari besar ke kecil. || Descending = from big to small. ; 83 > 82 > 81
+35 53 = 5 puluh + 3 sa || 53 = 5 tens + 3 ones ; Ada 3 sa. || There are 3 ones.
+36 Pola bertambah 5: 35, 40, 45, 50, 55 || The pattern goes up by 5: 35, 40, 45, 50, 55 ; 40 + 5 = 45
+37 Pola berkurang 10: 90, 80, 70, 60, 50 || The pattern goes down by 10: 90, 80, 70, 60, 50 ; 80 − 10 = 70
+38 10 lebih = tambah 10. || 10 more = add 10. ; 34 + 10 = 44
+39 1 kurang = tolak 1. || 1 less = take away 1. ; 60 − 1 = 59
+## t1_pecahan
+0 ½: 1 daripada 2 bahagian sama besar. || ½: 1 out of 2 equal parts. ; Dibaca "satu per dua" (separuh). || Read as "one half".
+1 ¼: 1 daripada 4 bahagian sama besar. || ¼: 1 out of 4 equal parts. ; Dibaca "satu per empat" (suku). || Read as "one quarter".
+2 ¾: 3 daripada 4 bahagian sama besar. || ¾: 3 out of 4 equal parts. ; Dibaca "tiga per empat". || Read as "three quarters".
+3 Dibahagi 2 → penyebut 2. || Cut into 2 → bottom number 2. ; Satu bahagian = ½ || One part = ½
+4 Dibahagi 4 → penyebut 4. || Cut into 4 → bottom number 4. ; Satu bahagian = ¼ || One part = ¼
+5 Kek dibahagi 2 menghasilkan kepingan lebih besar daripada dibahagi 4. || A cake cut into 2 gives bigger pieces than one cut into 4. ; ½ > ¼
+6 Lebih banyak bahagian, lebih kecil setiap bahagian. || More parts means smaller pieces. ; ¼ < ½
+7 2 bahagian (atas) daripada 4 bahagian (bawah). || 2 parts (top) out of 4 parts (bottom). ; 2/4
+8 3 bahagian (atas) daripada 4 bahagian (bawah). || 3 parts (top) out of 4 parts (bottom). ; ¾
+9 Kek dipotong 4 → penyebut 4. Makan 1 → pengangka 1. || Cake cut into 4 → bottom 4. Ate 1 → top 1. ; ¼
+10 Dibahagi 2 → penyebut 2. Ambil 1 → pengangka 1. || Cut into 2 → bottom 2. Took 1 → top 1. ; ½
+11 3 bahagian dimakan daripada 4. || 3 parts eaten out of 4. ; ¾
+12 Separuh = 1 daripada 2 bahagian. || Half = 1 out of 2 parts. ; ½
+13 Satu suku = 1 daripada 4 bahagian. || One quarter = 1 out of 4 parts. ; ¼
+14 Penyebut (nombor bawah) = bilangan bahagian. || The bottom number = how many parts. ; ¼ → 4 bahagian || ¼ → 4 parts
+15 Penyebut (nombor bawah) = bilangan bahagian. || The bottom number = how many parts. ; ½ → 2 bahagian || ½ → 2 parts
+16 Tiga suku = 3 daripada 4 bahagian. || Three quarters = 3 out of 4 parts. ; ¾
+17 1 bahagian (atas) daripada 2 bahagian (bawah). || 1 part (top) out of 2 parts (bottom). ; ½
+18 1 bahagian (atas) daripada 4 bahagian (bawah). || 1 part (top) out of 4 parts (bottom). ; ¼
+19 Bandingkan: ¾ = 3 suku, ½ = 2 suku, ¼ = 1 suku. || Compare: ¾ = 3 quarters, ½ = 2 quarters, ¼ = 1 quarter. ; Paling besar: ¾ || Biggest: ¾
+20 Semua bahagian = satu keseluruhan. || All the parts = one whole. ; 2/2 = 4/4 = 1
+21 Nombor atas dalam pecahan dipanggil pengangka. || The top number is the numerator.
+22 Nombor bawah dalam pecahan dipanggil penyebut. || The bottom number is the denominator.
+23 2/4: ambil 2 daripada 4 bahagian = separuh. || 2/4: take 2 of 4 parts = half. ; 2/4 = ½
+24 4/4: semua 4 bahagian diambil. || 4/4: all 4 parts are taken. ; 4/4 = 1
+25 Suku = bahagi 4, ambil 1. || A quarter = cut into 4, take 1. ; Satu daripada empat || One out of four
+26 Separuh = bahagi 2, ambil 1. || A half = cut into 2, take 1. ; Satu daripada dua || One out of two
+27 Pengangka sama dengan penyebut = satu keseluruhan. || Top equals bottom = one whole. ; 2/2 = 1
+28 ½ + ½ = 1 (seluruh pizza dimakan) || ½ + ½ = 1 (the whole pizza is eaten) ; Baki = 1 − 1 = 0 || Left = 1 − 1 = 0
+29 Dipotong 4 → penyebut 4. Makan 2 → pengangka 2. || Cut into 4 → bottom 4. Ate 2 → top 2. ; 2/4
+30 Diwarnakan 3 daripada 4 bahagian. || Coloured 3 out of 4 parts. ; ¾
+31 Lipat dua = 2 bahagian sama besar. || Folded in two = 2 equal parts. ; Setiap bahagian = ½ (separuh) || Each part = ½ (one half)
+32 Lebih banyak bahagian, lebih kecil setiap bahagian. || More parts means smaller pieces. ; Paling kecil: ¼ || Smallest: ¼
+33 2 bahagian sama besar → setiap satu ialah ½. || 2 equal parts → each is ½. ; ½
+34 Satu keseluruhan = 4 suku. || One whole = 4 quarters. ; ¼ + ¼ + ¼ + ¼ = 1 → 4
+35 Satu keseluruhan = 2 separuh. || One whole = 2 halves. ; ½ + ½ = 1 → 2
+36 Satu pai = 4/4. Makan ¼. || One pie = 4/4. Ate ¼. ; 4/4 − 1/4 = ¾
+37 Satu epal = 2/2. Makan ½. || One apple = 2/2. Ate ½. ; 2/2 − 1/2 = ½
+38 ½ = 2/4. Pecahan ¼ hanya 1/4, bukan 2/4. || ½ = 2/4. The fraction ¼ is only 1/4, not 2/4. ; ¼ ≠ ½
+39 ¾ = 3 suku, ½ = 2 suku. || ¾ = 3 quarters, ½ = 2 quarters. ; 3 > 2, jadi ¾ lebih besar daripada ½ || 3 > 2, so ¾ is bigger than ½
+## t1_wang
+0 50 sen = RM0.50 (100 sen = RM1) || 50 sen = RM0.50 (100 sen = RM1)
+1 20 sen = RM0.20 (100 sen = RM1) || 20 sen = RM0.20 (100 sen = RM1)
+2 Wang kertas RM5 bernilai lima ringgit. || The RM5 note is worth five ringgit.
+3 50 sen + 20 sen = 70 sen
+4 10 sen + 5 sen = 15 sen
+5 RM1 + RM2 = RM3
+6 Baki = wang ada − harga || Change = money you have − price ; RM10 − RM4 = RM6
+7 Beli sebiji pemadam: bayar harganya. || Buy one eraser: pay its price. ; RM2 × 1 = RM2
+8 20 sen + 20 sen = 40 sen
+9 50 sen + 50 sen = 100 sen ; 100 sen = RM1.00
+10 Baki = wang ada − wang dibelanjakan || Left = money you had − money spent ; RM8 − RM3 = RM5
+11 RM5 + RM5 = RM10
+12 Baki = wang dibayar − harga || Change = money paid − price ; RM5 − RM4 = RM1
+13 10 sen + 20 sen = 30 sen ; 30 sen + 50 sen = 80 sen
+14 RM2 + RM6 = RM8
+15 Baki = wang ada − harga || Change = money you have − price ; RM9 − RM5 = RM4
+16 5 sen + 5 sen = 10 sen ; 10 sen + 10 sen = 20 sen
+17 RM10 + RM2 = RM12
+18 Beli 1 batang pensel: bayar harganya. || Buy 1 pencil: pay its price. ; RM3 × 1 = RM3
+19 Baki = wang ada − harga || Change = money you have − price ; RM7 − RM2 = RM5
+20 5 sen = RM0.05 (100 sen = RM1) || 5 sen = RM0.05 (100 sen = RM1)
+21 Wang kertas RM10 bernilai sepuluh ringgit. || The RM10 note is worth ten ringgit.
+22 Wang kertas RM1 berwarna biru. || The RM1 note is blue.
+23 Wang kertas RM5 berwarna hijau. || The RM5 note is green.
+24 Wang kertas RM10 berwarna merah. || The RM10 note is red.
+25 RM ialah singkatan bagi Ringgit Malaysia, mata wang Malaysia. || RM is short for Ringgit Malaysia, Malaysia's money.
+26 100 sen = RM1.00
+27 RM5 + RM1 = RM6
+28 20 sen + 10 sen = 30 sen
+29 50 sen + 20 sen = 70 sen ; 70 sen + 20 sen = 90 sen
+30 Baki = wang ada − harga || Change = money you have − price ; RM10 − RM7 = RM3
+31 2 buah pembaris: darab harga dengan 2. || 2 rulers: multiply the price by 2. ; RM1 × 2 = RM2
+32 Baki = wang dibayar − harga || Change = money paid − price ; 100 sen − 80 sen = 20 sen
+33 50 sen + 50 sen = 100 sen = RM1.00 ; Perlu 2 keping. || You need 2 coins.
+34 10 sen × 5 = 50 sen ; Perlu 5 keping. || You need 5 coins.
+35 RM2 + RM3 = RM5 ; RM5 + RM4 = RM9
+36 "Beri lagi" bermaksud tambah. || "Gives more" means add. ; RM6 + RM4 = RM10
+37 Wang diperlukan = harga − wang ada || Money needed = price − money you have ; RM8 − RM5 = RM3
+38 RM10 − RM8 = RM2
+39 Bandingkan nilai: RM5 paling besar antara pilihan. || Compare the values: RM5 is the biggest of the choices. ; RM5
+## t1_tambah
+0 @+ 3 5
+1 @+ 6 2
+2 @+ 9 4
+3 @+ 7 8
+4 @+ 10 6
+5 @+ 12 5
+6 @+ 14 3
+7 @+ 11 9
+8 @+ 15 7
+9 @+ 18 6
+10 @+ 20 9
+11 @+ 13 12
+12 @+ 21 15
+13 @+ 30 14
+14 @+ 25 18
+15 @+ 40 27
+16 @+ 33 16
+17 @+ 41 22
+18 @+ 50 19
+19 @+ 36 24
+20 @+ 8 7
+21 @+ 16 5
+22 @+ 19 8
+23 @+ 22 11
+24 @+ 24 13
+25 @+ 28 14
+26 @+ 32 15
+27 @+ 35 21
+28 @+ 38 17
+29 @+ 42 25
+30 @+ 44 18
+31 @+ 47 23
+32 @+ 52 16
+33 @+ 55 24
+34 @+ 58 27
+35 @+ 61 19
+36 @+ 63 28
+37 @+ 66 22
+38 @+ 71 15
+39 @+ 75 18
+## t1_tolak
+0 @- 8 3
+1 @- 10 4
+2 @- 15 7
+3 @- 12 5
+4 @- 18 9
+5 @- 20 6
+6 @- 17 8
+7 @- 25 10
+8 @- 30 12
+9 @- 27 9
+10 @- 35 14
+11 @- 42 15
+12 @- 50 18
+13 @- 63 21
+14 @- 70 25
+15 @- 81 30
+16 @- 94 42
+17 @- 100 36
+18 @- 76 24
+19 @- 59 17
+20 @- 9 5
+21 @- 14 6
+22 @- 16 9
+23 @- 22 8
+24 @- 28 13
+25 @- 33 11
+26 @- 38 16
+27 @- 45 19
+28 @- 48 23
+29 @- 54 27
+30 @- 57 15
+31 @- 65 28
+32 @- 68 34
+33 @- 73 29
+34 @- 78 35
+35 @- 84 39
+36 @- 87 43
+37 @- 91 38
+38 @- 96 45
+39 @- 99 53

@@ -21,11 +21,12 @@ export function originalQuestions(topicId, count, l = 'ms') {
     q: l === 'ms' ? item.qMs : item.qEn,
     options: l === 'ms' ? item.optionsMs : item.optionsEn,
     answer: item.answer,
+    how: l === 'ms' ? item.howMs : item.howEn, // "Cara kira" steps, shown after answering
   }));
   shuffleArray(pool);
   return pool.slice(0, Math.min(count, pool.length)).map((item) => {
     const opts = shuffleArray(item.options.map((text, i) => ({ text, isCorrect: i === item.answer })));
-    return { type: 'mc', text: item.q, options: opts.map((o) => o.text), answer: opts.findIndex((o) => o.isCorrect) };
+    return { type: 'mc', text: item.q, options: opts.map((o) => o.text), answer: opts.findIndex((o) => o.isCorrect), how: item.how };
   });
 }
 

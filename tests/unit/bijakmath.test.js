@@ -15,6 +15,9 @@ describe('Bijak Math question bank', () => {
         expect(q.optionsMs).toHaveLength(q.optionsEn.length);
         expect(q.answer).toBeGreaterThanOrEqual(0);
         expect(q.answer).toBeLessThan(q.optionsMs.length);
+        // Every original question has its "Cara kira" working in both languages.
+        expect(q.howMs?.length, `${tp.id}: ${q.qMs}`).toBeGreaterThan(0);
+        expect(q.howEn?.length, `${tp.id}: ${q.qEn}`).toBe(q.howMs.length);
       }
       total += qs.length;
     }
@@ -32,6 +35,8 @@ describe('Bijak Math question bank', () => {
     }
     expect(questionsFor('t6_masa_waktu', 20, 'en')).toHaveLength(15); // only 15 in that topic
     expect(questionsFor(id, 5, 'en')[0].text).toMatch(/[A-Za-z]/);
+    expect(questionsFor(id, 5, 'en')[0].how.join(' ')).toMatch(/[A-Za-z]/); // English working
+    expect(list[0].how.length).toBeGreaterThan(0);
   });
 });
 
