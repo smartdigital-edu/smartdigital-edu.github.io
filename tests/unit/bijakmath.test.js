@@ -55,6 +55,7 @@ describe('Bijak Math new picture / interactive questions', () => {
         if (q.type === 'input') expect(checkInput(q, String(q.answer))).toBe(true);
         if (q.type === 'order') expect([...q.sorted].sort()).toEqual([...q.items].sort());
         if (q.type === 'shade') expect(q.need).toBeLessThan(q.parts);
+        expect(q.how?.length, `${id} has no working steps`).toBeGreaterThan(0);
       }
     }
   });

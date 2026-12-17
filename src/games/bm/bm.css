@@ -310,3 +310,25 @@ body[data-app="bijakmath"] .play-stage { margin: 0; padding: 0; max-width: none;
   .bm-card:has(.bm-quiz-header) .bm-quiz-header { margin-bottom: 6px; }
 }
 @media (min-width: 769px) and (max-height: 780px) { .bm-money-btn img { height: 30px; } .bm-money-btn.coin img { height: 28px; } }
+
+/* "Cara kira": working steps shown after answering. The keypad, coin bank and other
+   answer buttons hide then, so the steps fit on the same screen. */
+.bm-how { background: #E3F2FD; border-left: 6px solid var(--primary-blue); border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; text-align: left; }
+.bm-how[hidden] { display: none; }
+.bm-how-title { font-weight: 700; color: #0D47A1; margin-bottom: 4px; }
+.bm-how ol { margin: 0; padding-left: 1.4em; }
+.bm-how li { font-weight: 700; color: #1A237E; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.bm-answered .bm-keypad, .bm-answered .bm-bank, .bm-answered .bm-hint, .bm-answered .bm-clock-ctls,
+.bm-answered .bm-check-btn, .bm-answered .bm-coins .home-btn, .bm-answered .bm-order-pool { display: none !important; }
+@media (max-width: 768px) { .bm-how { padding: 8px 10px; font-size: .9rem; } }
+.bm-how .bm-feedback { margin: -2px 0 6px; padding: 0; background: none; }
+.bm-how.no { border-left-color: #E53935; }
+.bm-how.ok { border-left-color: #43A047; }
+.bm-how li { line-height: 1.35; }
+/* Answered: only the picked and the right answer stay; pictures shrink a little. */
+.bm-answered .bm-q-has-how .bm-unused, .bm-answered:has(.bm-how:not([hidden])) .bm-option-btn.bm-unused { display: none; }
+.bm-answered:has(.bm-how:not([hidden])) .bm-visual { zoom: .75; margin-bottom: 6px; }
+.bm-answered:has(.bm-how:not([hidden])) .bm-options-grid { margin-bottom: 10px; }
+.bm-answered:has(.bm-how:not([hidden])) .bm-input-area, .bm-answered:has(.bm-how:not([hidden])) .bm-setclock, .bm-answered:has(.bm-how:not([hidden])) .bm-shade, .bm-answered:has(.bm-how:not([hidden])) .bm-order, .bm-answered:has(.bm-how:not([hidden])) .bm-coins { margin-bottom: 6px; }
+.bm-answered:has(.bm-how:not([hidden])) .bm-setclock-face { zoom: .75; }
+@media (max-height: 800px) { .bm-answered:has(.bm-how:not([hidden])) .bm-visual { zoom: .62; } }

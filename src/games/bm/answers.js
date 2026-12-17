@@ -47,6 +47,7 @@ function mc(q, done) {
       if (p == null) return;
       if (p === q.answer) buttons[p].classList.add('correct');
       else { buttons[p].classList.add('wrong'); buttons[q.answer].classList.add('correct'); }
+      buttons.forEach((b, i) => { if (i !== p && i !== q.answer) b.classList.add('bm-unused'); });
     },
   };
 }

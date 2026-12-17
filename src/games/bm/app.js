@@ -189,12 +189,24 @@ export default function start(root) {
     }, el('span', {}, T('next_q_btn')), ' ➔');
     const scoreNode = el('span', {}, String(quiz.score));
     const feedback = el('div.bm-feedback', { role: 'status' });
+    const howBox = el('div.bm-how', { hidden: true });
     const showFeedback = () => {
       const { ok } = quiz.answered;
       feedback.className = `bm-feedback ${ok ? 'ok' : 'no'}`;
       clear(feedback).append(ok ? T('correct_msg') : el('span', {}, `❌ ${T('wrong_msg')} `, el('strong', {}, answerText(q))));
       next.style.display = 'inline-block';
     };
+    /** After answering (right or wrong): the working steps, and the card drops the keypad etc. */
+    const showHow = () => {
+      card()?.classList.add('bm-answered');
+      if (!q.how?.length) return;
+      // The right / wrong line sits on top of the steps, in one box.
+      if (feedback.textContent) { howBox.classList.add(quiz.answered.ok ? 'ok' : 'no'); howBox.append(feedback); }
+      howBox.append(el('div.bm-how-title', {}, T('how_title')), el('ol', {}, q.how.map((step) => el('li', {}, step))));
+      howBox.hidden = false;
+      requestAnimationFrame(() => next.scrollIntoView?.({ block: 'nearest' }));
+    };
+    const card = () => howBox.closest('.bm-card');
     /** Every answer type ends here once: right or wrong, sound, score. */
     const done = (ok, extra = {}) => {
       if (quiz.answered != null) return;
@@ -203,6 +215,7 @@ export default function start(root) {
       area.lock?.();
       if (q.type !== 'mc') showFeedback();
       else next.style.display = 'inline-block';
+      showHow();
     };
     const area = answerArea(q, done);
     render(
@@ -214,6 +227,7 @@ export default function start(root) {
       q.visual ? visual(q.visual) : null,
       area.node,
       feedback,
+      howBox,
       el('div.bm-quiz-action-container', {},
         next,
         el('button.bm-action-btn.home-btn', {
@@ -221,7 +235,7 @@ export default function start(root) {
           onclick: () => { playClickSound(); if (confirm(T('quit_confirm'))) go('home'); },
         }, T('menu_btn'))),
     );
-    if (quiz.answered != null) { area.lock?.(quiz.answered); if (q.type !== 'mc') showFeedback(); else next.style.display = 'inline-block'; }
+    if (quiz.answered != null) { area.lock?.(quiz.answered); if (q.type !== 'mc') showFeedback(); else next.style.display = 'inline-block'; showHow(); }
   }
 
   async function finishQuiz() {
