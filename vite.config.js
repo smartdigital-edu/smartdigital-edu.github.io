@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
 import { APPS } from './src/apps/meta.js';
@@ -9,7 +9,7 @@ import { APPS } from './src/apps/meta.js';
  *   APP=kiddora vite build      -> dist/kiddora
  *   APP=grammarhub vite build   -> dist/grammarhub
  *   APP=kiddyreads vite build   -> dist/kiddyreads
- *   APP=bijakmath vite build    -> dist/bijakmath
+ *   APP=bijakmath vite build    -> dist/mindamath (+ dist/bijakmath, a page that forwards there)
  * `base: './'` keeps every URL relative so the output works under any
  * GitHub Pages sub-path (e.g. /KIDDORA/ or /Grammarhub./).
  */
@@ -18,10 +18,11 @@ export default defineConfig(({ mode }) => {
   const stage = loadEnv(mode, process.cwd(), 'VITE_').VITE_STAGE || '';
   const meta = APPS[app];
   if (!meta) throw new Error(`Unknown APP "${app}". Use one of: ${Object.keys(APPS).join(', ')}`);
+  const folder = meta.path || app; // the address it is served at, e.g. /mindamath/
   return {
     base: './',
     define: { __APP__: JSON.stringify(app) },
-    build: { outDir: `dist/${app}`, emptyOutDir: true, target: 'es2020', chunkSizeWarningLimit: 900 },
+    build: { outDir: `dist/${folder}`, emptyOutDir: true, target: 'es2020', chunkSizeWarningLimit: 900 },
     plugins: [
       {
         name: 'app-html',
@@ -80,12 +81,31 @@ export default defineConfig(({ mode }) => {
           const mediaEntries = media.sort().map((f) => [`./${f}`, createHash('sha256').update(readFileSync(join(dir, f))).digest('hex').slice(0, 10)]);
           const swPath = join(dir, 'sw.js');
           const sw = readFileSync(swPath, 'utf8')
-            .replace("const APP = 'dev';", `const APP = ${JSON.stringify(stage ? `${app}-${stage}` : app)};`)
+            .replace("const APP = 'dev';", `const APP = ${JSON.stringify(stage ? `${folder}-${stage}` : folder)};`)
             .replace("const VERSION = 'dev';", `const VERSION = ${JSON.stringify(version)};`)
             .replace('const PRECACHE = [];', `const PRECACHE = ${JSON.stringify(entries)};`)
             .replace('const MEDIA = [];', `const MEDIA = ${JSON.stringify(mediaEntries)};`);
           if (!sw.includes(`const VERSION = "${version}"`)) throw new Error('sw-precache: placeholders not found in sw.js');
           writeFileSync(swPath, sw);
+          // Renamed app: the old address gets a page that forwards to the new one, and a service
+          // worker that replaces the old installed copy, deletes its offline files and reloads into the new address.
+          if (meta.oldPath) {
+            const old = join(dir, '..', meta.oldPath);
+            rmSync(old, { recursive: true, force: true });
+            mkdirSync(old, { recursive: true });
+            const to = `../${folder}/`;
+            writeFileSync(join(old, 'index.html'), `<!doctype html><meta charset="utf-8"><title>${meta.name}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + location.hash)</script><a href="${to}">${meta.name}</a>`);
+            const oldPrefix = stage ? `${meta.oldPath}-${stage}-` : `${meta.oldPath}-`;
+            writeFileSync(join(old, 'sw.js'), `// ${meta.name} moved to ${to}: remove the old copy and send open pages there.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => event.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith(${JSON.stringify(oldPrefix)})) await caches.delete(k);
+  await self.registration.unregister();
+  for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(new URL(${JSON.stringify(to)}, self.registration.scope).href + new URL(c.url).hash);
+})()));
+self.addEventListener('fetch', (event) => { if (event.request.mode === 'navigate') event.respondWith(Response.redirect(new URL(${JSON.stringify(to)}, self.registration.scope).href, 302)); });
+`);
+          }
           // Kiddora's Malay voice clips (~23 MB) belong to Kiddora only.
           if (app !== 'kiddora') rmSync(join(dir, 'audio', 'kiddora-voice'), { recursive: true, force: true });
           // The storybooks belong to the Kiddy Reads app only (Kiddora's tile opens that app).
