@@ -340,7 +340,7 @@ body[data-app="bijakmath"] {
   --mm-blue: #1D5FD1; --mm-blue-dark: #0E3A8A; --mm-sky: #E8F4FF; --mm-yellow: #FFC928; --mm-cyan: #22D3EE;
   --sidebar-bg: linear-gradient(180deg, #2B74F0 0%, #1D5FD1 45%, #0E3A8A 100%);
   --primary-blue: #1D5FD1;
-  background: linear-gradient(rgba(232, 244, 255, 0.55), rgba(232, 244, 255, 0.55)), var(--bm-bg) no-repeat center center fixed;
+  background: linear-gradient(rgba(232, 244, 255, 0.12), rgba(232, 244, 255, 0.12)), var(--bm-bg) no-repeat center center fixed;
   background-size: cover;
 }
 .bm-sidebar { background: var(--sidebar-bg); backdrop-filter: none; box-shadow: 6px 0 24px rgba(14, 58, 138, 0.25); }
