@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Smart Digital Edu – Kiddora, Grammar Hub, Kiddy Reads & Minda Math</title>
   <meta name="description" content="Kiddora (ages 3–6), Grammar Hub (KSSR English), Kiddy Reads (50 storybooks) and Minda Math (KSSR maths, Tahun 1–6)." />
-  <meta name="theme-color" content="#38BDF8" />
+  <meta name="theme-color" content="#070A1C" />
   <link rel="icon" type="image/png" href="./kiddora/icons/kiddora-192.png" />
   <style>
     :root {
@@ -18,19 +18,16 @@
     body { min-height: 100vh; color: var(--ink); overflow-x: hidden; }
     html {
       min-height: 100%;
-      background:
-        radial-gradient(circle at 12% 18%, rgb(255 255 255 / .55) 0 60px, transparent 61px),
-        radial-gradient(circle at 88% 12%, rgb(255 255 255 / .45) 0 80px, transparent 81px),
-        radial-gradient(circle at 80% 85%, rgb(255 255 255 / .35) 0 110px, transparent 111px),
-        linear-gradient(180deg, #7DD3FC 0%, #BAE6FD 45%, #FEF3C7 100%);
+      /* Night sky photo (site/space.webp), darkened a little at the top so the title stands out */
+      background: linear-gradient(180deg, rgb(5 8 30 / .45), rgb(5 8 30 / .1) 40%, rgb(5 8 30 / .35)), url(./space.webp) center / cover fixed, #070A1C;
     }
-    /* Kiddora's monsters peeking in, as on the Kiddora home page */
-    .monster { position: fixed; z-index: 0; pointer-events: none; user-select: none; }
-    .monster.left { left: -34px; bottom: 6vh; width: clamp(110px, 13vw, 190px); animation: peek-l 5s ease-in-out infinite; }
-    .monster.right { right: -10px; bottom: 0; width: clamp(130px, 15vw, 230px); animation: bob 4s ease-in-out infinite; }
-    .monster.top { left: 8vw; top: -12px; width: clamp(90px, 10vw, 150px); animation: bob 4.6s ease-in-out infinite reverse; }
-    @keyframes peek-l { 0%, 100% { transform: translateX(0) rotate(4deg); } 50% { transform: translateX(10px) rotate(-2deg); } }
-    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    /* A few soft twinkling stars over the photo */
+    .twinkle { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: radial-gradient(2px 2px at 12% 22%, #fff, transparent), radial-gradient(2px 2px at 78% 14%, #FDE68A, transparent),
+        radial-gradient(3px 3px at 64% 68%, #fff, transparent), radial-gradient(2px 2px at 28% 82%, #BFDBFE, transparent),
+        radial-gradient(2px 2px at 90% 48%, #fff, transparent), radial-gradient(3px 3px at 44% 36%, #FBCFE8, transparent);
+      animation: twinkle 3.5s ease-in-out infinite alternate; }
+    @keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
 
     main { position: relative; z-index: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 28px 20px 40px; }
     .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
@@ -42,13 +39,13 @@
 
     header.hero { text-align: center; margin: 6px 0 26px; }
     .brand { margin: 0; font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 900; letter-spacing: .5px; line-height: 1.05;
-             color: #fff; text-shadow: 0 3px 0 #0369A1, 0 8px 18px rgb(3 105 161 / .35); }
+             color: #fff; text-shadow: 0 3px 0 #4C1D95, 0 0 24px rgb(167 139 250 / .55); }
     .brand span:nth-child(1) { color: #FDE047; } .brand span:nth-child(2) { color: #fff; } .brand span:nth-child(3) { color: #FCA5A5; }
-    .tagline { margin: 10px auto 0; max-width: 560px; font-size: clamp(1rem, 2.4vw, 1.15rem); font-weight: 700; color: #0C4A6E; }
+    .tagline { margin: 10px auto 0; max-width: 560px; font-size: clamp(1rem, 2.4vw, 1.15rem); font-weight: 700; color: #E0E7FF; text-shadow: 0 2px 6px rgb(0 0 0 / .6); }
 
     .apps { display: grid; gap: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .card { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 28px; padding: 20px 20px 18px;
-            box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--c), 0 16px 30px rgb(15 23 42 / .18); transition: transform .18s; }
+            box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--c), 0 0 34px color-mix(in srgb, var(--c) 55%, transparent), 0 16px 30px rgb(0 0 0 / .45); transition: transform .18s; }
     .card:hover { transform: translateY(-4px) rotate(-.3deg); }
     .card-head { display: flex; gap: 16px; align-items: center; text-decoration: none; color: inherit; }
     .card-head img { width: 92px; height: 92px; border-radius: 24px; flex: none; box-shadow: 0 6px 0 var(--c2); background: #fff; }
@@ -72,27 +69,22 @@
     .info { margin: 30px auto 0; max-width: 760px; display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
     .info div { background: rgb(255 255 255 / .85); border-radius: 18px; padding: 12px 14px; text-align: center; font-weight: 700; font-size: .92rem; color: #334155; }
     .info b { display: block; font-size: 1.6rem; margin-bottom: 2px; }
-    footer { margin-top: 26px; text-align: center; font-weight: 700; color: #0C4A6E; font-size: .95rem; }
-    footer a { color: #15803D; }
+    footer { margin-top: 26px; text-align: center; font-weight: 700; color: #E0E7FF; font-size: .95rem; }
+    footer a { color: #86EFAC; }
 
     @media (max-width: 760px) {
       .apps { grid-template-columns: 1fr; gap: 26px; }
       .info { grid-template-columns: 1fr; }
       .card-head img { width: 76px; height: 76px; border-radius: 20px; }
       .card-head h2 { font-size: 1.4rem; }
-      .monster.left, .monster.top { display: none; }
       .card { padding: 16px 16px 14px; border-radius: 24px; }
       .updates { margin: 12px 0; padding: 10px 12px; }
-      .monster.right { width: 110px; opacity: .9; }
-      main { padding-bottom: 120px; }
     }
-    @media (prefers-reduced-motion: reduce) { .monster, .new, .card, .open { animation: none; transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .new, .card, .open, .twinkle { animation: none; transition: none; } }
   </style>
 </head>
 <body>
-  <img class="monster top" src="./kiddora/images/kiddora/home/monster-top.webp" alt="" />
-  <img class="monster left" src="./kiddora/images/kiddora/home/monster-left.webp" alt="" />
-  <img class="monster right" src="./kiddora/images/kiddora/home/monster-right.webp" alt="" />
+  <div class="twinkle" aria-hidden="true"></div>
   <main>
     <p class="stage">TEST SITE (staging) · Laman ujian. Data here is separate from the live apps.</p>
     <div class="top"><span></span><button class="lang" type="button" id="lang" aria-label="Change language">🌐 English</button></div>
