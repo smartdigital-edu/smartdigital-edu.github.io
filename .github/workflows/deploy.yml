@@ -72,7 +72,7 @@ jobs:
           npm ci
           npm run build
           mkdir -p ../_site
-          cp site/index.html site/space.webp ../_site/
+          cp -R site/. ../_site/   # the app list page and its pictures (whatever this branch has)
           cp -r dist/*/ ../_site/   # every app this branch builds
 
       - name: Check out dev
@@ -99,7 +99,7 @@ jobs:
           npm ci
           npm run build
           mkdir -p ../_site/staging
-          cp site/index.html site/space.webp ../_site/staging/
+          cp -R site/. ../_site/staging/
           cp -r dist/*/ ../_site/staging/   # every app this branch builds
 
       - run: touch _site/.nojekyll && ls _site _site/staging 2>/dev/null || true
