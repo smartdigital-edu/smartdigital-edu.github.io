@@ -28,13 +28,6 @@
         radial-gradient(2px 2px at 90% 48%, #fff, transparent), radial-gradient(3px 3px at 44% 36%, #FBCFE8, transparent);
       animation: twinkle 3.5s ease-in-out infinite alternate; }
     @keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
-    /* Kiddora's monsters peeking in, as on the Kiddora home page */
-    .monster { position: fixed; z-index: 0; pointer-events: none; user-select: none; }
-    .monster.left { left: -34px; bottom: 6vh; width: clamp(110px, 13vw, 190px); animation: peek-l 5s ease-in-out infinite; }
-    .monster.right { right: -10px; bottom: 0; width: clamp(130px, 15vw, 230px); animation: bob 4s ease-in-out infinite; }
-    .monster.top { left: 8vw; top: -12px; width: clamp(90px, 10vw, 150px); animation: bob 4.6s ease-in-out infinite reverse; }
-    @keyframes peek-l { 0%, 100% { transform: translateX(0) rotate(4deg); } 50% { transform: translateX(10px) rotate(-2deg); } }
-    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
     main { position: relative; z-index: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 28px 20px 40px; }
     .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
@@ -84,20 +77,14 @@
       .info { grid-template-columns: 1fr; }
       .card-head img { width: 76px; height: 76px; border-radius: 20px; }
       .card-head h2 { font-size: 1.4rem; }
-      .monster.left, .monster.top { display: none; }
       .card { padding: 16px 16px 14px; border-radius: 24px; }
       .updates { margin: 12px 0; padding: 10px 12px; }
-      .monster.right { width: 110px; opacity: .9; }
-      main { padding-bottom: 120px; }
     }
-    @media (prefers-reduced-motion: reduce) { .monster, .new, .card, .open, .twinkle { animation: none; transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .new, .card, .open, .twinkle { animation: none; transition: none; } }
   </style>
 </head>
 <body>
   <div class="twinkle" aria-hidden="true"></div>
-  <img class="monster top" src="./kiddora/images/kiddora/home/monster-top.webp" alt="" />
-  <img class="monster left" src="./kiddora/images/kiddora/home/monster-left.webp" alt="" />
-  <img class="monster right" src="./kiddora/images/kiddora/home/monster-right.webp" alt="" />
   <main>
     <p class="stage">TEST SITE (staging) · Laman ujian. Data here is separate from the live apps.</p>
     <div class="top"><span></span><button class="lang" type="button" id="lang" aria-label="Change language">🌐 English</button></div>
